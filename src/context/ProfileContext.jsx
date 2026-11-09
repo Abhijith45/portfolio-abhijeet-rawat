@@ -5,9 +5,9 @@ import useCacheSubscription from '../hooks/useCacheSubscription';
 const defaultProfile = {
     name: 'Abhijeet Rawat',
     email: 'abhijeetrawat.dev@gmail.com',
-    mobileNumber: '+919999999999',
+    mobileNumber: '',
     resumeURL: 'https://docs.google.com/document/d/1azXMe6AKB34DnnR3ogXqRry5aSpHL5IUCqf5qV7FqgA/edit?usp=sharing',
-    githubURL: 'https://github.com/abhijeet-rawat',
+    githubURL: 'https://github.com/Abhijith45',
     linkedInURL: 'https://linkedin.com/in/abhijeet-rawat',
     leetCodeURL: 'https://leetcode.com/abhijeet-rawat',
     HackerRankURL: 'https://hackerrank.com/abhijeet-rawat',

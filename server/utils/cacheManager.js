@@ -6,8 +6,26 @@
 class ServerCacheManager {
     constructor() {
         this.cache = new Map();
-        this.cacheVersion = Date.now();
+        this.cacheVersion = 1;
         this.defaultTTL = 24 * 60 * 60 * 1000; // 24 hours
+    }
+
+    async initFromDatabase() {
+        try {
+            const SystemConfig = require('../models/SystemConfig');
+            const record = await SystemConfig.findOne({ key: 'cacheVersion' });
+            if (record && typeof record.value === 'number') {
+                this.cacheVersion = record.value;
+            } else {
+                await SystemConfig.findOneAndUpdate(
+                    { key: 'cacheVersion' },
+                    { value: 1 },
+                    { upsert: true }
+                );
+            }
+        } catch {
+            // Keep default version 1 if DB not yet connected or in standalone test
+        }
     }
 
     getCacheVersion() {
@@ -15,7 +33,17 @@ class ServerCacheManager {
     }
 
     incrementCacheVersion() {
-        this.cacheVersion = Math.max(Date.now(), (this.cacheVersion || 0) + 1);
+        this.cacheVersion = (this.cacheVersion || 0) + 1;
+        try {
+            const SystemConfig = require('../models/SystemConfig');
+            SystemConfig.findOneAndUpdate(
+                { key: 'cacheVersion' },
+                { value: this.cacheVersion },
+                { upsert: true }
+            ).catch(() => {});
+        } catch {
+            // Suppress background sync errors
+        }
         return this.cacheVersion;
     }
 

@@ -311,6 +311,7 @@ export const queriesApi = {
     getAll: (params) => deduplicatedGet('/api/queries', params),
     update: (id, data) => api.put(`/api/queries/${id}`, data),
     delete: (id) => api.delete(`/api/queries/${id}`),
+    retryEmail: (id) => api.post(`/api/queries/${id}/retry-email`),
 };
 
 // Resume API (Backward Compatible)

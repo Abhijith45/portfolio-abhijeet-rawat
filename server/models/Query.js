@@ -37,6 +37,15 @@ const querySchema = new mongoose.Schema(
             type: [String],
             default: [],
         },
+        deliveryStatus: {
+            type: String,
+            enum: ['PENDING', 'SENT', 'FAILED'],
+            default: 'PENDING',
+        },
+        deliveryError: {
+            type: String,
+            default: null,
+        },
     },
     {
         timestamps: true,
@@ -44,6 +53,7 @@ const querySchema = new mongoose.Schema(
 );
 
 querySchema.index({ status: 1, createdAt: -1 });
+querySchema.index({ deliveryStatus: 1, createdAt: -1 });
 
 const Query = mongoose.model('Query', querySchema);
 module.exports = Query;

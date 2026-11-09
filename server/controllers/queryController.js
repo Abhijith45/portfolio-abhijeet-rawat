@@ -48,6 +48,16 @@ class QueryController {
             res.status(status).json({ success: false, message: err.message });
         }
     }
+
+    async retryEmail(req, res, next) {
+        try {
+            const query = await queryService.retryEmail(req.params.id);
+            res.json({ success: true, data: query });
+        } catch (err) {
+            const status = err.message.toLowerCase().includes('not found') ? 404 : 500;
+            res.status(status).json({ success: false, message: err.message });
+        }
+    }
 }
 
 module.exports = new QueryController();

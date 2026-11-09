@@ -5,7 +5,7 @@ export const contactSchema = z.object({
         .string()
         .min(2, 'Name must be at least 2 characters')
         .max(100, 'Name must be less than 100 characters')
-        .regex(/^[a-zA-Z\s]+$/, 'Name can only contain alphabets'),
+        .regex(/^[a-zA-Z\s'.-]+$/, 'Name can only contain letters, spaces, hyphens, dots, and apostrophes'),
     email: z
         .string()
         .min(1, 'Email is required')

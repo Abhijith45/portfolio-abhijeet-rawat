@@ -48,8 +48,15 @@ if (!process.env.MONGODB_URI) {
 
 mongoose
     .connect(process.env.MONGODB_URI)
-    .then(() => {
+    .then(async () => {
         logger.info('Connected to MongoDB Atlas', { component: 'database' });
+        try {
+            const serverCache = require('./utils/cacheManager');
+            await serverCache.initFromDatabase();
+            logger.info(`Loaded persistent global cache version: ${serverCache.getCacheVersion()}`, { component: 'cache' });
+        } catch (e) {
+            logger.warn(`Cache version initialization warning: ${e.message}`, { component: 'cache' });
+        }
         app.listen(PORT, () => {
             logger.info(`Server running on port ${PORT}`, { component: 'server' });
         });

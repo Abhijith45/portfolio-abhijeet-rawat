@@ -23,8 +23,8 @@ router.post(
             .trim()
             .isLength({ min: 2, max: 100 })
             .withMessage('Name must be 2-100 characters')
-            .matches(/^[a-zA-Z\s]+$/)
-            .withMessage('Name can only contain alphabets'),
+            .matches(/^[a-zA-Z\s'.-]+$/)
+            .withMessage('Name can only contain letters, spaces, hyphens, dots, and apostrophes'),
         body('email')
             .isEmail()
             .normalizeEmail()
@@ -48,5 +48,8 @@ router.put('/:id', protect, (req, res, next) => queryController.update(req, res,
 
 // DELETE /api/queries/:id - Protected: delete query
 router.delete('/:id', protect, (req, res, next) => queryController.delete(req, res, next));
+
+// POST /api/queries/:id/retry-email - Protected: retry email notification
+router.post('/:id/retry-email', protect, (req, res, next) => queryController.retryEmail(req, res, next));
 
 module.exports = router;

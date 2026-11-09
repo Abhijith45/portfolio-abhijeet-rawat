@@ -17,6 +17,7 @@ import {
     Checkbox,
     Pagination,
     Paper,
+    Tooltip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EmailIcon from '@mui/icons-material/Email';
@@ -151,6 +152,15 @@ const ManageQueries = () => {
         }
     };
 
+    const handleRetryEmail = async (id) => {
+        try {
+            await queriesApi.retryEmail(id);
+            fetchQueries();
+        } catch (err) {
+            console.error('Failed to retry email notification:', err);
+        }
+    };
+
     const getStatusColor = (status) => {
         switch (status) {
             case 'unread':
@@ -171,7 +181,7 @@ const ManageQueries = () => {
                     <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
                         Contact Inquiries
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
                         {`// CLIENT MESSAGES & OPPORTUNITIES (${unreadCount} UNREAD, ${queries.length} TOTAL)`}
                     </Typography>
                 </Box>
@@ -214,7 +224,7 @@ const ManageQueries = () => {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Fira Code, monospace', fontSize: '0.85rem' }}>
+                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem' }}>
                             {selectedIds.length} OF {queries.length} INQUIRIES SELECTED
                         </Typography>
                         <Button
@@ -316,13 +326,46 @@ const ManageQueries = () => {
                                                         <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, fontSize: '1rem' }}>
                                                             {q.name}
                                                         </Typography>
-                                                        <Typography sx={{ color: '#00FF41', fontSize: '0.8rem', fontFamily: 'Fira Code, monospace' }}>
+                                                        <Typography sx={{ color: '#00FF41', fontSize: '0.8rem', fontFamily: 'Geist Mono, monospace' }}>
                                                             {q.email}
                                                         </Typography>
                                                     </Box>
                                                 </Box>
 
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                                    {q.deliveryStatus === 'FAILED' && (
+                                                        <Tooltip title={`Notification email failed: ${q.deliveryError || 'SMTP error'}. Click to retry.`} arrow>
+                                                            <Chip
+                                                                label="EMAIL FAILED"
+                                                                size="small"
+                                                                onClick={() => handleRetryEmail(q._id)}
+                                                                sx={{
+                                                                    background: 'rgba(255, 77, 79, 0.15)',
+                                                                    color: '#ff4d4f',
+                                                                    border: '1px solid rgba(255, 77, 79, 0.3)',
+                                                                    fontWeight: 600,
+                                                                    fontSize: '0.65rem',
+                                                                    fontFamily: 'Geist Mono, monospace',
+                                                                    cursor: 'pointer',
+                                                                    '&:hover': { background: 'rgba(255, 77, 79, 0.25)' },
+                                                                }}
+                                                            />
+                                                        </Tooltip>
+                                                    )}
+                                                    {q.deliveryStatus === 'SENT' && (
+                                                        <Chip
+                                                            label="EMAILED"
+                                                            size="small"
+                                                            sx={{
+                                                                background: 'rgba(0, 255, 65, 0.08)',
+                                                                color: '#00FF41',
+                                                                border: '1px solid rgba(0, 255, 65, 0.25)',
+                                                                fontWeight: 600,
+                                                                fontSize: '0.65rem',
+                                                                fontFamily: 'Geist Mono, monospace',
+                                                            }}
+                                                        />
+                                                    )}
                                                     <Chip
                                                         label={q.status.toUpperCase()}
                                                         size="small"
@@ -332,10 +375,11 @@ const ManageQueries = () => {
                                                             border: `1px solid ${style.border}`,
                                                             fontWeight: 700,
                                                             fontSize: '0.65rem',
-                                                            fontFamily: 'Fira Code, monospace',
+                                                            fontFamily: 'Geist Mono, monospace',
                                                         }}
                                                     />
                                                     <IconButton
+                                                        disableRipple
                                                         size="small"
                                                         onClick={() => handleOpenSingleDelete(q._id, q.name)}
                                                         sx={{ color: 'rgba(255,255,255,0.4)', '&:hover': { color: '#ff6b6b' } }}
@@ -352,7 +396,7 @@ const ManageQueries = () => {
 
                                             {Array.isArray(q.notes) && q.notes.length > 0 && (
                                                 <Box sx={{ my: 1.5, p: 1.5, borderRadius: '4px', background: 'rgba(255, 255, 255, 0.03)', border: '1px dashed rgba(0, 255, 65, 0.2)' }}>
-                                                    <Typography sx={{ color: '#00FF41', fontSize: '0.72rem', fontFamily: 'Fira Code, monospace', mb: 0.5 }}>
+                                                    <Typography sx={{ color: '#00FF41', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
                                                         {`// ADMIN_NOTES (${q.notes.length}):`}
                                                     </Typography>
                                                     {q.notes.map((note, nIdx) => (
@@ -401,7 +445,7 @@ const ManageQueries = () => {
                     {/* Pagination Controls */}
                     {totalPages > 1 && (
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 4, flexWrap: 'wrap', gap: 2 }}>
-                            <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontFamily: 'Fira Code, monospace' }}>
+                            <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontFamily: 'Geist Mono, monospace' }}>
                                 Showing {(page - 1) * ITEMS_PER_PAGE + 1}–{Math.min(page * ITEMS_PER_PAGE, queries.length)} of {queries.length} inquiries
                             </Typography>
                             <Pagination

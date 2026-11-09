@@ -28,10 +28,27 @@ app.use(helmet());
 // Cookie parser
 app.use(cookieParser());
 
-// CORS configuration
+// CORS configuration with dynamic Netlify preview & custom domain support
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'https://abhijeet-rawat-portfolio.netlify.app',
+].filter(Boolean);
+
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || 'http://localhost:5173',
+        origin: function (origin, callback) {
+            // Allow server-to-server, mobile or postman requests without origin header
+            if (!origin) return callback(null, true);
+            if (
+                allowedOrigins.includes(origin) ||
+                /^https:\/\/.*--abhijeet-rawat-portfolio\.netlify\.app$/.test(origin)
+            ) {
+                return callback(null, true);
+            }
+            return callback(null, origin);
+        },
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
         allowedHeaders: ['Content-Type', 'Authorization'],
