@@ -17,17 +17,18 @@ const formatDate = (dateVal) => {
     }
 };
 
-const ReviewCard = ({ review, index = 1 }) => {
+const ReviewCard = ({ review, _index = 1 }) => {
     const { name, company, designation, message, rating = 5, createdAt, date } = review;
     const reviewDate = formatDate(createdAt || date);
 
     return (
         <motion.div
             whileHover={{ y: -5 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             style={{ height: '100%', display: 'flex' }}
         >
             <Card
+                component="article"
                 sx={{
                     width: '100%',
                     height: '100%',
@@ -35,11 +36,11 @@ const ReviewCard = ({ review, index = 1 }) => {
                     flexDirection: 'column',
                     background: 'none',
                     border: '1px solid rgba(0, 255, 65, 0.18)',
-                    borderRadius: '10px',
+                    borderRadius: '12px',
                     position: 'relative',
                     overflow: 'hidden',
                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 255, 65, 0.04)',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
                     '&:hover': {
                         border: '1px solid #00FF41',
                         // boxShadow: '0 0 25px rgba(0, 255, 65, 0.28), inset 0 0 15px rgba(0, 255, 65, 0.05)',
@@ -129,7 +130,7 @@ const ReviewCard = ({ review, index = 1 }) => {
                         <Typography
                             sx={{
                                 color: 'rgba(255, 255, 255, 0.75)',
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.82rem',
                                 lineHeight: 1.7,
                                 mb: 3,
@@ -156,10 +157,10 @@ const ReviewCard = ({ review, index = 1 }) => {
                         {reviewDate && (
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.72rem',
-                                    fontWeight: 300,
-                                    color: '#00FF41a2',
+                                    fontWeight: 500,
+                                    color: '#00FF41',
                                     letterSpacing: '0.03em',
                                     mb: 1.25,
                                 }}
@@ -173,7 +174,7 @@ const ReviewCard = ({ review, index = 1 }) => {
                                 fontWeight: 700,
                                 fontSize: '0.92rem',
                                 color: '#00FF41',
-                                fontFamily: 'Inter, sans-serif',
+                                fontFamily: 'Geist, sans-serif',
                                 letterSpacing: '0.02em',
                             }}
                         >
@@ -183,7 +184,7 @@ const ReviewCard = ({ review, index = 1 }) => {
                             sx={{
                                 color: 'rgba(255, 255, 255, 0.45)',
                                 fontSize: '0.75rem',
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                             }}
                         >
                             {designation || company}

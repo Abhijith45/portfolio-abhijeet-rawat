@@ -95,7 +95,7 @@ const AdminLogin = () => {
                                 variant="h5"
                                 sx={{
                                     fontWeight: 700,
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     color: '#fff',
                                     letterSpacing: '-0.02em',
                                 }}
@@ -104,7 +104,7 @@ const AdminLogin = () => {
                             </Typography>
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.75rem',
                                     color: 'rgba(255,255,255,0.5)',
                                     mt: 0.5,
@@ -189,7 +189,7 @@ const AdminLogin = () => {
                                     color: '#000',
                                     fontWeight: 700,
                                     letterSpacing: '0.08em',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     '&:hover': {
                                         background: '#39FF14',
                                         boxShadow: '0 0 20px rgba(0,255,65,0.4)',

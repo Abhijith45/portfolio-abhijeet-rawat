@@ -165,7 +165,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
             '& .MuiInputLabel-root': {
                 color: '#ffffff',
                 fontSize: '0.75rem',
-                fontFamily: 'Fira Code, monospace',
+                fontFamily: 'Geist Mono, monospace',
                 letterSpacing: '0.1em',
             },
             '& .MuiInputLabel-root.Mui-focused': { color: '#00ff41' },
@@ -179,7 +179,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
             },
             '& .MuiFormHelperText-root': {
                 color: '#ff4444',
-                fontFamily: 'Fira Code, monospace',
+                fontFamily: 'Geist Mono, monospace',
                 fontSize: '0.72rem',
                 mt: 0.5,
             },
@@ -189,7 +189,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
     const labelSx = {
         color: '#ffffff',
         fontSize: { xs: '0.68rem', sm: '0.75rem' },
-        fontFamily: 'Fira Code, monospace',
+        fontFamily: 'Geist Mono, monospace',
         mb: 0.8,
         letterSpacing: '0.1em',
         display: 'block',
@@ -233,7 +233,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                     <Typography
                         variant="h4"
                         sx={{
-                            fontFamily: 'Inter, sans-serif',
+                            fontFamily: 'Geist, sans-serif',
                             fontWeight: 800,
                             color: '#ffffff',
                             fontSize: { xs: '1.4rem', sm: '1.85rem' },
@@ -245,7 +245,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                     </Typography>
                     <Typography
                         sx={{
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             fontSize: { xs: '0.78rem', sm: '0.88rem' },
                             color: 'rgba(255, 255, 255, 0.65)',
                             letterSpacing: '0.06em',
@@ -389,7 +389,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                                     <Typography
                                         sx={{
                                             color: '#00FF41',
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.95rem',
                                             fontWeight: 700,
                                             minWidth: '3rem',
@@ -402,7 +402,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                             )}
                         />
                         {errors.rating && (
-                            <Typography sx={{ color: '#ff4444', fontSize: '0.72rem', fontFamily: 'Fira Code, monospace', mt: 0.5 }}>
+                            <Typography sx={{ color: '#ff4444', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mt: 0.5 }}>
                                 {errors.rating?.message}
                             </Typography>
                         )}
@@ -435,7 +435,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                                 border: '1px solid rgba(255, 68, 68, 0.3)',
                                 background: 'rgba(255, 68, 68, 0.08)',
                                 color: '#ff7777',
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.8rem',
                             }}
                         >
@@ -461,7 +461,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                             background: '#00FF41',
                             color: '#000000',
                             fontWeight: 700,
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             fontSize: { xs: '0.75rem', sm: '0.8rem' },
                             letterSpacing: '0.1em',
                             px: { xs: 3.5, sm: 4.5 },

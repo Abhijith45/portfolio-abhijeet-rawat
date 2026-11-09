@@ -44,7 +44,7 @@ const TechCard = ({ category, icon, items }) => {
                                 sx={{
                                     color: 'rgba(255,255,255,0.6)',
                                     fontSize: '0.82rem',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                 }}
                             >
                                 {item}

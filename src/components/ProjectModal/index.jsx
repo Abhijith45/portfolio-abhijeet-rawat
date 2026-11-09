@@ -30,7 +30,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
  */
 const ProjectModal = ({ open, onClose, project }) => {
     const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+    const _isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
     if (!project) return null;
 
@@ -132,7 +132,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                 {/* Window Terminal Header Title */}
                 <Typography
                     sx={{
-                        fontFamily: 'Fira Code, monospace',
+                        fontFamily: 'Geist Mono, monospace',
                         fontSize: '0.75rem',
                         color: 'rgba(255, 255, 255, 0.45)',
                         letterSpacing: '0.08em',
@@ -262,7 +262,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         color: 'rgba(0, 255, 65, 0.4)',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.8rem',
                                     }}
                                 >
@@ -283,7 +283,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                         >
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.7rem',
                                     color: '#00FF41',
                                     letterSpacing: '0.08em',
@@ -303,7 +303,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                 />
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.68rem',
                                         color: 'rgba(255, 255, 255, 0.55)',
                                     }}
@@ -331,7 +331,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                 <Typography
                                     variant="h4"
                                     sx={{
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                         fontSize: { xs: '1.4rem', sm: '1.7rem', md: '1.9rem' },
                                         fontWeight: 900,
                                         color: '#ffffff',
@@ -406,7 +406,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                             {/* Summary description */}
                             <Typography
                                 sx={{
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     fontSize: { xs: '0.92rem', sm: '0.98rem' },
                                     color: 'rgba(255, 255, 255, 0.85)',
                                     lineHeight: 1.65,
@@ -420,7 +420,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                         <Box sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', pt: 2 }}>
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.72rem',
                                     color: '#00FF41',
                                     letterSpacing: '0.12em',
@@ -441,7 +441,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                             border: '1px solid rgba(0, 255, 65, 0.2)',
                                             color: '#00FF41',
                                             fontSize: '0.72rem',
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontWeight: 500,
                                             borderRadius: '4px',
                                             height: 24,
@@ -466,7 +466,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                         >
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.72rem',
                                     color: '#00FF41',
                                     letterSpacing: '0.12em',
@@ -486,7 +486,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                             >
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                         fontSize: '0.86rem',
                                         color: 'rgba(255, 255, 255, 0.72)',
                                         lineHeight: 1.65,

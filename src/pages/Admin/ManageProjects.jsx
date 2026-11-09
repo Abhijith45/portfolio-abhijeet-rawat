@@ -148,7 +148,7 @@ const ManageProjects = () => {
         setUrlVerificationStatus(null);
     };
 
-    const handleInputChange = (field, value) => {
+    const _handleInputChange = (field, value) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
         if (formErrors[field]) {
             setFormErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -224,7 +224,7 @@ const ManageProjects = () => {
         setStep(2);
     };
 
-    const handlePrevStep = () => {
+    const _handlePrevStep = () => {
         setStep(1);
     };
 
@@ -415,7 +415,7 @@ const ManageProjects = () => {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Fira Code, monospace', fontSize: '0.85rem' }}>
+                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem' }}>
                             {selectedIds.length} OF {projects.length} PROJECTS SELECTED
                         </Typography>
                         <Button
@@ -574,7 +574,7 @@ const ManageProjects = () => {
                                                         color: 'rgba(255, 255, 255, 0.7)',
                                                         borderColor: 'rgba(255, 255, 255, 0.15)',
                                                         textTransform: 'none',
-                                                        fontFamily: 'Fira Code, monospace',
+                                                        fontFamily: 'Geist Mono, monospace',
                                                         fontSize: '0.75rem',
                                                         px: 2,
                                                         py: 0.8,
@@ -608,7 +608,7 @@ const ManageProjects = () => {
                                                                     color: '#00FF41',
                                                                     border: '1px solid rgba(0, 255, 65, 0.25)',
                                                                     fontWeight: 700,
-                                                                    fontFamily: 'Fira Code, monospace',
+                                                                    fontFamily: 'Geist Mono, monospace',
                                                                     fontSize: '0.62rem',
                                                                     height: 20,
                                                                 }}
@@ -622,7 +622,7 @@ const ManageProjects = () => {
                                                                         color: '#ff6b6b',
                                                                         border: '1px solid rgba(255, 107, 107, 0.3)',
                                                                         fontWeight: 800,
-                                                                        fontFamily: 'Fira Code, monospace',
+                                                                        fontFamily: 'Geist Mono, monospace',
                                                                         fontSize: '0.62rem',
                                                                         height: 20,
                                                                     }}
@@ -637,7 +637,7 @@ const ManageProjects = () => {
                                                                         background: '#00FF41',
                                                                         color: '#000',
                                                                         fontWeight: 800,
-                                                                        fontFamily: 'Fira Code, monospace',
+                                                                        fontFamily: 'Geist Mono, monospace',
                                                                         fontSize: '0.62rem',
                                                                         height: 20,
                                                                     }}
@@ -679,7 +679,7 @@ const ManageProjects = () => {
                                                             sx={{
                                                                 background: 'rgba(0,255,65,0.08)',
                                                                 color: '#00FF41',
-                                                                fontFamily: 'Fira Code, monospace',
+                                                                fontFamily: 'Geist Mono, monospace',
                                                                 fontSize: '0.65rem',
                                                             }}
                                                         />
@@ -723,7 +723,7 @@ const ManageProjects = () => {
                     {/* Pagination Controls */}
                     {totalPages > 1 && (
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 4, flexWrap: 'wrap', gap: 2 }}>
-                            <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontFamily: 'Fira Code, monospace' }}>
+                            <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', fontFamily: 'Geist Mono, monospace' }}>
                                 Showing {(page - 1) * ITEMS_PER_PAGE + 1}–{Math.min(page * ITEMS_PER_PAGE, projects.length)} of {projects.length} projects
                             </Typography>
                             <Pagination
@@ -780,12 +780,12 @@ const ManageProjects = () => {
                     },
                 }}
             >
-                <DialogTitle sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, pb: 1 }}>
+                <DialogTitle sx={{ fontFamily: 'Geist, sans-serif', fontWeight: 800, pb: 1 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span>{editingProject ? 'Edit Project' : 'Add New Project'}</span>
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.75rem',
                                 color: '#00FF41',
                                 letterSpacing: '0.1em',
@@ -818,20 +818,20 @@ const ManageProjects = () => {
                             }}
                         />
                     </Box>
-                    <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.72rem', color: 'rgba(255,255,255,0.6)' }}>
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.72rem', color: 'rgba(255,255,255,0.6)' }}>
                         {step === 1 ? 'Step 1: Core Details & URLs' : 'Step 2: Media, Overview & Visibility'}
                     </Typography>
                 </Box>
 
                 <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
                     {generalError && (
-                        <Alert severity="error" sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.78rem' }}>
+                        <Alert severity="error" sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem' }}>
                             {generalError}
                         </Alert>
                     )}
 
                     {urlVerificationStatus && (
-                        <Alert severity="success" sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.78rem' }}>
+                        <Alert severity="success" sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem' }}>
                             {urlVerificationStatus}
                         </Alert>
                     )}
@@ -929,7 +929,7 @@ const ManageProjects = () => {
                                 FormHelperTextProps={{
                                     sx: {
                                         color: conflictingProject ? '#ffb74d' : '#00FF41',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.72rem',
                                     },
                                 }}
@@ -942,7 +942,7 @@ const ManageProjects = () => {
                         <>
                             {/* Image Selection Section */}
                             <Box sx={{ border: '1px solid rgba(0,255,65,0.18)', p: 2, borderRadius: '6px', background: 'rgba(0,0,0,0.3)' }}>
-                                <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.75rem', color: '#00FF41', mb: 1.5 }}>
+                                <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.75rem', color: '#00FF41', mb: 1.5 }}>
                                     {'// PROJECT COVER IMAGE'}
                                 </Typography>
 

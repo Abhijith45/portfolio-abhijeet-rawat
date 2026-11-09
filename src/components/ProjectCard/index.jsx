@@ -31,42 +31,38 @@ const ProjectCard = ({ project }) => {
             style={{ height: '100%', display: 'flex' }}
         >
             <Card
+                component="article"
                 sx={{
                     width: '100%',
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    background: '#07080c11',
-                    border: '1px solid rgba(0, 255, 65, 0.1)',
-                    borderRadius: '8px',
+                    background: '#090a0f',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    borderRadius: '12px',
                     position: 'relative',
                     overflow: 'hidden',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                    boxShadow: '0 0 15px rgba(0, 255, 65, 0.04)',
+                    transition: 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
+                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5)',
                     '&:hover': {
-                        border: '1px solid #00FF41',
-                        boxShadow: '0 0 25px rgba(0, 255, 65, 0.35), inset 0 0 15px rgba(0, 255, 65, 0.08)',
-                        background: '#040508',
-                        '& .project-media-container': {
-                            // border: '1px solid #00FF41',
-                        },
+                        border: '1px solid rgba(0, 255, 65, 0.45)',
+                        background: '#0e1017',
                         '& .project-title-text': {
                             color: '#00ff41'
                         },
                         '& .external-icon-link': {
                             color: 'rgba(255, 255, 255, 0.95)',
-                            borderColor: 'rgba(255, 255, 255, 0.55)'
+                            borderColor: 'rgba(255, 255, 255, 0.45)'
                         },
                     }
                 }}
             >
-                {/* Media Container with HUD Blueprint Grid & Targeting Corner Brackets */}
+                {/* Media Container */}
                 <Box
                     className='project-media-container'
                     sx={{
-                        p: 1,
+                        p: 1.25,
                         position: 'relative',
-                        // background: '#040508',
                     }}
                 >
                     <Box
@@ -74,78 +70,12 @@ const ProjectCard = ({ project }) => {
                             position: 'relative',
                             width: '100%',
                             paddingTop: '56%',
-                            borderRadius: '4px',
+                            borderRadius: '8px',
                             overflow: 'hidden',
-                            border: '1px solid rgba(0, 255, 65, 0.2)',
-                            backgroundImage: `
-                                linear-gradient(rgba(0, 255, 65, 0.07) 1px, transparent 1px),
-                                linear-gradient(90deg, rgba(0, 255, 65, 0.07) 1px, transparent 1px)
-                            `,
-                            backgroundSize: '14px 14px',
+                            border: '1px solid rgba(255, 255, 255, 0.06)',
+                            background: '#040508',
                         }}
                     >
-                        {/* HUD Targeting Corner Brackets */}
-                        <Box
-                            className="project-hud-crosshair"
-                            sx={{
-                                position: 'absolute',
-                                top: 5,
-                                left: 5,
-                                width: 9,
-                                height: 9,
-                                borderTop: '2px solid rgba(0, 255, 65, 0.7)',
-                                borderLeft: '2px solid rgba(0, 255, 65, 0.7)',
-                                zIndex: 2,
-                                opacity: 0.7,
-                                transition: 'all 0.3s ease',
-                            }}
-                        />
-                        <Box
-                            className="project-hud-crosshair"
-                            sx={{
-                                position: 'absolute',
-                                top: 5,
-                                right: 5,
-                                width: 9,
-                                height: 9,
-                                borderTop: '2px solid rgba(0, 255, 65, 0.7)',
-                                borderRight: '2px solid rgba(0, 255, 65, 0.7)',
-                                zIndex: 2,
-                                opacity: 0.7,
-                                transition: 'all 0.3s ease',
-                            }}
-                        />
-                        <Box
-                            className="project-hud-crosshair"
-                            sx={{
-                                position: 'absolute',
-                                bottom: 5,
-                                left: 5,
-                                width: 9,
-                                height: 9,
-                                borderBottom: '2px solid rgba(0, 255, 65, 0.7)',
-                                borderLeft: '2px solid rgba(0, 255, 65, 0.7)',
-                                zIndex: 2,
-                                opacity: 0.7,
-                                transition: 'all 0.3s ease',
-                            }}
-                        />
-                        <Box
-                            className="project-hud-crosshair"
-                            sx={{
-                                position: 'absolute',
-                                bottom: 5,
-                                right: 5,
-                                width: 9,
-                                height: 9,
-                                borderBottom: '2px solid rgba(0, 255, 65, 0.7)',
-                                borderRight: '2px solid rgba(0, 255, 65, 0.7)',
-                                zIndex: 2,
-                                opacity: 0.7,
-                                transition: 'all 0.3s ease',
-                            }}
-                        />
-
                         {resolvedImage ? (
                             <Box
                                 component="img"
@@ -158,8 +88,8 @@ const ProjectCard = ({ project }) => {
                                     width: '100%',
                                     height: '100%',
                                     objectFit: 'cover',
-                                    filter: 'contrast(1.05) brightness(0.92)',
-                                    transition: 'transform 0.4s ease'
+                                    filter: 'contrast(1.02) brightness(0.95)',
+                                    transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
                                 }}
                             />
                         ) : (
@@ -173,12 +103,13 @@ const ProjectCard = ({ project }) => {
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    color: 'rgba(0, 255, 65, 0.4)',
-                                    fontFamily: 'Fira Code, monospace',
+                                    color: 'rgba(255, 255, 255, 0.35)',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.75rem',
+                                    background: 'rgba(255, 255, 255, 0.02)',
                                 }}
                             >
-                                [IMG_NOT_AVAILABLE]
+                                System Architecture
                             </Box>
                         )}
                     </Box>
@@ -206,6 +137,7 @@ const ProjectCard = ({ project }) => {
                                 {resolvedGithub && (
                                     <Tooltip title="View GitHub Repository" arrow placement="top">
                                         <IconButton
+                                            disableRipple
                                             component="a"
                                             href={resolvedGithub}
                                             target="_blank"
@@ -232,6 +164,7 @@ const ProjectCard = ({ project }) => {
                                 {resolvedLive && resolvedLive !== '#' && (
                                     <Tooltip title="Open Live Demo" arrow placement="top">
                                         <IconButton
+                                            disableRipple
                                             component="a"
                                             href={resolvedLive}
                                             target="_blank"
@@ -257,6 +190,7 @@ const ProjectCard = ({ project }) => {
                                 )}
                                 <Tooltip title="Inspect Project Details" arrow placement="top">
                                     <IconButton
+                                        disableRipple
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             setModalOpen(true);
@@ -286,11 +220,10 @@ const ProjectCard = ({ project }) => {
                                 className="project-title-text"
                                 sx={{
                                     color: '#ffffffbf',
-                                    fontFamily: 'Inter, sans-serif',
-                                    fontWeight: 800,
+                                    fontFamily: 'Geist, sans-serif',
+                                    fontWeight: 600,
                                     fontSize: { xs: '1.05rem', md: '1.05rem' },
-                                    letterSpacing: '0.035em',
-                                    // textTransform: 'uppercase',
+                                    letterSpacing: '0.02em',
                                     lineHeight: 1.3,
                                     transition: 'all 0.3s ease',
                                 }}
@@ -304,7 +237,7 @@ const ProjectCard = ({ project }) => {
                         <Typography
                             sx={{
                                 color: 'rgba(255, 255, 255, 0.65)',
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.78rem',
                                 lineHeight: 1.65,
                                 mb: 2,
@@ -328,7 +261,7 @@ const ProjectCard = ({ project }) => {
                                     background: 'rgba(0, 255, 65, 0.05)',
                                     border: '1px solid rgba(0, 255, 65, 0.2)',
                                     color: '#00FF41',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.65rem',
                                     height: 20,
                                     borderRadius: '3px',

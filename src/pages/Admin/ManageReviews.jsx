@@ -146,7 +146,7 @@ const ManageReviews = () => {
                 <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
                     Manage Reviews
                 </Typography>
-                <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
+                <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
                     {`// MODERATE CLIENT TESTIMONIALS (${pendingCount} PENDING APPROVAL)`}
                 </Typography>
             </Box>
@@ -299,7 +299,7 @@ const ManageReviews = () => {
                                                     sx={{
                                                         fontSize: '0.65rem',
                                                         fontWeight: 700,
-                                                        fontFamily: 'Fira Code, monospace',
+                                                        fontFamily: 'Geist Mono, monospace',
                                                         background: r.approved ? 'rgba(0,255,65,0.1)' : 'rgba(255,170,0,0.1)',
                                                         color: r.approved ? '#00FF41' : '#ffaa00',
                                                         border: `1px solid ${r.approved ? 'rgba(0,255,65,0.3)' : 'rgba(255,170,0,0.3)'}`,
@@ -360,7 +360,7 @@ const ManageReviews = () => {
                                     '& .MuiPaginationItem-root': {
                                         color: 'rgba(255,255,255,0.7)',
                                         borderColor: 'rgba(255,255,255,0.1)',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         '&.Mui-selected': {
                                             backgroundColor: 'rgba(0,255,65,0.15)',
                                             color: '#00FF41',

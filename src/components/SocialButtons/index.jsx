@@ -104,7 +104,7 @@ const SocialButtons = ({
                     ) : (
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.95rem',
                                 fontWeight: 800,
                                 letterSpacing: '0.04em',

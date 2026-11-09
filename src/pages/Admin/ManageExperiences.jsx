@@ -173,7 +173,7 @@ const ManageExperiences = () => {
                     <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
                         Manage Work Experiences
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
                         {'// WORK TIMELINE & CAREER MILESTONES'}
                     </Typography>
                 </Box>
@@ -204,12 +204,12 @@ const ManageExperiences = () => {
                         <Table>
                             <TableHead sx={{ background: '#111' }}>
                                 <TableRow>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700, width: 60 }}>#</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }}>Company</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }}>Role</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }}>Period</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }}>Skills</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }} align="right">Actions</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, width: 60 }}>#</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Company</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Role</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Period</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Skills</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }} align="right">Actions</TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -222,10 +222,10 @@ const ManageExperiences = () => {
                                 ) : (
                                     paginatedExperiences.map((exp) => (
                                         <TableRow key={exp._id || exp.company} sx={{ '&:hover': { background: 'rgba(255,255,255,0.02)' } }}>
-                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontWeight: 700 }}>#{exp.order || 1}</TableCell>
+                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>#{exp.order || 1}</TableCell>
                                             <TableCell sx={{ color: '#fff', fontWeight: 600 }}>{exp.company}</TableCell>
                                             <TableCell sx={{ color: 'rgba(255,255,255,0.85)' }}>{exp.role}</TableCell>
-                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontSize: '0.78rem' }}>
+                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem' }}>
                                                 [ {exp.period} ]
                                             </TableCell>
                                             <TableCell>
@@ -277,7 +277,7 @@ const ManageExperiences = () => {
                                     '& .MuiPaginationItem-root': {
                                         color: 'rgba(255,255,255,0.7)',
                                         borderColor: 'rgba(255,255,255,0.1)',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         '&.Mui-selected': {
                                             backgroundColor: 'rgba(0,255,65,0.15)',
                                             color: '#00FF41',
@@ -352,7 +352,7 @@ const ManageExperiences = () => {
                                 FormHelperTextProps={{
                                     sx: {
                                         color: conflictingExperience ? '#ffb74d' : '#00FF41',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.68rem',
                                     },
                                 }}

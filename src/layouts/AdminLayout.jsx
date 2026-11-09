@@ -155,7 +155,7 @@ const AdminLayout = () => {
                                 <ListItemText
                                     primary={item.text}
                                     primaryTypographyProps={{
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                         fontSize: '0.85rem',
                                         fontWeight: active ? 600 : 400,
                                         color: active ? '#00FF41' : '#fff',
@@ -179,7 +179,7 @@ const AdminLayout = () => {
                         color: '#00FF41',
                         borderColor: 'rgba(0,255,65,0.3)',
                         fontSize: '0.75rem',
-                        fontFamily: 'Fira Code, monospace',
+                        fontFamily: 'Geist Mono, monospace',
                         fontWeight: 600,
                         '&:hover': { borderColor: '#00FF41', background: 'rgba(0,255,65,0.08)' },
                     }}
@@ -246,7 +246,7 @@ const AdminLayout = () => {
                         <Typography
                             variant="body2"
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.8rem',
                                 color: 'rgba(255,255,255,0.7)',
                             }}
@@ -266,7 +266,7 @@ const AdminLayout = () => {
                                 color: '#00FF41',
                                 borderColor: 'rgba(0,255,65,0.3)',
                                 fontSize: '0.75rem',
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontWeight: 700,
                                 px: 1.5,
                                 py: 0.5,
@@ -341,7 +341,7 @@ const AdminLayout = () => {
                     },
                 }}
             >
-                <DialogTitle sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 800 }}>
+                <DialogTitle sx={{ fontFamily: 'Geist, sans-serif', fontWeight: 800 }}>
                     ⚡ Purge System &amp; Database Caches?
                 </DialogTitle>
                 <DialogContent>
@@ -367,7 +367,7 @@ const AdminLayout = () => {
                             background: '#00FF41',
                             color: '#000',
                             fontWeight: 700,
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             '&:hover': { background: '#39FF14' },
                         }}
                     >
@@ -389,7 +389,7 @@ const AdminLayout = () => {
                     },
                 }}
             >
-                <DialogTitle sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, color: '#ff6b6b' }}>
+                <DialogTitle sx={{ fontFamily: 'Geist, sans-serif', fontWeight: 800, color: '#ff6b6b' }}>
                     Confirm Sign Out
                 </DialogTitle>
                 <DialogContent>
@@ -431,7 +431,7 @@ const AdminLayout = () => {
                     onClose={() => setSnackbar({ ...snackbar, open: false })}
                     severity={snackbar.severity}
                     sx={{
-                        fontFamily: 'Fira Code, monospace',
+                        fontFamily: 'Geist Mono, monospace',
                         fontSize: '0.8rem',
                         background: snackbar.severity === 'success' ? '#0a1a0f' : '#2a0d0d',
                         border: `1px solid ${snackbar.severity === 'success' ? '#00FF41' : '#ff4444'}`,

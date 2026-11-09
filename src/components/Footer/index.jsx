@@ -108,25 +108,25 @@ const Footer = () => {
                                 <Box>
                                     <Typography
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.95rem',
-                                            fontWeight: 800,
-                                            letterSpacing: '0.08em',
+                                            fontWeight: 700,
+                                            letterSpacing: '0.04em',
                                             color: '#ffffff',
                                             lineHeight: 1.2,
                                         }}
                                     >
-                                        {(profile?.name || 'ABHIJEET RAWAT').toUpperCase()}
+                                        {profile?.name || 'Abhijeet Rawat'}
                                     </Typography>
                                     <Typography
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.75rem',
                                             color: '#00FF41',
-                                            letterSpacing: '0.12em',
+                                            letterSpacing: '0.08em',
                                         }}
                                     >
-                                        &gt; Software Developer
+                                        Software Developer
                                     </Typography>
                                 </Box>
                             </Box>
@@ -135,7 +135,7 @@ const Footer = () => {
                                 sx={{
                                     color: 'rgba(255, 255, 255, 0.65)',
                                     fontSize: '0.85rem',
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     lineHeight: 1.6,
                                     maxWidth: '380px',
                                 }}
@@ -154,7 +154,7 @@ const Footer = () => {
                                         p: 0,
                                         minWidth: 0,
                                         color: '#00FF41',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.78rem',
                                         fontWeight: 600,
                                         letterSpacing: '0.04em',
@@ -179,15 +179,16 @@ const Footer = () => {
                     <Grid size={{ xs: 6, sm: 6, md: 3 }}>
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
-                                fontSize: '0.75rem',
-                                fontWeight: 700,
+                                fontFamily: 'Geist Mono, monospace',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
                                 color: '#00FF41',
-                                letterSpacing: '0.15em',
+                                letterSpacing: '0.12em',
                                 mb: 2,
+                                textTransform: 'uppercase',
                             }}
                         >
-                            {'// NAVIGATION'}
+                            Navigation
                         </Typography>
                         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
                             {FOOTER_NAV.map((nav) => (
@@ -197,7 +198,7 @@ const Footer = () => {
                                     sx={{
                                         color: 'rgba(255, 255, 255, 0.6)',
                                         fontSize: '0.85rem',
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                         cursor: 'pointer',
                                         display: 'inline-flex',
                                         alignItems: 'center',
@@ -215,7 +216,7 @@ const Footer = () => {
                                         component="span"
                                         className="footer-arrow"
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.75rem',
                                             color: '#00FF41',
                                             opacity: 0,
@@ -236,15 +237,16 @@ const Footer = () => {
                         <Grid size={{ xs: 6, sm: 6, md: 4 }}>
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
-                                    fontSize: '0.75rem',
-                                    fontWeight: 700,
+                                    fontFamily: 'Geist Mono, monospace',
+                                    fontSize: '0.78rem',
+                                    fontWeight: 600,
                                     color: '#00FF41',
-                                    letterSpacing: '0.15em',
+                                    letterSpacing: '0.12em',
                                     mb: 2,
+                                    textTransform: 'uppercase',
                                 }}
                             >
-                                {'// SOCIAL PROFILE'}
+                                Connect
                             </Typography>
 
                             {/* Social Buttons Grid */}
@@ -253,6 +255,7 @@ const Footer = () => {
                                     <Tooltip title={social.label} arrow key={social.label} placement="top">
                                         <motion.div whileHover={{ y: -3, scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                                             <IconButton
+                                                disableRipple
                                                 component="a"
                                                 href={social.href}
                                                 target="_blank"
@@ -299,7 +302,7 @@ const Footer = () => {
                         sx={{
                             color: 'rgba(255, 255, 255, 0.45)',
                             fontSize: '0.72rem',
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             textAlign: { xs: 'center', sm: 'left' },
                         }}
                     >
@@ -310,7 +313,7 @@ const Footer = () => {
                         sx={{
                             color: 'rgba(255, 255, 255, 0.35)',
                             fontSize: '0.7rem',
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             textAlign: { xs: 'center', sm: 'right' },
                         }}
                     >

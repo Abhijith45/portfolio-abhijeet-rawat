@@ -92,7 +92,7 @@ export const TechIcon = ({ name, icon, size = 42 }) => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     color: '#00FF41',
-                    fontFamily: 'Fira Code, monospace',
+                    fontFamily: 'Geist Mono, monospace',
                     fontWeight: 700,
                     fontSize: `${Math.max(size * 0.32, 11)}px`,
                     letterSpacing: '0.05em',

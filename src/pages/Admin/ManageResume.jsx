@@ -172,7 +172,7 @@ const ManageResume = () => {
                     <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
                         Profile & Social Links Configuration
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
                         {'// MANAGE RESUME, CONTACT CHANNELS & SOCIAL PROFILES'}
                     </Typography>
                 </Box>
@@ -188,7 +188,7 @@ const ManageResume = () => {
                                     color: isDirty ? '#ffaa00' : '#00FF41',
                                     border: `1px solid ${isDirty ? '#ffaa00' : '#00FF41'}`,
                                     fontWeight: 700,
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.72rem',
                                 }}
                             />
@@ -242,7 +242,7 @@ const ManageResume = () => {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                                 <LockIcon sx={{ color: 'rgba(255,255,255,0.4)', fontSize: 20 }} />
                                 <Box>
-                                    <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.72rem', fontFamily: 'Fira Code, monospace' }}>
+                                    <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace' }}>
                                         REGISTERED ACCOUNT EMAIL (CANNOT BE CHANGED):
                                     </Typography>
                                     <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
@@ -255,7 +255,7 @@ const ManageResume = () => {
                                 size="small"
                                 sx={{
                                     fontSize: '0.65rem',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     color: 'rgba(255,255,255,0.6)',
                                     background: 'rgba(255,255,255,0.06)',
                                 }}
@@ -264,7 +264,7 @@ const ManageResume = () => {
 
                         {resumeURL && (
                             <Box sx={{ mb: 4, p: 2, background: 'rgba(0,255,65,0.04)', border: '1px solid rgba(0,255,65,0.15)', borderRadius: '6px' }}>
-                                <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontFamily: 'Fira Code, monospace', mb: 0.5 }}>
+                                <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
                                     CURRENT RESUME LINK:
                                 </Typography>
                                 <Typography sx={{ color: '#00FF41', fontWeight: 600, wordBreak: 'break-all', fontSize: '0.9rem' }}>
@@ -285,7 +285,7 @@ const ManageResume = () => {
 
                         <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                             {/* Personal & Contact Details */}
-                            <Typography sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
+                            <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
                                 01 // PERSONAL & CONTACT DETAILS
                             </Typography>
                             <Grid container spacing={2}>
@@ -329,7 +329,7 @@ const ManageResume = () => {
                             <Divider sx={{ borderColor: 'rgba(255,255,255,0.08)' }} />
 
                             {/* Social & Coding Profiles */}
-                            <Typography sx={{ color: '#00FF41', fontFamily: 'Fira Code, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
+                            <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
                                 02 // SOCIAL & CODING PROFILES (Leave blank to hide icon)
                             </Typography>
                             <Grid container spacing={2}>

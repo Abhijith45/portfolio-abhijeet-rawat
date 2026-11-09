@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Container, Typography, IconButton, CircularProgress } from '@mui/material';
+import { Box, Container, Typography, IconButton } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -45,15 +45,11 @@ const fallbackReviews = [
 ];
 
 const ReviewSection = () => {
-    const { reviews, loading } = useReviews();
+    const { reviews } = useReviews();
     const [currentIndex, setCurrentIndex] = useState(0);
 
-    // If loading or no reviews are available from database, do not render this section
-    if (loading || !reviews || reviews.length === 0) {
-        return null;
-    }
-
-    const totalReviews = reviews.length;
+    const displayReviews = (reviews && reviews.length > 0) ? reviews : fallbackReviews;
+    const totalReviews = displayReviews.length;
 
     // Window of 3 reviews to display at a time
     const itemsPerPage = 3;
@@ -67,28 +63,31 @@ const ReviewSection = () => {
         setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
     };
 
-    const visibleReviews = reviews.slice(currentIndex, currentIndex + itemsPerPage);
+    const visibleReviews = displayReviews.slice(currentIndex, currentIndex + itemsPerPage);
 
     return (
-        <Box sx={{ py: { xs: 5, sm: 7, md: 10 }, position: 'relative' }}>
+        <Box component="section" id="reviews" sx={{ py: { xs: 6, sm: 8, md: 12 }, position: 'relative' }}>
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
                 {/* Header with Title and Scroll < > buttons */}
                 <Box
                     sx={{
                         display: 'flex',
+                        flexDirection: { xs: 'column', sm: 'row' },
                         alignItems: { xs: 'flex-start', sm: 'flex-end' },
                         justifyContent: 'space-between',
-                        mb: { xs: 4, md: 5, lg: 8 },
+                        gap: 2,
+                        mb: { xs: 4, md: 5, lg: 6 },
                     }}
                 >
                     <motion.div initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: { xs: '0.75rem', sm: '0.85rem' },
                                 color: '#00FF41',
                                 letterSpacing: '0.2em',
                                 mb: 1,
+                                textTransform: 'uppercase',
                             }}
                         >
                             {'/* CLIENT FEEDBACK */'}
@@ -96,29 +95,22 @@ const ReviewSection = () => {
                         <Typography
                             variant="h2"
                             sx={{
-                                fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.8rem' },
-                                fontWeight: 800,
+                                fontSize: { xs: '1.8rem', sm: '2.4rem', md: '3rem' },
+                                fontWeight: 700,
                                 color: '#fff',
-                                letterSpacing: '-0.02em',
+                                letterSpacing: '-0.025em',
+                                textWrap: 'balance',
                             }}
                         >
                             What Clients Say
                         </Typography>
                     </motion.div>
-                </Box>
-                <Box
-                    sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-end',
-                        mb: { xs: 4, md: 5 },
-                    }}
-                >
-                    <motion.div initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+
                     {/* Navigation < > Buttons shown if more than 3 reviews */}
                     {totalReviews > 3 && (
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
                             <IconButton
+                                disableRipple
                                 onClick={handlePrev}
                                 aria-label="Previous reviews"
                                 sx={{
@@ -131,13 +123,14 @@ const ReviewSection = () => {
                                     '&:hover': {
                                         background: '#00FF41',
                                         color: '#000',
-                                        borderColor: 'rgba(0, 255, 65, 0.3)'
+                                        borderColor: 'rgba(0, 255, 65, 0.3)',
                                     },
                                 }}
                             >
                                 <ChevronLeftIcon sx={{ fontSize: 20 }} />
                             </IconButton>
                             <IconButton
+                                disableRipple
                                 onClick={handleNext}
                                 aria-label="Next reviews"
                                 sx={{
@@ -157,51 +150,35 @@ const ReviewSection = () => {
                             </IconButton>
                         </Box>
                     )}
-                    </motion.div>
-
                 </Box>
 
                 {/* Reviews Display Grid */}
                 <AnimatePresence mode="wait">
-                    {loading ? (
-                        <motion.div
-                            key="loading"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2 }}
+                    <motion.div
+                        key={currentIndex}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -20 }}
+                        transition={{ duration: 0.35, ease: 'easeOut' }}
+                    >
+                        <Box
+                            sx={{
+                                display: 'grid',
+                                gridTemplateColumns: {
+                                    xs: '1fr',
+                                    sm: 'repeat(2, 1fr)',
+                                    md: 'repeat(3, 1fr)',
+                                },
+                                gap: { xs: 2.5, sm: 3, md: 3.5 },
+                            }}
                         >
-                            <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-                                <CircularProgress sx={{ color: '#00FF41' }} />
-                            </Box>
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key={currentIndex}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.35, ease: 'easeOut' }}
-                        >
-                            <Box
-                                sx={{
-                                    display: 'grid',
-                                    gridTemplateColumns: {
-                                        xs: '1fr',
-                                        sm: 'repeat(2, 1fr)',
-                                        md: 'repeat(3, 1fr)',
-                                    },
-                                    gap: { xs: 2.5, sm: 3, md: 3.5 },
-                                }}
-                            >
-                                {visibleReviews.map((review, index) => (
-                                    <Box key={review._id || currentIndex + index} sx={{ height: '100%' }}>
-                                        <ReviewCard review={review} index={currentIndex + index + 1} />
-                                    </Box>
-                                ))}
-                            </Box>
-                        </motion.div>
-                    )}
+                            {visibleReviews.map((review, index) => (
+                                <Box key={review._id || currentIndex + index} sx={{ height: '100%' }}>
+                                    <ReviewCard review={review} index={currentIndex + index + 1} />
+                                </Box>
+                            ))}
+                        </Box>
+                    </motion.div>
                 </AnimatePresence>
             </Container>
         </Box>

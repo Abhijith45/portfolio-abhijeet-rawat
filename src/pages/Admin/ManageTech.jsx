@@ -163,7 +163,7 @@ const ManageTech = () => {
                     <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
                         Manage Technologies
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
                         {`// SKILLS, FRAMEWORKS & TOOLS IN TRADE (${technologies.length} TOTAL)`}
                     </Typography>
                 </Box>
@@ -199,7 +199,7 @@ const ManageTech = () => {
                             >
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.8rem',
                                         color: '#00FF41',
                                         letterSpacing: '0.1em',
@@ -246,11 +246,11 @@ const ManageTech = () => {
                                                             background: 'rgba(0,255,65,0.06)',
                                                             color: '#00FF41',
                                                             border: '1px solid rgba(0,255,65,0.2)',
-                                                            fontFamily: 'Fira Code, monospace',
+                                                            fontFamily: 'Geist Mono, monospace',
                                                         }}
                                                     />
                                                     {tech.icon && (
-                                                        <Typography sx={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem', fontFamily: 'Fira Code, monospace' }}>
+                                                        <Typography sx={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem', fontFamily: 'Geist Mono, monospace' }}>
                                                             ({tech.icon})
                                                         </Typography>
                                                     )}
@@ -291,7 +291,7 @@ const ManageTech = () => {
                 fullWidth
                 PaperProps={{ sx: { background: '#0a0a0a', border: '1px solid rgba(0,255,65,0.2)', color: '#fff' } }}
             >
-                <DialogTitle sx={{ fontFamily: 'Inter, sans-serif', fontWeight: 700 }}>
+                <DialogTitle sx={{ fontFamily: 'Geist, sans-serif', fontWeight: 700 }}>
                     {editingTech ? 'Edit Technology' : 'Add New Technology'}
                 </DialogTitle>
                 <Box component="form" onSubmit={handleSubmit}>

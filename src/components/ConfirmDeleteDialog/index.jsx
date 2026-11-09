@@ -59,7 +59,7 @@ const ConfirmDeleteDialog = ({
                     <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.2 }}>
                         {title}
                     </Typography>
-                    <Typography sx={{ color: '#ff4d4f', fontFamily: 'Fira Code, monospace', fontSize: '0.7rem', letterSpacing: '0.05em' }}>
+                    <Typography sx={{ color: '#ff4d4f', fontFamily: 'Geist Mono, monospace', fontSize: '0.7rem', letterSpacing: '0.05em' }}>
                         {'// PERMANENT_REMOVAL_WARNING'}
                     </Typography>
                 </Box>

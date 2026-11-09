@@ -98,8 +98,8 @@ const AdminDashboard = () => {
                 <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff', mb: 0.5 }}>
                     System Overview
                 </Typography>
-                <Typography sx={{ fontFamily: 'Fira Code, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
-                    {'// PORTFOLIO METRICS & CONTENT STATUS'}
+                <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    Portfolio Metrics & Status
                 </Typography>
             </Box>
 
@@ -145,7 +145,7 @@ const AdminDashboard = () => {
                                                 color: '#ffaa00',
                                                 fontSize: '0.65rem',
                                                 fontWeight: 700,
-                                                fontFamily: 'Fira Code, monospace',
+                                                fontFamily: 'Geist Mono, monospace',
                                             }}
                                         >
                                             {c.badge}

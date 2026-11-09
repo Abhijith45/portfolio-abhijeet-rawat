@@ -190,7 +190,7 @@ const ReviewComponent = ({
                         />
                         <Typography
                             sx={{
-                                fontFamily: 'Inter, sans-serif',
+                                fontFamily: 'Geist, sans-serif',
                                 fontWeight: 100,
                                 fontSize: { xs: '1.5rem', sm: '2.2rem', md: '2.8rem' },
                                 letterSpacing: '-0.02em',
@@ -205,7 +205,7 @@ const ReviewComponent = ({
 
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.8rem',
                                 color: '#00FF41',
                                 letterSpacing: '0.1em',
@@ -217,7 +217,7 @@ const ReviewComponent = ({
 
                         <Typography
                             sx={{
-                                fontFamily: 'Inter, sans-serif',
+                                fontFamily: 'Geist, sans-serif',
                                 fontSize: { xs: '1rem', sm: '1.15rem' },
                                 color: 'rgba(255, 255, 255, 0.82)',
                                 lineHeight: 1.65,
@@ -234,7 +234,7 @@ const ReviewComponent = ({
                             <Typography
                                 variant="h5"
                                 sx={{
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     fontWeight: 800,
                                     color: '#ffffff',
                                     mb: 1,
@@ -246,7 +246,7 @@ const ReviewComponent = ({
 
                             <Typography
                                 sx={{
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     color: 'rgba(255, 255, 255, 0.65)',
                                     fontSize: { xs: '0.85rem', sm: '0.92rem' },
                                     lineHeight: 1.6,
@@ -266,7 +266,7 @@ const ReviewComponent = ({
                                 sx={{
                                     background: '#00FF41aa',
                                     color: '#000000',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontWeight: 800,
                                     fontSize: '0.88rem',
                                     letterSpacing: '0.12em',
@@ -319,7 +319,7 @@ const ReviewComponent = ({
                     <Box>
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
+                                fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.72rem',
                                 color: '#00FF41',
                                 letterSpacing: '0.12em',
@@ -330,7 +330,7 @@ const ReviewComponent = ({
                         </Typography>
                         <Typography
                             sx={{
-                                fontFamily: 'Inter, sans-serif',
+                                fontFamily: 'Geist, sans-serif',
                                 fontWeight: 800,
                                 color: '#ffffff',
                                 fontSize: { xs: '1.15rem', sm: '1.35rem' },
