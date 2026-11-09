@@ -1,11 +1,9 @@
 import React from 'react';
-import { Box, Container, Typography, Grid } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 import useSEO from '../../hooks/useSEO';
-import TechStackSection from '../../sections/TechStackSection';
 import ExperienceTimeline from '../../sections/ExperienceTimeline';
 import EducationSection from '../../sections/EducationSection';
-import ReviewSection from '../../sections/ReviewSection';
 
 const About = () => {
     useSEO({
@@ -18,9 +16,9 @@ const About = () => {
     });
 
     return (
-        <>
+        <main>
             {/* Hero Section */}
-            <Box sx={{ pt: { xs: 6, md: 10 }, pb: 4 }}>
+            <Box component="section" sx={{ pt: { xs: 12, md: 14 }, pb: 4 }}>
                 <Container maxWidth="lg">
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
@@ -29,15 +27,16 @@ const About = () => {
                     >
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
-                                fontSize: '0.75rem',
+                                fontFamily: 'Geist Mono, monospace',
+                                fontSize: '0.78rem',
                                 color: '#00FF41',
-                                letterSpacing: '0.2em',
+                                letterSpacing: '0.15em',
                                 mb: 1.5,
-                                opacity: 0.8,
+                                textTransform: 'uppercase',
+                                fontWeight: 500,
                             }}
                         >
-                            {'// BIOGRAPHY'}
+                            Background & Overview
                         </Typography>
                     </motion.div>
 
@@ -49,15 +48,16 @@ const About = () => {
                         <Typography
                             variant="h1"
                             sx={{
-                                fontSize: { xs: '3rem', md: '4.5rem' },
-                                fontWeight: 800,
+                                fontSize: { xs: '2.8rem', md: '4.2rem' },
+                                fontWeight: 700,
                                 lineHeight: 1.05,
                                 letterSpacing: '-0.03em',
-                                mb: 6,
+                                mb: 5,
+                                textWrap: 'balance',
                             }}
                         >
                             About{' '}
-                            <Box component="span" sx={{ color: '#00FF41', fontStyle: 'italic' }}>
+                            <Box component="span" sx={{ color: '#00FF41' }}>
                                 Me
                             </Box>
                         </Typography>
@@ -98,8 +98,7 @@ const About = () => {
 
             {/* Education Section */}
             <EducationSection />
-
-        </>
+        </main>
     );
 };
 

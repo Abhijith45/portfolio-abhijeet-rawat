@@ -1,10 +1,12 @@
 import React from 'react';
 import useSEO from '../../hooks/useSEO';
 import HeroSection from '../../sections/HeroSection';
-import ApproachSection from '../../sections/ApproachSection';
+import TaglineReveal from '../../components/TaglineReveal';
 import ProjectsSection from '../../sections/ProjectsSection';
 import TechStackSection from '../../sections/TechStackSection';
-import ReviewSection from '../../sections/ReviewSection';
+import ApproachSection from '../../sections/ApproachSection';
+import EngineeringHighlights from '../../sections/EngineeringHighlights';
+import FAQSection from '../../sections/FAQSection';
 
 const Home = () => {
     useSEO({
@@ -17,13 +19,15 @@ const Home = () => {
     });
 
     return (
-        <>
+        <main>
             <HeroSection />
-            <ApproachSection />
+            <TaglineReveal />
             <ProjectsSection />
             <TechStackSection />
-            <ReviewSection />
-        </>
+            <ApproachSection />
+            <EngineeringHighlights />
+            <FAQSection />
+        </main>
     );
 };
 

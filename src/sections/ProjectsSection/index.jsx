@@ -7,6 +7,36 @@ import ProjectCard from '../../components/ProjectCard';
 import { projectsApi } from '../../services/api';
 import useCacheSubscription from '../../hooks/useCacheSubscription';
 
+const fallbackFeaturedProjects = [
+    {
+        _id: 'featured-fb-1',
+        title: 'Cyberpunk Portfolio & Admin Engine',
+        description: 'Full-stack developer portfolio and management platform built with React and Node.js.',
+        techStack: ['React', 'Node.js', 'Express', 'MongoDB'],
+        category: 'Full Stack',
+        liveURL: 'https://abhijeet-rawat-portfolio.netlify.app',
+        githubURL: 'https://github.com/Abhijith45/portfolio-abhijeet-rawat',
+    },
+    {
+        _id: 'featured-fb-2',
+        title: 'Lead Distribution CRM',
+        description: 'Enterprise workflow engine automating inbound lead capture, qualification, and routing.',
+        techStack: ['Node.js', 'Express', 'MongoDB', 'REST APIs'],
+        category: 'Backend & API',
+        liveURL: 'https://github.com/Abhijith45',
+        githubURL: 'https://github.com/Abhijith45',
+    },
+    {
+        _id: 'featured-fb-3',
+        title: 'Dynamic Webhook Integration Hub',
+        description: 'Serverless integration bridge processing incoming event streams and Google Sheets pipelines.',
+        techStack: ['JavaScript', 'Webhooks', 'Google Apps Script', 'Node.js'],
+        category: 'Automation & Scripts',
+        liveURL: 'https://github.com/Abhijith45',
+        githubURL: 'https://github.com/Abhijith45',
+    },
+];
+
 const containerVariants = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.1 } },
@@ -18,9 +48,8 @@ const cardVariants = {
 };
 
 const ProjectsSection = () => {
-    const [projects, setProjects] = useState([]);
+    const [projects, setProjects] = useState(fallbackFeaturedProjects);
     const [hasMore, setHasMore] = useState(false);
-    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     const fetchProjects = async () => {
@@ -29,14 +58,9 @@ const ProjectsSection = () => {
             if (res.data?.success && Array.isArray(res.data?.data) && res.data.data.length > 0) {
                 setProjects(res.data.data);
                 setHasMore(Boolean(res.data.hasMore));
-            } else {
-                setProjects([]);
             }
         } catch (err) {
-            console.warn('Failed to fetch featured projects:', err.message);
-            setProjects([]);
-        } finally {
-            setLoading(false);
+            console.warn('Using fallback featured projects:', err.message);
         }
     };
 
@@ -47,37 +71,40 @@ const ProjectsSection = () => {
     // Subscribe to cache invalidation / purge events
     useCacheSubscription('projects', fetchProjects);
 
-    // Do not render this section if loading or if there are 0 featured projects in DB
-    if (loading || !projects || projects.length === 0) {
+    // Render projects (fallback or dynamic)
+    if (!projects || projects.length === 0) {
         return null;
     }
 
     return (
-        <Box id="projects" sx={{ py: { xs: 5, sm: 7, md: 10 }, position: 'relative' }}>
+        <Box component="section" id="projects" sx={{ py: { xs: 6, sm: 8, md: 12 }, position: 'relative' }}>
             {/* Constrained container maxWidth to 1200px matching Navbar & other sections */}
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
                 <motion.div initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                     <Typography
                         align="center"
                         sx={{
-                            fontFamily: 'Fira Code, monospace',
-                            fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.78rem',
                             color: '#00FF41',
-                            letterSpacing: '0.2em',
+                            letterSpacing: '0.15em',
                             mb: 1.5,
+                            textTransform: 'uppercase',
+                            fontWeight: 500,
                         }}
                     >
-                        {'// MY WORK //'}
+                        Portfolio Projects
                     </Typography>
                     <Typography
                         variant="h2"
                         align="center"
                         sx={{
-                            fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.8rem' },
-                            fontWeight: 800,
+                            fontSize: { xs: '1.8rem', sm: '2.4rem', md: '3rem' },
+                            fontWeight: 700,
                             color: '#fff',
-                            letterSpacing: '-0.02em',
+                            letterSpacing: '-0.025em',
                             mb: { xs: 4, md: 6 },
+                            textWrap: 'balance',
                         }}
                     >
                         Featured Projects
@@ -116,7 +143,7 @@ const ProjectsSection = () => {
                                     color: '#00FF41',
                                     border: '1px solid #00FF41',
                                     borderRadius: '6px',
-                                    fontFamily: 'Fira Code, monospace',
+                                    fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.8rem',
                                     fontWeight: 700,
                                     letterSpacing: '0.1em',

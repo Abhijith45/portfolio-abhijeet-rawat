@@ -23,20 +23,25 @@ const theme = createTheme({
     divider: 'rgba(0, 255, 65, 0.15)',
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     h1: {
-      fontWeight: 800,
-      letterSpacing: '-0.02em',
+      fontWeight: 700,
+      letterSpacing: '-0.03em',
+      lineHeight: 1.1,
     },
     h2: {
-      fontWeight: 700,
-      letterSpacing: '-0.01em',
+      fontWeight: 600,
+      letterSpacing: '-0.02em',
+      lineHeight: 1.15,
     },
     h3: {
-      fontWeight: 700,
+      fontWeight: 600,
+      letterSpacing: '-0.015em',
+      lineHeight: 1.2,
     },
     h4: {
       fontWeight: 600,
+      letterSpacing: '-0.01em',
     },
     h5: {
       fontWeight: 600,
@@ -49,7 +54,7 @@ const theme = createTheme({
       fontWeight: 600,
     },
     code: {
-      fontFamily: '"Fira Code", "JetBrains Mono", "Courier New", monospace',
+      fontFamily: '"Geist Mono", "JetBrains Mono", monospace',
     },
   },
   shape: {

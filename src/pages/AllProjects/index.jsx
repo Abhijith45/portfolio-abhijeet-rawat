@@ -134,7 +134,7 @@ const AllProjects = () => {
     const hasMore = visibleCount < projects.length;
 
     return (
-        <Box sx={{ pt: { xs: 2, md: 4 }, pb: { xs: 8, md: 14 }, minHeight: '100vh', background: 'none' }}>
+        <Box component="main" sx={{ pt: { xs: 12, md: 14 }, pb: { xs: 8, md: 14 }, minHeight: '100vh', background: 'none' }}>
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
                 {/* Back button */}
                 <Box sx={{ mb: 2 }}>
@@ -146,7 +146,7 @@ const AllProjects = () => {
                         onClick={() => navigate('/')}
                         sx={{
                             color: 'rgba(255, 255, 255, 0.7)',
-                            fontFamily: 'Fira Code, monospace',
+                            fontFamily: 'Geist Mono, monospace',
                             fontSize: '0.8rem',
                             letterSpacing: '0.05em',
                             '&:hover': { color: '#00FF41', background: 'transparent' },
@@ -160,23 +160,26 @@ const AllProjects = () => {
                 <MotionDiv initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
                     <Typography
                         sx={{
-                            fontFamily: 'Fira Code, monospace',
-                            fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.78rem',
                             color: '#00FF41',
-                            letterSpacing: '0.2em',
+                            letterSpacing: '0.15em',
                             mb: 0.75,
+                            textTransform: 'uppercase',
+                            fontWeight: 500,
                         }}
                     >
-                        {`// MY PROJECTS (${projects?.length || 0})`}
+                        {`Project Archive (${projects?.length || 0})`}
                     </Typography>
                     <Typography
                         variant="h1"
                         sx={{
-                            fontSize: { xs: '2rem', sm: '2.6rem', md: '3.2rem' },
-                            fontWeight: 900,
-                            letterSpacing: '-0.03em',
+                            fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.4rem' },
+                            fontWeight: 700,
+                            letterSpacing: '-0.025em',
                             color: '#fff',
                             mb: 3,
+                            textWrap: 'balance',
                         }}
                     >
                         All Works &amp;{' '}
@@ -229,7 +232,7 @@ const AllProjects = () => {
                                         <CircularProgress size={22} sx={{ color: '#00FF41' }} />
                                         <Typography
                                             sx={{
-                                                fontFamily: 'Fira Code, monospace',
+                                                fontFamily: 'Geist Mono, monospace',
                                                 fontSize: '0.8rem',
                                                 color: '#00FF41',
                                                 letterSpacing: '0.1em',
@@ -247,7 +250,7 @@ const AllProjects = () => {
                                         sx={{
                                             borderColor: 'rgba(0, 255, 65, 0.3)',
                                             color: '#00FF41',
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.8rem',
                                             fontWeight: 600,
                                             letterSpacing: '0.08em',
@@ -285,7 +288,7 @@ const AllProjects = () => {
                                 <CheckCircleOutlineIcon sx={{ fontSize: 16, color: '#00FF41' }} />
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.8rem',
                                         letterSpacing: '0.08em',
                                     }}

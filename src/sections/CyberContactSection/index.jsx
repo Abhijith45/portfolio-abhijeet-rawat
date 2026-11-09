@@ -56,7 +56,7 @@ const CyberContactSection = () => {
 
     const values = watch();
 
-    const isNameValid = !errors.name && Boolean(values.name && values.name.trim().length >= 2 && /^[a-zA-Z\s]+$/.test(values.name));
+    const isNameValid = !errors.name && Boolean(values.name && values.name.trim().length >= 2 && /^[a-zA-Z\s'.-]+$/.test(values.name.trim()));
     const isEmailValid = !errors.email && Boolean(values.email && values.email.trim().length >= 5 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()));
     const isMessageValid = !errors.message && Boolean(values.message && values.message.trim().length >= 10);
 
@@ -134,7 +134,7 @@ const CyberContactSection = () => {
             '& .MuiInputLabel-root': {
                 color: '#ffffff',
                 fontSize: '0.75rem',
-                fontFamily: 'Fira Code, monospace',
+                fontFamily: 'Geist Mono, monospace',
                 letterSpacing: '0.1em',
             },
             '& .MuiInputLabel-root.Mui-focused': { color: '#00ff41' },
@@ -148,7 +148,7 @@ const CyberContactSection = () => {
             },
             '& .MuiFormHelperText-root': {
                 color: '#ff4444',
-                fontFamily: 'Fira Code, monospace',
+                fontFamily: 'Geist Mono, monospace',
                 fontSize: '0.72rem',
                 mt: 0.5,
             },
@@ -157,8 +157,11 @@ const CyberContactSection = () => {
 
     return (
         <Box
+            component="section"
+            id="contact"
             sx={{
-                py: { xs: 5, sm: 6, md: 8 },
+                pt: { xs: 12, md: 14 },
+                pb: { xs: 6, sm: 8, md: 12 },
                 position: 'relative',
                 overflow: 'hidden',
             }}
@@ -176,28 +179,30 @@ const CyberContactSection = () => {
                             {/* Mono Tag */}
                             <Typography
                                 sx={{
-                                    fontFamily: 'Fira Code, monospace',
-                                    fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                                    fontFamily: 'Geist Mono, monospace',
+                                    fontSize: '0.78rem',
                                     color: '#00FF41',
                                     letterSpacing: '0.15em',
                                     mb: 2.5,
                                     fontWeight: 500,
+                                    textTransform: 'uppercase',
                                 }}
                             >
-                                {'// CONTACT'}
+                                Contact & Inquiries
                             </Typography>
 
                             {/* Big Bold Headline */}
                             <Typography
                                 variant="h2"
                                 sx={{
-                                    fontFamily: 'Inter, sans-serif',
-                                    fontSize: { xs: '2.2rem', sm: '3.2rem', md: '4.2rem' },
-                                    fontWeight: 900,
+                                    fontFamily: 'Geist, sans-serif',
+                                    fontSize: { xs: '2.2rem', sm: '3.2rem', md: '4rem' },
+                                    fontWeight: 700,
                                     lineHeight: 1.08,
-                                    letterSpacing: '-0.03em',
+                                    letterSpacing: '-0.025em',
                                     color: '#ffffff',
                                     mb: 0.5,
+                                    textWrap: 'balance',
                                 }}
                             >
                                 Let's build
@@ -205,11 +210,11 @@ const CyberContactSection = () => {
                             <Typography
                                 variant="h1"
                                 sx={{
-                                    fontFamily: 'Inter, sans-serif',
-                                    fontSize: { xs: '2.4rem', sm: '3.6rem', md: '5.2rem' },
-                                    fontWeight: 900,
+                                    fontFamily: 'Geist, sans-serif',
+                                    fontSize: { xs: '2.4rem', sm: '3.6rem', md: '4.8rem' },
+                                    fontWeight: 700,
                                     lineHeight: 1.08,
-                                    letterSpacing: '-0.03em',
+                                    letterSpacing: '-0.025em',
                                     color: '#00FF41',
                                     mb: { xs: 2.5, md: 4 },
                                 }}
@@ -243,7 +248,7 @@ const CyberContactSection = () => {
                             <Box sx={{ mt: { xs: 3.5, md: 4 } }}>
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.72rem',
                                         color: '#00FF41',
                                         letterSpacing: '0.12em',
@@ -296,7 +301,7 @@ const CyberContactSection = () => {
                                     <Typography
                                         className="email-text"
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: { xs: '0.82rem', sm: '0.9rem' },
                                             fontWeight: 600,
                                             letterSpacing: '0.02em',
@@ -355,7 +360,7 @@ const CyberContactSection = () => {
                             >
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.7rem',
                                         color: '#00FF41',
                                         letterSpacing: '0.12em',
@@ -367,7 +372,7 @@ const CyberContactSection = () => {
                                 </Typography>
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                         fontWeight: 600,
                                         fontSize: { xs: '0.75rem', sm: '0.85rem', md: '0.95rem' },
                                         color: '#ffffff',
@@ -396,7 +401,7 @@ const CyberContactSection = () => {
                                 <Box sx={{ mb: 2.8 }}>
                                     <Typography
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.72rem',
                                             color: '#ffffff',
                                             letterSpacing: '0.1em',
@@ -412,23 +417,6 @@ const CyberContactSection = () => {
                                         size="small"
                                         disabled={isSubmitting}
                                         {...register('name')}
-                                        onKeyDown={(e) => {
-                                            if (
-                                                e.ctrlKey || e.metaKey ||
-                                                ['Backspace', 'Tab', 'Enter', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)
-                                            ) {
-                                                return;
-                                            }
-                                            if (!/^[a-zA-Z\s]$/.test(e.key)) {
-                                                e.preventDefault();
-                                            }
-                                        }}
-                                        slotProps={{
-                                            htmlInput: {
-                                                pattern: '[A-Za-z ]+',
-                                                title: 'Only alphabets allowed',
-                                            },
-                                        }}
                                         error={!!errors.name}
                                         helperText={errors.name?.message}
                                         sx={getInputStyles(!!errors.name, isNameValid)}
@@ -439,7 +427,7 @@ const CyberContactSection = () => {
                                 <Box sx={{ mb: 2.8 }}>
                                     <Typography
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.72rem',
                                             color: '#ffffff',
                                             letterSpacing: '0.1em',
@@ -466,7 +454,7 @@ const CyberContactSection = () => {
                                 <Box sx={{ mb: 2.5 }}>
                                     <Typography
                                         sx={{
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.72rem',
                                             color: '#ffffff',
                                             letterSpacing: '0.1em',
@@ -495,7 +483,7 @@ const CyberContactSection = () => {
                                         severity="error"
                                         sx={{
                                             mb: 2.5,
-                                            fontFamily: 'Fira Code, monospace',
+                                            fontFamily: 'Geist Mono, monospace',
                                             fontSize: '0.8rem',
                                         }}
                                     >
@@ -512,7 +500,7 @@ const CyberContactSection = () => {
                                     sx={{
                                         background: (!isValid || isSubmitting) ? 'rgba(255, 255, 255, 0.08)' : '#00FF41',
                                         color: (!isValid || isSubmitting) ? 'rgba(255, 255, 255, 0.3)' : '#000000',
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontWeight: 800,
                                         fontSize: '0.82rem',
                                         letterSpacing: '0.14em',
@@ -565,7 +553,7 @@ const CyberContactSection = () => {
                                 />
                                 <Typography
                                     sx={{
-                                        fontFamily: 'Fira Code, monospace',
+                                        fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.75rem',
                                         color: '#00FF41',
                                         letterSpacing: '0.08em',
@@ -603,7 +591,7 @@ const CyberContactSection = () => {
                                         color: 'rgba(255, 255, 255, 0.55)',
                                         fontSize: '0.75rem',
                                         lineHeight: 1.6,
-                                        fontFamily: 'Inter, sans-serif',
+                                        fontFamily: 'Geist, sans-serif',
                                     }}
                                 >
                                     Your data is handled securely. I only use your email to respond to your inquiry and never

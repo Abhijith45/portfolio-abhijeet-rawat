@@ -13,10 +13,10 @@ const Contact = () => {
     });
 
     return (
-        <>
+        <main>
             {/* Cyberpunk Contact Redesign Section */}
             <CyberContactSection />
-        </>
+        </main>
     );
 };
 

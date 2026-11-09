@@ -39,7 +39,7 @@ const Navbar = () => {
     // Scroll Spy for Home page hash sections (Work/Projects and Skills)
     useEffect(() => {
         if (location.pathname !== '/') {
-            setActiveSection('');
+            if (activeSection !== '') setActiveSection('');
             return;
         }
 
@@ -68,11 +68,11 @@ const Navbar = () => {
         handleScroll();
 
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [location.pathname]);
+    }, [location.pathname, activeSection]);
 
     const scrolled = useScrollTrigger({
         disableHysteresis: true,
-        threshold: 50,
+        threshold: 20,
     });
 
     const scrollToSection = (hash) => {
@@ -107,18 +107,28 @@ const Navbar = () => {
     return (
         <>
             <AppBar
+                component="header"
                 position="fixed"
                 elevation={0}
                 sx={{
-                    background: scrolled
-                        ? 'rgba(0,0,0,0.95)'
-                        : 'transparent',
-                    backdropFilter: scrolled ? 'blur(10px)' : 'none',
-                    borderBottom: scrolled ? '1px solid rgba(0,255,65,0.1)' : 'none',
-                    transition: 'all 0.3s ease',
+                    top: { xs: 8, md: 16 },
+                    left: 0,
+                    right: 0,
+                    maxWidth: '1100px',
+                    width: { xs: 'calc(100% - 24px)', md: 'calc(100% - 48px)' },
+                    mx: 'auto',
+                    borderRadius: '12px',
+                    background: scrolled ? 'rgba(5, 5, 5, 0.88)' : 'rgba(5, 5, 5, 0.65)',
+                    backdropFilter: 'blur(16px)',
+                    border: '1px solid rgba(0, 255, 65, 0.22)',
+                    boxShadow: scrolled
+                        ? '0 12px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 65, 0.08)'
+                        : '0 8px 24px rgba(0, 0, 0, 0.4)',
+                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                    zIndex: 1200,
                 }}
             >
-                <Toolbar sx={{ py: 1, maxWidth: '1200px', width: '100%', mx: 'auto', px: { xs: 2, md: 4 } }}>
+                <Toolbar sx={{ py: 0.5, px: { xs: 2, md: 3 }, minHeight: { xs: 56, sm: 64 } }}>
                     {/* Logo */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
@@ -147,7 +157,7 @@ const Navbar = () => {
                                 src={portfolioFavicon}
                                 alt="Abhijeet Rawat logo"
                                 sx={{
-                                    width: { xs: 36, sm: 44, md: 52 },
+                                    width: { xs: 34, sm: 40, md: 46 },
                                     height: 'auto',
                                     maxWidth: '100%',
                                     objectFit: 'contain',
@@ -173,13 +183,20 @@ const Navbar = () => {
                                         onClick={() => handleNavClick(item)}
                                         sx={{
                                             color: isItemActive(item) ? '#00FF41' : 'rgba(255,255,255,0.7)',
-                                            fontFamily: 'Inter, sans-serif',
+                                            fontFamily: 'Geist, sans-serif',
                                             fontSize: '0.85rem',
                                             fontWeight: isItemActive(item) ? 700 : 500,
                                             letterSpacing: '0.05em',
                                             px: 2,
+                                            py: 0.75,
+                                            borderRadius: '8px',
                                             position: 'relative',
-                                            '&:hover': { color: '#ffffff', background: 'transparent' },
+                                            transition: 'all 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+                                            background: isItemActive(item) ? 'rgba(0, 255, 65, 0.08)' : 'transparent',
+                                            '&:hover': {
+                                                color: '#ffffff',
+                                                background: 'rgba(0, 255, 65, 0.12)'
+                                            },
                                             textTransform: 'uppercase',
                                         }}
                                     >
@@ -193,6 +210,7 @@ const Navbar = () => {
                     {/* Mobile Menu Icon */}
                     {isMobile && (
                         <IconButton
+                            disableRipple
                             onClick={() => setDrawerOpen(true)}
                             aria-label="Open mobile navigation menu"
                             sx={{
@@ -251,7 +269,7 @@ const Navbar = () => {
                                     <ListItemText
                                         primary={item.label}
                                         primaryTypographyProps={{
-                                            fontFamily: 'Inter, sans-serif',
+                                            fontFamily: 'Geist, sans-serif',
                                             fontWeight: isItemActive(item) ? 700 : 500,
                                             color: isItemActive(item) ? '#00FF41' : '#fff',
                                             letterSpacing: '0.1em',

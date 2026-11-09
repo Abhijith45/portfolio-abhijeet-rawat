@@ -96,31 +96,34 @@ const EducationSection = () => {
     }, []);
 
     return (
-        <Box id="education" sx={{ py: { xs: 5, sm: 7, md: 10 }, position: 'relative' }}>
+        <Box component="section" id="education" sx={{ py: { xs: 6, sm: 8, md: 12 }, position: 'relative' }}>
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
                 {/* Section Header */}
                 <motion.div initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                     <Typography
                         align="center"
                         sx={{
-                            fontFamily: 'Fira Code, monospace',
-                            fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.78rem',
                             color: '#00FF41',
-                            letterSpacing: '0.2em',
+                            letterSpacing: '0.15em',
                             mb: 1.5,
+                            textTransform: 'uppercase',
+                            fontWeight: 500,
                         }}
                     >
-                        {'// About My'}
+                        Academic Background
                     </Typography>
                     <Typography
                         variant="h2"
                         align="center"
                         sx={{
-                            fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.8rem' },
-                            fontWeight: 800,
+                            fontSize: { xs: '1.8rem', sm: '2.4rem', md: '3rem' },
+                            fontWeight: 700,
                             color: '#fff',
-                            letterSpacing: '-0.02em',
+                            letterSpacing: '-0.025em',
                             mb: { xs: 4, md: 6 },
+                            textWrap: 'balance',
                         }}
                     >
                         Education
@@ -203,7 +206,7 @@ const EducationSection = () => {
                                             {/* Duration Badge */}
                                             <Box
                                                 sx={{
-                                                    fontFamily: 'Fira Code, monospace',
+                                                    fontFamily: 'Geist Mono, monospace',
                                                     fontSize: '0.72rem',
                                                     color: '#00FF41',
                                                     background: 'rgba(0, 255, 65, 0.07)',
@@ -256,7 +259,7 @@ const EducationSection = () => {
                                                 {/* Degree / School Title */}
                                                 <Typography
                                                     sx={{
-                                                        fontFamily: 'Inter, sans-serif',
+                                                        fontFamily: 'Geist, sans-serif',
                                                         fontSize: { xs: '1.05rem', sm: '1.25rem' },
                                                         fontWeight: 800,
                                                         color: '#fff',
@@ -280,7 +283,7 @@ const EducationSection = () => {
                                                     >
                                                         <Typography
                                                             sx={{
-                                                                fontFamily: 'Fira Code, monospace',
+                                                                fontFamily: 'Geist Mono, monospace',
                                                                 fontSize: '0.78rem',
                                                                 color: '#00FF41',
                                                                 fontWeight: 600,
@@ -295,7 +298,7 @@ const EducationSection = () => {
                                                 {/* Institution / University */}
                                                 <Typography
                                                     sx={{
-                                                        fontFamily: 'Fira Code, monospace',
+                                                        fontFamily: 'Geist Mono, monospace',
                                                         fontSize: { xs: '0.8rem', sm: '0.86rem' },
                                                         color: 'rgba(255, 255, 255, 0.72)',
                                                         lineHeight: 1.6,

@@ -76,15 +76,16 @@ const ApproachSection = () => {
                     >
                         <Typography
                             sx={{
-                                fontFamily: 'Fira Code, monospace',
-                                fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                                fontFamily: 'Geist Mono, monospace',
+                                fontSize: '0.78rem',
                                 color: '#00FF41',
-                                letterSpacing: '0.2em',
+                                letterSpacing: '0.15em',
                                 mb: 1.5,
                                 fontWeight: 500,
+                                textTransform: 'uppercase',
                             }}
                         >
-                            {'// HOW I APPROACH PROBLEMS //'}
+                            Methodology & Problem Solving
                         </Typography>
                     </motion.div>
 
@@ -97,13 +98,12 @@ const ApproachSection = () => {
                         <Typography
                             variant="h2"
                             sx={{
-                                fontFamily: 'Inter, sans-serif',
+                                fontFamily: 'Geist, sans-serif',
                                 fontSize: { xs: '1.6rem', sm: '2.2rem', md: '2.8rem' },
-                                fontWeight: 900,
-                                letterSpacing: '-0.02em',
+                                fontWeight: 700,
+                                letterSpacing: '-0.025em',
                                 lineHeight: 1.15,
                                 color: '#ffffff',
-                                textTransform: 'uppercase',
                             }}
                         >
                             I don't start with the code.{' '}
@@ -112,7 +112,6 @@ const ApproachSection = () => {
                                 sx={{
                                     display: { xs: 'inline', sm: 'inline' },
                                     color: '#00FF41',
-                                    textShadow: '0 0 25px rgba(0,255,65,0.3)',
                                 }}
                             >
                                 I start with the problem.
@@ -130,12 +129,10 @@ const ApproachSection = () => {
                 >
                     <Box
                         sx={{
-                            background: 'transparent',
-                            border: '1px solid rgba(0, 255, 65, 0.2)',
+                            background: '#090a0f',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
                             borderRadius: '12px',
                             overflow: 'hidden',
-                            backdropFilter: 'blur(10px)',
-                            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
                         }}
                     >
                         {steps.map((step, idx) => {
@@ -166,8 +163,19 @@ const ApproachSection = () => {
                                         },
                                     }}
                                 >
-                                    {/* Header Row */}
+                                    {/* Header Row — Entire Row Clickable for Accessible Accordion */}
                                     <Box
+                                        onClick={() => handleToggle(step.id)}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-expanded={isExpanded}
+                                        aria-label={isExpanded ? `Collapse step ${step.id}` : `Expand step ${step.id}`}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                                e.preventDefault();
+                                                handleToggle(step.id);
+                                            }
+                                        }}
                                         sx={{
                                             py: { xs: 2.5, sm: 3, md: 3.5 },
                                             px: { xs: 2, sm: 3.5, md: 4.5 },
@@ -176,13 +184,24 @@ const ApproachSection = () => {
                                             justifyContent: 'space-between',
                                             userSelect: 'none',
                                             gap: 2,
+                                            cursor: 'pointer',
+                                            outline: 'none',
+                                            '&:hover .accordion-step-title': {
+                                                color: '#00FF41',
+                                            },
+                                            '&:hover .accordion-toggle-btn': {
+                                                borderColor: '#00FF41',
+                                                color: '#00FF41',
+                                                background: 'rgba(0, 255, 65, 0.12)',
+                                                boxShadow: '0 0 15px rgba(0, 255, 65, 0.35)',
+                                            },
                                         }}
                                     >
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, sm: 3, md: 4 }, flex: 1, minWidth: 0 }}>
                                             {/* Step ID */}
                                             <Typography
                                                 sx={{
-                                                    fontFamily: 'Fira Code, monospace',
+                                                    fontFamily: 'Geist Mono, monospace',
                                                     fontSize: { xs: '0.85rem', sm: '1rem', md: '1.1rem' },
                                                     fontWeight: 700,
                                                     color: isExpanded ? '#00FF41' : 'rgba(255, 255, 255, 0.4)',
@@ -197,8 +216,9 @@ const ApproachSection = () => {
                                             {/* Title & Subtitle Stack */}
                                             <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'flex-start', md: 'baseline' }, gap: { xs: 0.5, md: 3 }, flex: 1, minWidth: 0 }}>
                                                 <Typography
+                                                    className="accordion-step-title"
                                                     sx={{
-                                                        fontFamily: 'Inter, sans-serif',
+                                                        fontFamily: 'Geist, sans-serif',
                                                         fontSize: { xs: '1rem', sm: '1.15rem', md: '1.25rem' },
                                                         fontWeight: 800,
                                                         letterSpacing: '0.04em',
@@ -213,7 +233,7 @@ const ApproachSection = () => {
 
                                                 <Typography
                                                     sx={{
-                                                        fontFamily: 'Fira Code, monospace',
+                                                        fontFamily: 'Geist Mono, monospace',
                                                         fontSize: { xs: '0.78rem', sm: '0.85rem' },
                                                         color: 'rgba(255, 255, 255, 0.55)',
                                                         lineHeight: 1.4,
@@ -226,19 +246,13 @@ const ApproachSection = () => {
 
                                         {/* Toggle Bracketed Icon Button [ + ] / [ − ] */}
                                         <Box
-                                            component="button"
-                                            type="button"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleToggle(step.id);
-                                            }}
-                                            aria-label={isExpanded ? `Collapse step ${step.id}` : `Expand step ${step.id}`}
-                                            aria-expanded={isExpanded}
+                                            className="accordion-toggle-btn"
+                                            component="span"
                                             sx={{
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 gap: 0.5,
-                                                fontFamily: 'Fira Code, monospace',
+                                                fontFamily: 'Geist Mono, monospace',
                                                 fontSize: { xs: '0.8rem', sm: '0.9rem' },
                                                 fontWeight: 700,
                                                 color: isExpanded ? '#00FF41' : 'rgba(255, 255, 255, 0.55)',
@@ -248,20 +262,8 @@ const ApproachSection = () => {
                                                 py: 0.6,
                                                 background: isExpanded ? 'rgba(0, 255, 65, 0.12)' : 'rgba(255, 255, 255, 0.02)',
                                                 boxShadow: isExpanded ? '0 0 12px rgba(0, 255, 65, 0.25)' : 'none',
-                                                cursor: 'pointer',
-                                                outline: 'none',
                                                 transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
                                                 flexShrink: 0,
-                                                '&:hover': {
-                                                    borderColor: '#00FF41',
-                                                    color: '#00FF41',
-                                                    background: 'rgba(0, 255, 65, 0.12)',
-                                                    boxShadow: '0 0 15px rgba(0, 255, 65, 0.35)',
-                                                    transform: 'scale(1.04)',
-                                                },
-                                                '&:active': {
-                                                    transform: 'scale(0.96)',
-                                                },
                                             }}
                                         >
                                             <Typography component="span" sx={{ fontSize: 'inherit', fontFamily: 'inherit', lineHeight: 1 }}>[</Typography>
@@ -310,7 +312,7 @@ const ApproachSection = () => {
                                                     {/* Breadcrumb / Tagline */}
                                                     <Typography
                                                         sx={{
-                                                            fontFamily: 'Fira Code, monospace',
+                                                            fontFamily: 'Geist Mono, monospace',
                                                             fontSize: { xs: '0.75rem', sm: '0.82rem' },
                                                             color: '#00FF41',
                                                             letterSpacing: '0.1em',
@@ -324,7 +326,7 @@ const ApproachSection = () => {
                                                     {/* Paragraph Description */}
                                                     <Typography
                                                         sx={{
-                                                            fontFamily: 'Inter, sans-serif',
+                                                            fontFamily: 'Geist, sans-serif',
                                                             fontSize: { xs: '0.9rem', sm: '0.98rem' },
                                                             color: 'rgba(255, 255, 255, 0.82)',
                                                             lineHeight: 1.7,
@@ -343,7 +345,7 @@ const ApproachSection = () => {
                                                                 sx={{
                                                                     display: 'inline-flex',
                                                                     alignItems: 'center',
-                                                                    fontFamily: 'Fira Code, monospace',
+                                                                    fontFamily: 'Geist Mono, monospace',
                                                                     fontSize: { xs: '0.68rem', sm: '0.75rem' },
                                                                     fontWeight: 600,
                                                                     letterSpacing: '0.08em',

@@ -93,7 +93,7 @@ const TechStackSection = () => {
     const currentItems = techByCategory[selectedCategory] || [];
 
     return (
-        <Box id="skills" sx={{ py: { xs: 5, sm: 7, md: 10 }, position: 'relative' }}>
+        <Box component="section" id="skills" sx={{ py: { xs: 6, sm: 8, md: 12 }, position: 'relative' }}>
             <span id="tech-stack" style={{ position: 'absolute', top: 0 }} />
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
                 {/* Header */}
@@ -101,27 +101,30 @@ const TechStackSection = () => {
                     <Typography
                         align="center"
                         sx={{
-                            fontFamily: 'Fira Code, monospace',
-                            fontSize: { xs: '0.75rem', sm: '0.85rem' },
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.78rem',
                             color: '#00FF41',
-                            letterSpacing: '0.2em',
+                            letterSpacing: '0.15em',
                             mb: 1.5,
+                            textTransform: 'uppercase',
+                            fontWeight: 500,
                         }}
                     >
-                        {'/* TECH STACK */'}
+                        Technologies & Tools
                     </Typography>
                     <Typography
                         variant="h2"
                         align="center"
                         sx={{
-                            fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.8rem' },
-                            fontWeight: 800,
+                            fontSize: { xs: '1.8rem', sm: '2.4rem', md: '3rem' },
+                            fontWeight: 700,
                             color: '#fff',
-                            letterSpacing: '-0.02em',
+                            letterSpacing: '-0.025em',
                             mb: { xs: 3, md: 4 },
+                            textWrap: 'balance',
                         }}
                     >
-                        Tools of Trade
+                        Technical Skills
                     </Typography>
                 </motion.div>
 
@@ -145,27 +148,28 @@ const TechStackSection = () => {
                         const isSelected = selectedCategory === cat;
                         return (
                             <Button
+                                disableRipple
                                 key={cat}
                                 onClick={() => setSelectedCategory(cat)}
                                 sx={{
                                     px: { xs: 1.8, sm: 2.6 },
                                     py: { xs: 0.8, sm: 1 },
                                     borderRadius: '8px',
-                                    fontFamily: 'Inter, sans-serif',
+                                    fontFamily: 'Geist, sans-serif',
                                     fontSize: { xs: '0.75rem', sm: '0.82rem' },
                                     fontWeight: 600,
                                     letterSpacing: '0.03em',
                                     textTransform: 'none',
                                     whiteSpace: 'nowrap',
                                     flexShrink: 0,
-                                    color: isSelected ? '#fff' : 'rgba(255,255,255,0.7)',
-                                    background: isSelected ? 'rgba(0,255,65,0.08)' : '#0a0a0a',
-                                    border: isSelected ? '1px solid #00FF41' : '1px solid rgba(255,255,255,0.18)',
-                                    boxShadow: isSelected ? '0 0 15px rgba(0,255,65,0.3)' : 'none',
-                                    transition: 'all 0.25s ease-in-out',
+                                    color: isSelected ? '#00FF41' : 'rgba(255,255,255,0.7)',
+                                    background: isSelected ? 'rgba(0,255,65,0.06)' : '#090a0f',
+                                    border: isSelected ? '1px solid rgba(0, 255, 65, 0.4)' : '1px solid rgba(255,255,255,0.1)',
+                                    boxShadow: 'none',
+                                    transition: 'all 0.2s ease-in-out',
                                     '&:hover': {
-                                        background: isSelected ? 'rgba(0,255,65,0.15)' : 'rgba(255,255,255,0.05)',
-                                        border: isSelected ? '1px solid #00FF41' : '1px solid rgba(255,255,255,0.4)',
+                                        background: isSelected ? 'rgba(0,255,65,0.1)' : 'rgba(255,255,255,0.04)',
+                                        border: isSelected ? '1px solid #00FF41' : '1px solid rgba(255,255,255,0.2)',
                                         color: '#fff',
                                     },
                                 }}
@@ -256,7 +260,7 @@ const TechStackSection = () => {
                                                         className="tech-icon-label"
                                                         sx={{
                                                             color: 'rgba(255,255,255,0.75)',
-                                                            fontFamily: 'Inter, sans-serif',
+                                                            fontFamily: 'Geist, sans-serif',
                                                             fontSize: { xs: '0.78rem', sm: '0.85rem' },
                                                             fontWeight: 500,
                                                             textAlign: 'center',
