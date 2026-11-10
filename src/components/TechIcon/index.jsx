@@ -51,6 +51,13 @@ const iconSlugMap = {
     'graphql': 'graphql',
     'python': 'python',
     'figma': 'figma',
+    'copilot': 'githubcopilot',
+    'github copilot': 'githubcopilot',
+    'chatgpt': 'openai',
+    'claude': 'anthropic',
+    'vscode': 'visualstudiocode',
+    'vs code': 'visualstudiocode',
+    'react native': 'react',
 };
 
 const getIconUrl = (name = '', customIcon = '') => {

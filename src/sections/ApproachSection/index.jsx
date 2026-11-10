@@ -7,43 +7,43 @@ import RemoveIcon from '@mui/icons-material/Remove';
 const steps = [
     {
         id: '01',
-        title: 'UNDERSTAND',
+        title: 'Understand',
         subtitle: 'What are we actually trying to solve?',
         description:
-            'Before choosing a framework or database, I try to understand the actual problem, the people using the system and the constraints around it.',
-        tags: ['USERS', 'REQUIREMENTS', 'CONSTRAINTS'],
+            'Before choosing a framework or database, I identify the actual problem, user expectations, and production constraints.',
+        tags: ['Users', 'Requirements', 'Constraints'],
     },
     {
         id: '02',
-        title: 'BREAK IT DOWN',
-        subtitle: 'Turn complexity into smaller problems.',
+        title: 'Break it down',
+        subtitle: 'Turn complexity into smaller verifiable modules.',
         description:
-            'Complex systems fail in complex ways. I deconstruct large challenges into isolated modules, verifiable inputs, and clean data contracts before writing production logic.',
-        tags: ['DECOMPOSITION', 'DATA FLOW', 'INTERFACE CONTRACTS'],
+            'Complex systems fail in unexpected ways. I deconstruct large tasks into decoupled functions, typed interfaces, and clean data contracts before writing code.',
+        tags: ['Decomposition', 'Data flow', 'Contracts'],
     },
     {
         id: '03',
-        title: 'BUILD',
+        title: 'Build',
         subtitle: 'Choose the simplest architecture that fits.',
         description:
-            'Avoid premature optimization. Pick the simplest stack, reliable patterns, and robust schemas that deliver value fast and scale predictably.',
-        tags: ['ARCHITECTURE', 'SIMPLICITY', 'CLEAN CODE'],
+            'Avoid premature optimization. Pick reliable patterns, robust schemas, and clean component hierarchies that deliver value quickly and maintain predictably.',
+        tags: ['Architecture', 'Simplicity', 'Clean code'],
     },
     {
         id: '04',
-        title: 'DEBUG',
+        title: 'Test & debug',
         subtitle: 'Find what breaks outside the happy path.',
         description:
-            'Edge cases define reliability. I test failure modes, latency spikes, rate limits, and unauthenticated states to guarantee resilience under pressure.',
-        tags: ['EDGE CASES', 'ERROR HANDLING', 'STRESS TESTING'],
+            'Edge cases define reliability. I test failure modes, cold starts, validation boundaries, and unauthenticated states to guarantee resilience in production.',
+        tags: ['Edge cases', 'Error handling', 'Resilience'],
     },
     {
         id: '05',
-        title: 'OWN',
-        subtitle: 'Ship it. Maintain it. Improve it.',
+        title: 'Own & iterate',
+        subtitle: 'Ship it. Monitor it. Improve it.',
         description:
-            'Software is living infrastructure. True engineering ownership means monitoring health metrics, listening to user feedback, and continuously optimizing.',
-        tags: ['DEPLOYMENT', 'OBSERVABILITY', 'ITERATION'],
+            'Software is living infrastructure. Engineering ownership means instrumenting error logs, measuring real-world usage, and iterating based on concrete feedback.',
+        tags: ['Deployment', 'Observability', 'Iteration'],
     },
 ];
 

@@ -69,21 +69,22 @@ const About = () => {
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
                         {[
-                            "I'm a software developer who likes building useful things.",
-                            "My professional experience has mostly been around business applications, lead - generation systems, internal tools, APIs, integrations and automation.",
-                            "I enjoy working where the requirements aren't perfectly defined - understanding the problem, figuring out how the pieces should work together, and turning that into software.",
-                            "Outside of work, I build my own projects to experiment with technologies, architecture and ideas that I don't always get to explore professionally.",
-                            "I'm still early in my career, and I don't pretend to know everything. I care about learning quickly, taking ownership and getting better with every system I build."
+                            "I approach software engineering with a product-first mindset: write clean, maintainable code that solves the user's problem without introducing unnecessary complexity.",
+                            "My foundation is in the modern JavaScript and TypeScript ecosystem—building responsive web applications and high-converting landing pages with React and Next.js, architecting resilient REST APIs in Node.js and Express, and designing structured data models across MongoDB Atlas, local MongoDB, and PostgreSQL.",
+                            "Where many developers treat AI and code generation as a novelty, I treat it as a disciplined engineering multiplier. I leverage tools like Antigravity, VS Code Copilot, Codex, Claude, ChatGPT, v0, and Lovable to rapidly prototype interfaces, audit edge cases, and automate repetitive boilerplate—freeing up mental bandwidth for architecture, data integrity, and user experience.",
+                            "Beyond web applications, I have also begun exploring cross-platform mobile development, applying React component patterns to native mobile views and API integrations.",
+                            "I take end-to-end ownership of what I build, write defensive code backed by automated tests, and care deeply about getting better with every system I ship."
                         ].map((para, index) => (
                             <Typography
                                 key={para.slice(0, 32)}
                                 sx={{
                                     color: 'rgba(255,255,255,0.86)',
-                                    fontSize: index === 0 ? { xs: '1rem', md: '1.5rem' } : { xs: '0.95rem', md: '1rem' },
-                                    lineHeight: 1.5,
-                                    maxWidth: { xs: '100%', sm: '80%', md: '75%' },
-                                    mb: index === 0 ? 6 : 2.5,
-                                    fontWeight: index === 0 ? 700 : 400
+                                    fontSize: index === 0 ? { xs: '1.05rem', md: '1.4rem' } : { xs: '0.95rem', md: '1.05rem' },
+                                    lineHeight: index === 0 ? 1.4 : 1.65,
+                                    maxWidth: { xs: '100%', sm: '85%', md: '78%' },
+                                    mb: index === 0 ? 5 : 2.5,
+                                    fontWeight: index === 0 ? 600 : 400,
+                                    textWrap: 'pretty',
                                 }}
                             >
                                 {para}

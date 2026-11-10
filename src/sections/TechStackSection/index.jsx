@@ -8,16 +8,18 @@ import useCacheSubscription from '../../hooks/useCacheSubscription';
 const categories = [
     'Frontend & UI',
     'Backend & Runtime',
-    'Database & Cache',
-    'DevOps, Cloud & Storage',
-    'Version Control & Dev Tools',
+    'Databases & Storage',
+    'AI & Modern Tooling',
+    'DevOps & Tools',
+    'Mobile (Foundational)',
 ];
 
 const fallbackTechByCategory = {
     'Frontend & UI': [
+        { name: 'TypeScript', icon: 'typescript' },
+        { name: 'JavaScript', icon: 'javascript' },
         { name: 'React', icon: 'react' },
         { name: 'Next.js', icon: 'nextjs' },
-        { name: 'JavaScript', icon: 'javascript' },
         { name: 'HTML5', icon: 'html5' },
         { name: 'CSS3', icon: 'css3' },
         { name: 'Material UI', icon: 'mui' },
@@ -31,26 +33,35 @@ const fallbackTechByCategory = {
         { name: 'REST APIs', icon: 'fastapi' },
         { name: 'JWT Auth', icon: 'jwt' },
     ],
-    'Database & Cache': [
-        { name: 'MongoDB', icon: 'mongodb' },
-        { name: 'Mongoose', icon: 'mongoose' },
+    'Databases & Storage': [
+        { name: 'MongoDB Atlas', icon: 'mongodb' },
+        { name: 'MongoDB (Local)', icon: 'mongodb' },
         { name: 'PostgreSQL', icon: 'postgresql' },
+        { name: 'Mongoose', icon: 'mongoose' },
         { name: 'MySQL', icon: 'mysql' },
-        { name: 'Firebase', icon: 'firebase' },
-    ],
-    'DevOps, Cloud & Storage': [
-        { name: 'Docker', icon: 'docker' },
         { name: 'Cloudinary', icon: 'cloudinary' },
-        { name: 'Render', icon: 'render' },
-        { name: 'Netlify', icon: 'netlify' },
-        { name: 'Vercel', icon: 'vercel' },
     ],
-    'Version Control & Dev Tools': [
+    'AI & Modern Tooling': [
+        { name: 'Antigravity', icon: 'antigravity' },
+        { name: 'GitHub Copilot', icon: 'copilot' },
+        { name: 'Claude', icon: 'claude' },
+        { name: 'ChatGPT', icon: 'chatgpt' },
+        { name: 'v0 (Vercel)', icon: 'vercel' },
+        { name: 'VS Code', icon: 'vscode' },
+    ],
+    'DevOps & Tools': [
         { name: 'Git', icon: 'git' },
         { name: 'GitHub', icon: 'github' },
-        { name: 'Postman', icon: 'postman' },
         { name: 'Vite', icon: 'vite' },
+        { name: 'Postman', icon: 'postman' },
+        { name: 'Netlify', icon: 'netlify' },
+        { name: 'Render', icon: 'render' },
         { name: 'npm', icon: 'npm' },
+    ],
+    'Mobile (Foundational)': [
+        { name: 'React Native', icon: 'react native' },
+        { name: 'Cross-Platform UI', icon: 'react' },
+        { name: 'Mobile API Sync', icon: 'fastapi' },
     ],
 };
 

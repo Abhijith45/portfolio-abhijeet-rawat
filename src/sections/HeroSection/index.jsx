@@ -10,8 +10,8 @@ import SocialButtons from '../../components/SocialButtons';
 import { useProfile } from '../../context/ProfileContext';
 
 const proofPoints = [
-    '1.5+ Years Enterprise Experience',
-    'Full Stack MERN & REST APIs',
+    '1.5+ Years Full-Stack Experience',
+    'TypeScript, React, Next.js & Node',
     'Available for Immediate Joining',
 ];
 
@@ -137,7 +137,7 @@ const HeroSection = () => {
                         >
                             <Typography
                                 sx={{
-                                    color: 'rgba(255, 255, 255, 0.72)',
+                                    color: 'rgba(255, 255, 255, 0.76)',
                                     fontSize: { xs: '0.95rem', md: '1.05rem' },
                                     lineHeight: 1.65,
                                     maxWidth: '620px',
@@ -145,9 +145,9 @@ const HeroSection = () => {
                                     textWrap: 'pretty',
                                 }}
                             >
-                                Software engineer with 1.5+ years of experience building production web platforms,
-                                high-throughput REST APIs, and automated data pipelines using React, Node.js, Express,
-                                and MongoDB.
+                                Software developer building reliable web applications, responsive landing pages, and REST APIs
+                                using TypeScript, React, Next.js, and Node.js. Experienced with document and relational databases
+                                (MongoDB, PostgreSQL) and leveraging modern AI workflows for rapid, tested delivery.
                             </Typography>
                         </motion.div>
 
@@ -333,14 +333,14 @@ const HeroSection = () => {
                                     }}
                                 >
                                     {[
-                                        { color: 'rgba(255,255,255,0.35)', content: '// Production Stack & Systems' },
-                                        { color: '#c792ea', content: 'export const', rest: ' system = {' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  frontend:', rest: ' ["React 19", "Vite", "MUI v7"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  backend:', rest: ' ["Node.js", "Express 5", "REST APIs"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  database:', rest: ' ["MongoDB Atlas", "Mongoose 8"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  resilience:', rest: ' ["SWR Cache", "Versioned Invalidation"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  security:', rest: ' ["Zod Sanitization", "Rate Limiters"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  location:', rest: ' "Noida, India (Open to Remote)",', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.35)', content: '// Production Stack & Engineering Architecture' },
+                                        { color: '#c792ea', content: 'export const', rest: ' engineer = {' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  frontend:', rest: ' ["TypeScript", "React", "Next.js"],', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  backend:', rest: ' ["Node.js", "Express", "REST APIs"],', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  database:', rest: ' ["MongoDB Atlas", "PostgreSQL"],', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  acceleration:', rest: ' ["Antigravity", "Copilot", "Claude", "v0"],', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  testing:', rest: ' ["Vitest", "Zod Validation", "37 Specs"],', restColor: '#c3e88d' },
+                                        { color: 'rgba(255,255,255,0.55)', content: '  availability:', rest: ' "Immediate (Noida / Remote)",', restColor: '#c3e88d' },
                                         { color: 'rgba(255,255,255,0.7)', content: '};' },
                                     ].map((line, i) => (
                                         <Box key={line.content} sx={{ display: 'flex', alignItems: 'baseline' }}>

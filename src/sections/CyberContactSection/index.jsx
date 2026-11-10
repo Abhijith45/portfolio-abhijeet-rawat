@@ -219,7 +219,7 @@ const CyberContactSection = () => {
                                     mb: { xs: 2.5, md: 4 },
                                 }}
                             >
-                                something amazing.
+                                reliable software.
                             </Typography>
 
                             <motion.div
@@ -229,15 +229,16 @@ const CyberContactSection = () => {
                             >
                                 <Typography
                                     sx={{
-                                        color: 'rgba(255,255,255,0.95)',
+                                        color: 'rgba(255,255,255,0.85)',
                                         fontSize: { xs: '0.9rem', md: '1rem' },
                                         lineHeight: 1.7,
                                         maxWidth: { xs: '100%', md: '580px' },
-                                        mb: { xs: 2.5, sm: 3, md: 4 }
+                                        mb: { xs: 2.5, sm: 3, md: 4 },
+                                        textWrap: 'pretty',
                                     }}
                                 >
-                                    I'm currently looking for my next software development opportunity and I'm also open to freelance work involving 
-                                    web applications, backend development, integrations, automation and existing-product development.
+                                    I am currently available for full-time software engineering roles and select freelance projects
+                                    involving web applications, REST APIs, databases, and third-party integrations.
                                 </Typography>
                             </motion.div>
 
@@ -257,10 +258,10 @@ const CyberContactSection = () => {
                                         display: 'flex',
                                         alignItems: 'center',
                                         gap: 0.8,
+                                        textTransform: 'uppercase',
                                     }}
                                 >
-                                    <Box component="span" sx={{ opacity: 0.7 }}>//</Box>
-                                    Write email at
+                                    Direct Email
                                 </Typography>
 
                                 <Box

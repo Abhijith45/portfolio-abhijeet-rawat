@@ -6,23 +6,27 @@ import { motion } from 'framer-motion';
 const faqItems = [
     {
         question: 'Are you available for immediate full-time employment?',
-        answer: 'Yes, I am available to join immediately with zero notice period. I can seamlessly step into ongoing sprint cycles and begin shipping production code from day one.',
+        answer: 'Yes. I am available to join immediately with zero notice period. I can step directly into active sprint cycles and contribute production code from day one.',
     },
     {
         question: 'What is your preferred work arrangement and location?',
-        answer: 'I am based in Noida, India. I am open to on-site or hybrid roles across Noida, Gurugram, Delhi NCR, and Jaipur, as well as fully remote opportunities nationwide.',
+        answer: 'I am based in Noida, India. I am open to on-site or hybrid roles across Noida, Gurugram, and Delhi NCR, as well as full-time remote opportunities nationwide.',
     },
     {
-        question: 'What domains and technologies have you worked with professionally?',
-        answer: 'With 1.5+ years of enterprise engineering experience, I specialize in full stack MERN architectures, B2B SaaS applications, lead capture CRMs, RESTful microservices, and asynchronous webhook pipelines using React 19, Node.js, Express, MongoDB Atlas, and PostgreSQL.',
+        question: 'What technologies and frameworks do you work with?',
+        answer: 'I work with the JavaScript and TypeScript ecosystems: React and Next.js on the frontend, Node.js and Express on the backend, and both document (MongoDB Atlas, local MongoDB) and relational (PostgreSQL) databases for persistence.',
     },
     {
         question: 'How do you approach software reliability, security, and performance?',
-        answer: 'I build with defensive engineering principles: client and server input sanitization (Zod + Express-Validator), ingress rate limiting, SWR caching with zero cold start dropouts, and comprehensive automated test suites using Vitest and Happy-DOM.',
+        answer: 'I build with defensive engineering principles: synchronized client and server validation (Zod + Express-Validator), authentication rate limiting, SWR caching with persistent configuration versioning, and automated unit test suites using Vitest and Happy-DOM.',
     },
     {
-        question: 'How do you handle ambiguous requirements and fast-paced delivery?',
-        answer: 'I excel at breaking down high-level business goals into concrete technical milestones, architecting decoupled components, and maintaining clear communication to ship fast without sacrificing architectural integrity.',
+        question: 'How do you leverage modern AI tools (Antigravity, Copilot, Claude) in your workflow?',
+        answer: 'I treat AI tools as disciplined productivity multipliers. I design data structures, state logic, and system architecture myself, and leverage tools like Antigravity, GitHub Copilot, Claude, and v0 for rapid UI prototyping, unit test generation, boundary condition audits, and boilerplate elimination.',
+    },
+    {
+        question: 'What is your background in mobile application development?',
+        answer: 'I have foundational experience with cross-platform mobile development, focusing on adapting React component patterns to mobile viewports, state management, and reliable REST API synchronization.',
     },
 ];
 

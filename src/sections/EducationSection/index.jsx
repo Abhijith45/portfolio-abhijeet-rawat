@@ -21,22 +21,22 @@ const StudentIcon = ({ size = 28 }) => (
 
 const educationList = [
     {
-        recordId: 'SYS_EDU_#01',
+        recordId: '01',
         degree: 'Bachelor of Technology',
         stream: 'Computer Science & Engineering',
         institution: 'Dr APJ Abdul Kalam Technical University, Lucknow',
         duration: '2020 – 2024',
-        status: 'GRADUATED // HONORS',
-        skills: ['DSA & Algorithms', 'System Architecture', 'Operating Systems', 'Computer Networks'],
+        status: 'Graduated with Honors',
+        skills: ['Data Structures & Algorithms', 'System Architecture', 'Operating Systems', 'Computer Networks'],
         icon: <SchoolIcon sx={{ fontSize: { xs: 26, sm: 30 } }} />,
     },
     {
-        recordId: 'SYS_EDU_#02',
+        recordId: '02',
         degree: 'Higher Secondary School',
         stream: null,
         institution: 'Swarnim Public School, Lucknow',
         duration: '2018 – 2020',
-        status: 'COMPLETED // CBSE',
+        status: 'Completed (CBSE)',
         skills: ['Physics', 'Chemistry', 'Mathematics', 'Computer Science'],
         icon: <StudentIcon size={26} />,
     },
