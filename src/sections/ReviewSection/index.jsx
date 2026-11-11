@@ -172,11 +172,23 @@ const ReviewSection = () => {
                                 gap: { xs: 2.5, sm: 3, md: 3.5 },
                             }}
                         >
-                            {visibleReviews.map((review, index) => (
-                                <Box key={review._id || currentIndex + index} sx={{ height: '100%' }}>
-                                    <ReviewCard review={review} index={currentIndex + index + 1} />
-                                </Box>
-                            ))}
+                            {visibleReviews.map((review, index) => {
+                                const isOddSingle = visibleReviews.length % 2 !== 0 && index === visibleReviews.length - 1;
+                                return (
+                                    <Box
+                                        key={review._id || currentIndex + index}
+                                        sx={{
+                                            height: '100%',
+                                            gridColumn: isOddSingle ? { sm: '1 / -1', md: 'auto' } : 'auto',
+                                            maxWidth: isOddSingle ? { sm: '75%', md: '100%' } : '100%',
+                                            mx: isOddSingle ? { sm: 'auto', md: 0 } : 0,
+                                            width: '100%',
+                                        }}
+                                    >
+                                        <ReviewCard review={review} index={currentIndex + index + 1} />
+                                    </Box>
+                                );
+                            })}
                         </Box>
                     </motion.div>
                 </AnimatePresence>

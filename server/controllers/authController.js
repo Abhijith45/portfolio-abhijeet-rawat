@@ -1,8 +1,18 @@
 const authService = require('../services/authService');
+const { validationResult } = require('express-validator');
 
 class AuthController {
     async login(req, res, next) {
         try {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({
+                    success: false,
+                    message: errors.array()[0].msg,
+                    errors: errors.array(),
+                });
+            }
+
             const { email, password } = req.body;
             const { token, user } = await authService.login(email, password);
 

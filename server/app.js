@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
+const rateLimit = require('express-rate-limit');
 const morganMiddleware = require('./middleware/morganLogger');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -22,8 +23,12 @@ if (process.env.NODE_ENV !== 'test') {
     app.use(morganMiddleware);
 }
 
-// Security middleware
-app.use(helmet());
+// Security headers with Cross-Origin Resource Policy configured for decoupled frontend/backend
+app.use(
+    helmet({
+        crossOriginResourcePolicy: { policy: 'cross-origin' },
+    })
+);
 
 // Cookie parser
 app.use(cookieParser());
@@ -47,7 +52,8 @@ app.use(
             ) {
                 return callback(null, true);
             }
-            return callback(null, origin);
+            // Disallow untrusted origins (SEC-01: Never reflect unverified origins)
+            return callback(null, false);
         },
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -56,9 +62,19 @@ app.use(
     })
 );
 
-// Body parser
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// SEC-05: Restrict JSON and urlencoded body parser to 2MB (prevents payload flooding DoS)
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+// SEC-04: General API Rate Limiter (300 requests per 15 min window, relaxed in test)
+const globalApiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: process.env.NODE_ENV === 'test' ? 10000 : 300,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many requests. Please try again after 15 minutes.' },
+});
+app.use('/api', globalApiLimiter);
 
 // API Routes
 app.use('/api/auth', authRoutes);

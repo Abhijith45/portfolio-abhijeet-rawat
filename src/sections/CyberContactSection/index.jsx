@@ -316,6 +316,7 @@ const CyberContactSection = () => {
                                     <Tooltip title={copied ? 'Copied!' : 'Copy to clipboard'} arrow placement="top">
                                         <IconButton
                                             size="small"
+                                            disableRipple
                                             onClick={handleCopyEmail}
                                             aria-label="Copy email address"
                                             sx={{
@@ -496,6 +497,7 @@ const CyberContactSection = () => {
                                 <Button
                                     type="submit"
                                     variant="contained"
+                                    disableRipple
                                     fullWidth
                                     disabled={!isValid || isSubmitting}
                                     sx={{

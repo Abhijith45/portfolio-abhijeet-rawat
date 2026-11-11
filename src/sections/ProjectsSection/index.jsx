@@ -134,6 +134,7 @@ const ProjectsSection = () => {
                     <Box sx={{ display: 'flex', justifyContent: 'center', mt: { xs: 5, md: 7 } }}>
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                             <Button
+                                disableRipple
                                 onClick={() => navigate('/all-projects')}
                                 endIcon={<ArrowForwardIcon />}
                                 sx={{

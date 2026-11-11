@@ -2,11 +2,9 @@ import React from 'react';
 import useSEO from '../../hooks/useSEO';
 import HeroSection from '../../sections/HeroSection';
 import TaglineReveal from '../../components/TaglineReveal';
-import ProjectsSection from '../../sections/ProjectsSection';
 import TechStackSection from '../../sections/TechStackSection';
 import ApproachSection from '../../sections/ApproachSection';
 import EngineeringHighlights from '../../sections/EngineeringHighlights';
-import FAQSection from '../../sections/FAQSection';
 
 const Home = () => {
     useSEO({
@@ -22,11 +20,9 @@ const Home = () => {
         <main>
             <HeroSection />
             <TaglineReveal />
-            <ProjectsSection />
             <TechStackSection />
             <ApproachSection />
-            <EngineeringHighlights />
-            <FAQSection />
+            {/* <EngineeringHighlights /> */}
         </main>
     );
 };

@@ -1,5 +1,6 @@
 const experienceService = require('../services/experienceService');
 const serverCache = require('../utils/cacheManager');
+const { validationResult } = require('express-validator');
 
 class ExperienceController {
     async getAll(req, res, next) {
@@ -16,6 +17,10 @@ class ExperienceController {
 
     async create(req, res, next) {
         try {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ success: false, message: errors.array()[0].msg, errors: errors.array() });
+            }
             const result = await experienceService.createExperience(req.body);
             res.setHeader('x-cache-version', String(result.cacheVersion));
             res.status(201).json({ success: true, data: result.experience });

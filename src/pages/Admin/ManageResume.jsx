@@ -18,6 +18,9 @@ import SaveIcon from '@mui/icons-material/Save';
 import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import LockIcon from '@mui/icons-material/Lock';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import { userApi } from '../../services/api';
 import { useProfile } from '../../context/ProfileContext';
 
@@ -167,13 +170,14 @@ const ManageResume = () => {
 
     return (
         <Box maxWidth="lg">
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3, flexWrap: 'wrap', gap: 2 }}>
+            {/* Header */}
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 4, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
-                        Profile & Social Links Configuration
+                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', mb: 0.5 }}>
+                        Profile & Social Links
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
-                        {'// MANAGE RESUME, CONTACT CHANNELS & SOCIAL PROFILES'}
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem' }}>
+                        Manage contact channels, resume link, and social profiles.
                     </Typography>
                 </Box>
 
@@ -181,27 +185,39 @@ const ManageResume = () => {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         {isEditing ? (
                             <Chip
-                                label={isDirty ? 'UNSAVED CHANGES' : 'EDITING MODE'}
+                                label={isDirty ? 'Unsaved changes' : 'Editing'}
                                 size="small"
                                 sx={{
                                     background: isDirty ? 'rgba(255,170,0,0.15)' : 'rgba(0,255,65,0.15)',
                                     color: isDirty ? '#ffaa00' : '#00FF41',
                                     border: `1px solid ${isDirty ? '#ffaa00' : '#00FF41'}`,
-                                    fontWeight: 700,
+                                    fontWeight: 600,
                                     fontFamily: 'Geist Mono, monospace',
                                     fontSize: '0.72rem',
+                                    borderRadius: '6px',
                                 }}
                             />
                         ) : (
                             <Button
                                 variant="contained"
+                                disableRipple
                                 startIcon={<EditIcon />}
                                 onClick={() => setIsEditing(true)}
                                 sx={{
                                     background: '#00FF41',
                                     color: '#000',
                                     fontWeight: 700,
-                                    '&:hover': { background: '#39FF14' },
+                                    fontFamily: 'Geist Mono, monospace',
+                                    fontSize: '0.8rem',
+                                    letterSpacing: '0.04em',
+                                    px: 2.5,
+                                    py: 1,
+                                    borderRadius: '8px',
+                                    boxShadow: '0 0 15px rgba(0, 255, 65, 0.25)',
+                                    '&:hover': {
+                                        background: '#39FF14',
+                                        boxShadow: '0 0 20px rgba(0, 255, 65, 0.45)',
+                                    },
                                 }}
                             >
                                 Edit Profile
@@ -222,16 +238,25 @@ const ManageResume = () => {
                     <CircularProgress sx={{ color: '#00FF41' }} />
                 </Box>
             ) : (
-                <Card sx={{ background: '#0a0a0a', border: '1px solid rgba(0,255,65,0.2)', borderRadius: '10px', p: 3 }}>
+                <Card
+                    sx={{
+                        background: 'rgba(12, 13, 18, 0.72)',
+                        backdropFilter: 'blur(12px)',
+                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        borderRadius: '14px',
+                        p: { xs: 2.5, sm: 3.5 },
+                        boxShadow: '0 4px 24px rgba(0, 0, 0, 0.3)',
+                    }}
+                >
                     <CardContent sx={{ p: 0 }}>
                         {/* Account Email Badge (Immutable) */}
                         <Box
                             sx={{
                                 mb: 3,
                                 p: 2,
-                                background: 'rgba(255,255,255,0.03)',
-                                border: '1px solid rgba(255,255,255,0.08)',
-                                borderRadius: '6px',
+                                background: 'rgba(0, 0, 0, 0.45)',
+                                border: '1px solid rgba(255, 255, 255, 0.08)',
+                                borderRadius: '10px',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
@@ -240,10 +265,23 @@ const ManageResume = () => {
                             }}
                         >
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                <LockIcon sx={{ color: 'rgba(255,255,255,0.4)', fontSize: 20 }} />
+                                <Box
+                                    sx={{
+                                        width: 36,
+                                        height: 36,
+                                        borderRadius: '8px',
+                                        background: 'rgba(255, 255, 255, 0.04)',
+                                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
+                                    <LockIcon sx={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: 18 }} />
+                                </Box>
                                 <Box>
-                                    <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace' }}>
-                                        REGISTERED ACCOUNT EMAIL (CANNOT BE CHANGED):
+                                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace' }}>
+                                        REGISTERED ACCOUNT EMAIL:
                                     </Typography>
                                     <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>
                                         {email || 'No email registered'}
@@ -251,168 +289,231 @@ const ManageResume = () => {
                                 </Box>
                             </Box>
                             <Chip
-                                label="READ ONLY"
+                                label="Read-only"
                                 size="small"
                                 sx={{
                                     fontSize: '0.65rem',
                                     fontFamily: 'Geist Mono, monospace',
-                                    color: 'rgba(255,255,255,0.6)',
-                                    background: 'rgba(255,255,255,0.06)',
+                                    fontWeight: 700,
+                                    color: 'rgba(255, 255, 255, 0.6)',
+                                    background: 'rgba(255, 255, 255, 0.06)',
+                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    borderRadius: '4px',
                                 }}
                             />
                         </Box>
 
+                        {/* Current Resume Banner */}
                         {resumeURL && (
-                            <Box sx={{ mb: 4, p: 2, background: 'rgba(0,255,65,0.04)', border: '1px solid rgba(0,255,65,0.15)', borderRadius: '6px' }}>
-                                <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
-                                    CURRENT RESUME LINK:
+                            <Box
+                                sx={{
+                                    mb: 4,
+                                    p: 2.2,
+                                    background: 'rgba(0, 255, 65, 0.03)',
+                                    border: '1px solid rgba(0, 255, 65, 0.18)',
+                                    borderRadius: '10px',
+                                }}
+                            >
+                                <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
+                                    ACTIVE RESUME LINK:
                                 </Typography>
-                                <Typography sx={{ color: '#00FF41', fontWeight: 600, wordBreak: 'break-all', fontSize: '0.9rem' }}>
+                                <Typography sx={{ color: '#00FF41', fontWeight: 600, wordBreak: 'break-all', fontSize: '0.88rem', fontFamily: 'Geist Mono, monospace' }}>
                                     {resumeURL}
                                 </Typography>
                                 <Button
                                     size="small"
                                     component="a"
+                                    disableRipple
                                     href={resumeURL}
                                     target="_blank"
-                                    startIcon={<OpenInNewIcon />}
-                                    sx={{ mt: 1.5, color: '#00FF41', fontSize: '0.75rem' }}
+                                    startIcon={<OpenInNewIcon fontSize="small" />}
+                                    sx={{
+                                        mt: 1.5,
+                                        color: '#00FF41',
+                                        fontSize: '0.75rem',
+                                        fontFamily: 'Geist Mono, monospace',
+                                        border: '1px solid rgba(0, 255, 65, 0.25)',
+                                        borderRadius: '6px',
+                                        px: 1.5,
+                                        py: 0.5,
+                                        background: 'rgba(0, 255, 65, 0.04)',
+                                        '&:hover': {
+                                            background: 'rgba(0, 255, 65, 0.12)',
+                                            borderColor: '#00FF41',
+                                        },
+                                    }}
                                 >
-                                    Test Resume Link (Opens in new tab)
+                                    Test Resume Link
                                 </Button>
                             </Box>
                         )}
 
-                        <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                            {/* Personal & Contact Details */}
-                            <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
-                                01 // PERSONAL & CONTACT DETAILS
-                            </Typography>
-                            <Grid container spacing={2}>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="Full Name"
-                                        value={name}
-                                        onChange={(e) => setName(e.target.value)}
-                                        disabled={!isEditing}
-                                        required
-                                        fullWidth
-                                        size="small"
-                                    />
+                        <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 3.5 }}>
+                            {/* Section 01: Personal Details */}
+                            <Box>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                                    <PersonOutlineIcon sx={{ color: '#00FF41', fontSize: 18 }} />
+                                    <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                                        Personal & Contact Info
+                                    </Typography>
+                                </Box>
+                                <Grid container spacing={2.5}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="Full Name"
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            disabled={!isEditing}
+                                            required
+                                            fullWidth
+                                            size="small"
+                                        />
+                                    </Grid>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="Mobile / WhatsApp Number (with country code)"
+                                            value={mobileNumber}
+                                            onChange={(e) => setMobileNumber(e.target.value)}
+                                            disabled={!isEditing}
+                                            fullWidth
+                                            size="small"
+                                            placeholder="+919876543210"
+                                            helperText="If empty, the WhatsApp floating icon is hidden from public portfolio"
+                                        />
+                                    </Grid>
                                 </Grid>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="Mobile Number / WhatsApp Number (with country code)"
-                                        value={mobileNumber}
-                                        onChange={(e) => setMobileNumber(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="+919876543210"
-                                        helperText="If empty, the WhatsApp floating icon will be automatically hidden from the public site"
-                                    />
-                                </Grid>
-                                <Grid size={{ xs: 12 }}>
-                                    <TextField
-                                        label="Resume Document URL (Google Drive / Docs)"
-                                        value={resumeURL}
-                                        onChange={(e) => setResumeURL(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="https://docs.google.com/..."
-                                        helperText="Direct link to view or download resume"
-                                    />
-                                </Grid>
-                            </Grid>
+                            </Box>
 
-                            <Divider sx={{ borderColor: 'rgba(255,255,255,0.08)' }} />
+                            <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.06)' }} />
 
-                            {/* Social & Coding Profiles */}
-                            <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem', fontWeight: 700 }}>
-                                02 // SOCIAL & CODING PROFILES (Leave blank to hide icon)
-                            </Typography>
-                            <Grid container spacing={2}>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="GitHub Profile URL"
-                                        value={githubURL}
-                                        onChange={(e) => setGithubURL(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="https://github.com/username"
-                                    />
-                                </Grid>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="LinkedIn Profile URL"
-                                        value={linkedInURL}
-                                        onChange={(e) => setLinkedInURL(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="https://linkedin.com/in/username"
-                                    />
-                                </Grid>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="LeetCode Profile URL"
-                                        value={leetCodeURL}
-                                        onChange={(e) => setLeetCodeURL(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="https://leetcode.com/username"
-                                    />
-                                </Grid>
-                                <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        label="HackerRank Profile URL"
-                                        value={HackerRankURL}
-                                        onChange={(e) => setHackerRankURL(e.target.value)}
-                                        disabled={!isEditing}
-                                        fullWidth
-                                        size="small"
-                                        placeholder="https://hackerrank.com/username"
-                                    />
-                                </Grid>
-                            </Grid>
+                            {/* Section 02: Resume Asset */}
+                            <Box>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                                    <DescriptionOutlinedIcon sx={{ color: '#00FF41', fontSize: 18 }} />
+                                    <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                                        Resume Document
+                                    </Typography>
+                                </Box>
+                                <TextField
+                                    label="Resume Document URL (Google Drive / Direct PDF)"
+                                    value={resumeURL}
+                                    onChange={(e) => setResumeURL(e.target.value)}
+                                    disabled={!isEditing}
+                                    fullWidth
+                                    size="small"
+                                    placeholder="https://drive.google.com/..."
+                                    helperText="Direct public URL for download & preview buttons across the portfolio"
+                                />
+                            </Box>
 
-                            <Divider sx={{ borderColor: 'rgba(255,255,255,0.08)', my: 1 }} />
+                            <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.06)' }} />
+
+                            {/* Section 03: Social & Coding Profiles */}
+                            <Box>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                                    <ShareOutlinedIcon sx={{ color: '#00FF41', fontSize: 18 }} />
+                                    <Typography sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                                        Social & Developer Profiles
+                                    </Typography>
+                                </Box>
+                                <Grid container spacing={2.5}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="GitHub Profile URL"
+                                            value={githubURL}
+                                            onChange={(e) => setGithubURL(e.target.value)}
+                                            disabled={!isEditing}
+                                            fullWidth
+                                            size="small"
+                                            placeholder="https://github.com/username"
+                                        />
+                                    </Grid>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="LinkedIn Profile URL"
+                                            value={linkedInURL}
+                                            onChange={(e) => setLinkedInURL(e.target.value)}
+                                            disabled={!isEditing}
+                                            fullWidth
+                                            size="small"
+                                            placeholder="https://linkedin.com/in/username"
+                                        />
+                                    </Grid>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="LeetCode Profile URL"
+                                            value={leetCodeURL}
+                                            onChange={(e) => setLeetCodeURL(e.target.value)}
+                                            disabled={!isEditing}
+                                            fullWidth
+                                            size="small"
+                                            placeholder="https://leetcode.com/username"
+                                        />
+                                    </Grid>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            label="HackerRank Profile URL"
+                                            value={HackerRankURL}
+                                            onChange={(e) => setHackerRankURL(e.target.value)}
+                                            disabled={!isEditing}
+                                            fullWidth
+                                            size="small"
+                                            placeholder="https://hackerrank.com/username"
+                                        />
+                                    </Grid>
+                                </Grid>
+                            </Box>
 
                             {isEditing && (
-                                <Stack direction="row" spacing={2}>
-                                    <Button
-                                        type="submit"
-                                        variant="contained"
-                                        disabled={saving || !isDirty}
-                                        startIcon={saving ? <CircularProgress size={16} /> : <SaveIcon />}
-                                        sx={{
-                                            background: '#00FF41',
-                                            color: '#000',
-                                            fontWeight: 700,
-                                            '&:hover': { background: '#39FF14' },
-                                            '&:disabled': { background: 'rgba(0,255,65,0.3)', color: 'rgba(0,0,0,0.5)' },
-                                        }}
-                                    >
-                                        {saving ? 'Saving...' : 'Save All Changes'}
-                                    </Button>
-                                    <Button
-                                        type="button"
-                                        variant="outlined"
-                                        onClick={handleCancelEdit}
-                                        disabled={saving}
-                                        startIcon={<CloseIcon />}
-                                        sx={{
-                                            color: 'rgba(255,255,255,0.7)',
-                                            borderColor: 'rgba(255,255,255,0.2)',
-                                            '&:hover': { borderColor: 'rgba(255,255,255,0.5)', background: 'rgba(255,255,255,0.05)' },
-                                        }}
-                                    >
-                                        Cancel
-                                    </Button>
-                                </Stack>
+                                <>
+                                    <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.08)', my: 1 }} />
+                                    <Stack direction="row" spacing={2}>
+                                        <Button
+                                            type="submit"
+                                            variant="contained"
+                                            disableRipple
+                                            disabled={saving || !isDirty}
+                                            startIcon={saving ? <CircularProgress size={16} /> : <SaveIcon />}
+                                            sx={{
+                                                background: '#00FF41',
+                                                color: '#000',
+                                                fontWeight: 700,
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontSize: '0.8rem',
+                                                px: 3,
+                                                py: 1,
+                                                borderRadius: '8px',
+                                                boxShadow: '0 0 15px rgba(0, 255, 65, 0.25)',
+                                                '&:hover': { background: '#39FF14', boxShadow: '0 0 20px rgba(0, 255, 65, 0.45)' },
+                                                '&:disabled': { background: 'rgba(0, 255, 65, 0.25)', color: 'rgba(0, 0, 0, 0.5)' },
+                                            }}
+                                        >
+                                            {saving ? 'Saving...' : 'Save Changes'}
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            variant="outlined"
+                                            disableRipple
+                                            onClick={handleCancelEdit}
+                                            disabled={saving}
+                                            startIcon={<CloseIcon />}
+                                            sx={{
+                                                color: 'rgba(255, 255, 255, 0.7)',
+                                                borderColor: 'rgba(255, 255, 255, 0.2)',
+                                                borderRadius: '8px',
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontSize: '0.8rem',
+                                                px: 2.5,
+                                                '&:hover': {
+                                                    borderColor: 'rgba(255, 255, 255, 0.5)',
+                                                    background: 'rgba(255, 255, 255, 0.05)',
+                                                },
+                                            }}
+                                        >
+                                            Cancel
+                                        </Button>
+                                    </Stack>
+                                </>
                             )}
                         </Box>
                     </CardContent>

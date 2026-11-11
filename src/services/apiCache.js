@@ -13,19 +13,19 @@ export const CACHE_SCHEMA_VERSION = 'v2';
 
 export const CACHE_POLICY = {
     projects: {
-        ttl: 7 * DAY,
+        ttl: 3 * DAY,
         staleMaxAge: 30 * DAY,
     },
     technologies: {
-        ttl: 30 * DAY,
-        staleMaxAge: 90 * DAY,
+        ttl: 7 * DAY,
+        staleMaxAge: 30 * DAY,
     },
     experiences: {
-        ttl: 30 * DAY,
-        staleMaxAge: 90 * DAY,
+        ttl: 7 * DAY,
+        staleMaxAge: 30 * DAY,
     },
     profile: {
-        ttl: 7 * DAY,
+        ttl: 3 * DAY,
         staleMaxAge: 30 * DAY,
     },
     reviews: {

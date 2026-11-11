@@ -1,31 +1,58 @@
-import React from 'react';
-import { Box, Container, Typography, Button, Grid } from '@mui/material';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { Box, Container, Typography, Button, Grid, Stack } from '@mui/material';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import LaunchIcon from '@mui/icons-material/Launch';
 import EmailIcon from '@mui/icons-material/Email';
-import DownloadIcon from '@mui/icons-material/Download';
 import SocialButtons from '../../components/SocialButtons';
 import { useProfile } from '../../context/ProfileContext';
 
-const proofPoints = [
-    '1.5+ Years Full-Stack Experience',
-    'TypeScript, React, Next.js & Node',
-    'Available for Immediate Joining',
-];
+const CHIP_TEXTS = ['Open to Work', 'Available for Freelancing'];
 
 const HeroSection = () => {
     const navigate = useNavigate();
     const { profile } = useProfile();
 
-    const scrollToProjects = () => {
-        const el = document.getElementById('projects');
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Typewriter effect states for the status chip
+    const [textIndex, setTextIndex] = useState(0);
+    const [displayedText, setDisplayedText] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    useEffect(() => {
+        const fullText = CHIP_TEXTS[textIndex];
+        let timer;
+
+        if (!isDeleting) {
+            // Typing characters
+            if (displayedText.length < fullText.length) {
+                timer = setTimeout(() => {
+                    setDisplayedText(fullText.slice(0, displayedText.length + 1));
+                }, 85);
+            } else {
+                // Pause before deleting
+                timer = setTimeout(() => {
+                    setIsDeleting(true);
+                }, 2200);
+            }
         } else {
-            navigate('/#projects');
+            // Deleting characters
+            if (displayedText.length > 0) {
+                timer = setTimeout(() => {
+                    setDisplayedText(fullText.slice(0, displayedText.length - 1));
+                }, 40);
+            } else {
+                // Switch to the next text and begin typing
+                setIsDeleting(false);
+                setTextIndex((prev) => (prev + 1) % CHIP_TEXTS.length);
+            }
         }
+
+        return () => clearTimeout(timer);
+    }, [displayedText, isDeleting, textIndex]);
+
+    const navigateToWork = () => {
+        navigate('/work');
     };
 
     return (
@@ -36,14 +63,14 @@ const HeroSection = () => {
                 minHeight: { xs: 'auto', md: 'calc(100vh - 80px)' },
                 display: 'flex',
                 alignItems: 'center',
-                pt: { xs: 12, sm: 14, md: 10 },
+                pt: { xs: 9, sm: 8, md: 6 },
                 pb: { xs: 6, md: 8 },
                 position: 'relative',
                 overflow: 'hidden',
             }}
         >
             {/* Clean subtle ambient backdrop */}
-            <Box
+            {/* <Box
                 sx={{
                     position: 'absolute',
                     top: '15%',
@@ -53,13 +80,13 @@ const HeroSection = () => {
                     background: 'radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 70%)',
                     pointerEvents: 'none',
                 }}
-            />
+            /> */}
 
             <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3, md: 4 } }}>
                 <Grid container spacing={{ xs: 4, md: 5 }} alignItems="center">
                     {/* Left Column: Constrained to 680px max-width per landing-page-design B5 */}
                     <Grid size={{ xs: 12, md: 7 }} sx={{ maxWidth: '680px' }}>
-                        {/* Status Chip */}
+                        {/* Status Chip with Dynamic Collapsing Typewriter Effect */}
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -69,34 +96,44 @@ const HeroSection = () => {
                                 sx={{
                                     display: 'inline-flex',
                                     alignItems: 'center',
-                                    gap: 1,
+                                    gap: 0.5,
                                     py: 0.6,
                                     px: 1.5,
                                     mb: 2.5,
                                     borderRadius: '6px',
                                     background: 'rgba(255, 255, 255, 0.03)',
-                                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                                    border: '1px solid #00FF41',
+                                    minHeight: '28px',
+                                    width: 'fit-content',
+                                    transition: 'all 0.15s ease',
                                 }}
                             >
-                                <Box
-                                    sx={{
-                                        width: 7,
-                                        height: 7,
-                                        borderRadius: '50%',
-                                        background: '#00FF41',
-                                    }}
-                                />
                                 <Typography
                                     sx={{
                                         fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.75rem',
-                                        color: 'rgba(255, 255, 255, 0.85)',
+                                        color: '#00FF41',
                                         letterSpacing: '0.04em',
                                         fontWeight: 500,
+                                        whiteSpace: 'nowrap',
                                     }}
                                 >
-                                    Available for Full-Time Roles · Noida / Remote
+                                    {displayedText}
                                 </Typography>
+                                <Box
+                                    component="span"
+                                    sx={{
+                                        display: 'inline-block',
+                                        width: '6px',
+                                        height: '12px',
+                                        background: '#00FF41',
+                                        animation: 'pulseCursor 0.9s infinite',
+                                        '@keyframes pulseCursor': {
+                                            '0%, 100%': { opacity: 1 },
+                                            '50%': { opacity: 0 },
+                                        },
+                                    }}
+                                />
                             </Box>
                         </motion.div>
 
@@ -111,21 +148,38 @@ const HeroSection = () => {
                                 sx={{
                                     fontSize: {
                                         xs: '2.4rem',
-                                        sm: '3.4rem',
-                                        md: '3.8rem',
-                                        lg: '4.2rem',
+                                        sm: '3.2rem',
+                                        md: '3.6rem',
+                                        lg: '4rem',
                                     },
                                     fontWeight: 700,
-                                    lineHeight: 1.08,
+                                    lineHeight: 1.1,
                                     letterSpacing: '-0.03em',
                                     color: '#ffffff',
                                     mb: 2,
                                     textWrap: 'balance',
                                 }}
                             >
-                                Hi, I am Abhijeet Rawat.
+                                Hi, I am
                                 <br />
-                                Full-Stack Developer.
+                                Abhijeet Rawat.
+                                <br />
+                                <Box
+                                    component="span"
+                                    sx={{
+                                        display: 'inline-block',
+                                        mt: 0.5,
+                                        borderRadius: '4px',
+                                        background: '#00FF41',
+                                        color: '#000000',
+                                        '&::selection': {
+                                            background: '#050505',
+                                            color: '#00FF41',
+                                        },
+                                    }}
+                                >
+                                    Full-Stack Developer.
+                                </Box>
                             </Typography>
                         </motion.div>
 
@@ -138,8 +192,8 @@ const HeroSection = () => {
                             <Typography
                                 sx={{
                                     color: 'rgba(255, 255, 255, 0.76)',
-                                    fontSize: { xs: '0.95rem', md: '1.05rem' },
-                                    lineHeight: 1.65,
+                                    fontSize: { xs: '0.95rem', md: '1.075rem' },
+                                    lineHeight: 1.45,
                                     maxWidth: '620px',
                                     mb: 3.5,
                                     textWrap: 'pretty',
@@ -149,50 +203,6 @@ const HeroSection = () => {
                                 using TypeScript, React, Next.js, and Node.js. Experienced with document and relational databases
                                 (MongoDB, PostgreSQL) and leveraging modern AI workflows for rapid, tested delivery.
                             </Typography>
-                        </motion.div>
-
-                        {/* Above-the-Fold Proof Signals Strip */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.45 }}
-                        >
-                            <Box
-                                sx={{
-                                    display: 'flex',
-                                    flexWrap: 'wrap',
-                                    gap: 1.25,
-                                    mb: 4,
-                                }}
-                            >
-                                {proofPoints.map((point) => (
-                                    <Box
-                                        key={point}
-                                        sx={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: 0.8,
-                                            py: 0.5,
-                                            px: 1.25,
-                                            borderRadius: '6px',
-                                            background: 'rgba(255, 255, 255, 0.02)',
-                                            border: '1px solid rgba(255, 255, 255, 0.08)',
-                                        }}
-                                    >
-                                        <CheckCircleOutlineIcon sx={{ color: '#00FF41', fontSize: 15 }} />
-                                        <Typography
-                                            sx={{
-                                                fontSize: '0.78rem',
-                                                color: 'rgba(255, 255, 255, 0.82)',
-                                                fontFamily: 'Geist Mono, monospace',
-                                                letterSpacing: '0.02em',
-                                            }}
-                                        >
-                                            {point}
-                                        </Typography>
-                                    </Box>
-                                ))}
-                            </Box>
                         </motion.div>
 
                         {/* Simplified Action Hierarchy: 1 Primary + 1 Secondary */}
@@ -211,9 +221,9 @@ const HeroSection = () => {
                             >
                                 <Button
                                     disableRipple
-                                    onClick={scrollToProjects}
+                                    onClick={navigateToWork}
                                     variant="contained"
-                                    endIcon={<ArrowForwardIcon sx={{ fontSize: 18 }} />}
+                                    endIcon={<LaunchIcon sx={{ fontSize: 18 }} />}
                                     sx={{
                                         background: '#00FF41',
                                         color: '#000000',
@@ -232,7 +242,7 @@ const HeroSection = () => {
                                         },
                                     }}
                                 >
-                                    Explore Selected Work
+                                    Explore My Work
                                 </Button>
                                 <Button
                                     disableRipple
@@ -241,7 +251,7 @@ const HeroSection = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     variant="outlined"
-                                    endIcon={<DownloadIcon sx={{ fontSize: 18 }} />}
+                                    endIcon={<LaunchIcon sx={{ fontSize: 18 }} />}
                                     sx={{
                                         borderColor: 'rgba(255, 255, 255, 0.2)',
                                         color: 'rgba(255, 255, 255, 0.88)',
@@ -262,6 +272,43 @@ const HeroSection = () => {
                                     Resume
                                 </Button>
                             </Box>
+                        </motion.div>
+                        
+                        {/* Other Roles */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                        >
+                            <Stack direction={"row"} columnGap={1} rowGap={1} flexWrap={'wrap'} sx={{mb:2.5}}>
+                            {["React Developer", "Node.js Developer","Software Developer","MERN Stack Developer", "Web Developer"].map((item,index)=>(
+                                <Box
+                                key={index}
+                                    sx={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: 1,
+                                        py: 0.6,
+                                        px: 1.5,
+                                        borderRadius: '6px',
+                                        background: 'rgba(255, 255, 255, 0.03)',
+                                        border: '1px solid #00FF41',
+                                    }}
+                                >
+                                    <Typography
+                                        sx={{
+                                            fontFamily: 'Geist Mono, monospace',
+                                            fontSize: '0.75rem',
+                                            color: '#00FF41',
+                                            letterSpacing: '0.04em',
+                                            fontWeight: 500,
+                                        }}
+                                    >
+                                        {item}
+                                    </Typography>
+                                </Box>
+                            ))}
+                            </Stack>
                         </motion.div>
 
                         {/* Social Profile Links */}
@@ -297,7 +344,7 @@ const HeroSection = () => {
                                 <Box
                                     sx={{
                                         background: '#06070a',
-                                        px: 2,
+                                        px: 1,
                                         py: 1.25,
                                         display: 'flex',
                                         alignItems: 'center',
@@ -326,76 +373,225 @@ const HeroSection = () => {
                                 {/* Code / Architecture Specs */}
                                 <Box
                                     sx={{
-                                        p: 2.5,
+                                        p: 2,
                                         fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.78rem',
-                                        lineHeight: 1.85,
+                                        lineHeight: 1.7,
                                     }}
                                 >
                                     {[
-                                        { color: 'rgba(255,255,255,0.35)', content: '// Production Stack & Engineering Architecture' },
-                                        { color: '#c792ea', content: 'export const', rest: ' engineer = {' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  frontend:', rest: ' ["TypeScript", "React", "Next.js"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  backend:', rest: ' ["Node.js", "Express", "REST APIs"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  database:', rest: ' ["MongoDB Atlas", "PostgreSQL"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  acceleration:', rest: ' ["Antigravity", "Copilot", "Claude", "v0"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  testing:', rest: ' ["Vitest", "Zod Validation", "37 Specs"],', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.55)', content: '  availability:', rest: ' "Immediate (Noida / Remote)",', restColor: '#c3e88d' },
-                                        { color: 'rgba(255,255,255,0.7)', content: '};' },
-                                    ].map((line, i) => (
-                                        <Box key={line.content} sx={{ display: 'flex', alignItems: 'baseline' }}>
+                                        {
+                                            lineNum: 1,
+                                            indent: 0,
+                                            tokens: [
+                                                { text: '// Engineering Profile', color: 'rgba(255,255,255,0.35)' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 2,
+                                            indent: 0,
+                                            tokens: [
+                                                { text: 'export const ', color: '#c792ea' },
+                                                { text: 'engineer', color: '#82aaff' },
+                                                { text: ' = {', color: 'rgba(255,255,255,0.7)' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 3,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'language: ', color: '#ffcb6b' },
+                                                { text: '["JavaScript", "TypeScript", "HTML",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"CSS", "SQL"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 4,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'frontend: ', color: '#ffcb6b' },
+                                                { text: '["React.js", "Next.js", "React Native', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '(Expo)", "Redux Toolkit", "Zustand"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 5,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'styling: ', color: '#ffcb6b' },
+                                                { text: '["Tailwind", "MUI", "ShadcnUI"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 6,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'backend: ', color: '#ffcb6b' },
+                                                { text: '["Node.js", "Express", "REST APIs",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"Webhook", "Prisma"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 7,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'database: ', color: '#ffcb6b' },
+                                                { text: '["PostgreSQL", "MongoDB",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"Firestore", "Sanity"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 8,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'integrations: ', color: '#ffcb6b' },
+                                                { text: '["Google APIs", "Cloudinary",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"Stripe", "Clerk", "Firebase"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 9,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'deployment: ', color: '#ffcb6b' },
+                                                { text: '["Git & Github", "Vercel", "Netlify",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"Render", "Supabase", "Neon", "Mongodb Atlas",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: '"Cloudflare", "Github Actions"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 10,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'ai-development: ', color: '#ffcb6b' },
+                                                { text: '["Antigravity", "Google AI', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: null,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'Studio", "Lovable", "Emergent", "v0"],', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 11,
+                                            indent: 1,
+                                            tokens: [
+                                                { text: 'availability: ', color: '#ffcb6b' },
+                                                { text: '"Immediate Joiner",', color: '#c3e88d' },
+                                            ],
+                                        },
+                                        {
+                                            lineNum: 12,
+                                            indent: 0,
+                                            tokens: [
+                                                { text: '};', color: 'rgba(255,255,255,0.7)' },
+                                            ],
+                                        },
+                                    ].map((row, i) => (
+                                        <Box key={i} sx={{ display: 'flex', alignItems: 'baseline' }}>
                                             <Typography
                                                 sx={{
-                                                    color: 'rgba(255,255,255,0.18)',
+                                                    color: 'rgba(255,255,255,0.22)',
                                                     mr: 2,
-                                                    fontSize: '0.68rem',
-                                                    minWidth: '20px',
+                                                    fontSize: '0.72rem',
+                                                    minWidth: '22px',
                                                     userSelect: 'none',
                                                     textAlign: 'right',
                                                     fontFamily: 'Geist Mono, monospace',
                                                     flexShrink: 0,
                                                 }}
                                             >
-                                                {i + 1}
+                                                {row.lineNum !== null ? row.lineNum : ''}
                                             </Typography>
-                                            <Typography
+                                            <Box
                                                 sx={{
-                                                    color: line.color,
+                                                    display: 'flex',
+                                                    flexWrap: 'wrap',
+                                                    pl: row.indent * 2,
                                                     fontFamily: 'Geist Mono, monospace',
                                                     fontSize: '0.78rem',
-                                                    whiteSpace: 'pre-wrap',
-                                                    wordBreak: 'break-word',
+                                                    whiteSpace: 'pre',
                                                 }}
                                             >
-                                                {line.content}
-                                                {line.rest && (
-                                                    <span style={{ color: line.restColor || 'rgba(255,255,255,0.7)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                                                        {line.rest}
+                                                {row.tokens.map((token, tIdx) => (
+                                                    <span key={tIdx} style={{ color: token.color }}>
+                                                        {token.text}
                                                     </span>
-                                                )}
-                                            </Typography>
+                                                ))}
+                                            </Box>
                                         </Box>
                                     ))}
+                                    {/* Cursor line */}
                                     <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.5 }}>
                                         <Typography
                                             sx={{
-                                                color: 'rgba(255,255,255,0.18)',
+                                                color: 'rgba(255,255,255,0.22)',
                                                 mr: 2,
-                                                fontSize: '0.68rem',
-                                                minWidth: '20px',
+                                                fontSize: '0.72rem',
+                                                minWidth: '22px',
                                                 userSelect: 'none',
                                                 textAlign: 'right',
                                                 fontFamily: 'Geist Mono, monospace',
                                             }}
                                         >
-                                            9
+                                            {/* Blank line number or empty */}
                                         </Typography>
                                         <Box
+                                            component="span"
                                             sx={{
+                                                display: 'inline-block',
                                                 width: 8,
-                                                height: 14,
+                                                height: 15,
                                                 background: '#00FF41',
-                                                opacity: 0.8,
+                                                animation: 'editorCursorPulse 1s infinite',
+                                                '@keyframes editorCursorPulse': {
+                                                    '0%, 100%': { opacity: 1 },
+                                                    '50%': { opacity: 0 },
+                                                },
                                             }}
                                         />
                                     </Box>

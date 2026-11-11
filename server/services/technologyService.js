@@ -1,5 +1,6 @@
 const technologyRepository = require('../repositories/technologyRepository');
 const serverCache = require('../utils/cacheManager');
+const xss = require('xss');
 
 class TechnologyService {
     async getAll() {
@@ -32,10 +33,10 @@ class TechnologyService {
         }
 
         const tech = await technologyRepository.create({
-            name,
-            category,
-            icon: icon || '',
-            proficiency: proficiency || 'Proficient',
+            name: xss((name || '').trim()),
+            category: xss((category || 'Frontend & UI').trim()),
+            icon: (icon || '').trim(),
+            proficiency: xss((proficiency || 'Proficient').trim()),
             order: targetOrder,
         });
 
@@ -92,7 +93,14 @@ class TechnologyService {
             body.order = (maxItem && typeof maxItem.order === 'number' && maxItem.order >= 1) ? maxItem.order + 1 : 1;
         }
 
-        const tech = await technologyRepository.updateById(id, body);
+        const updateData = {};
+        if (body.name !== undefined) updateData.name = xss(String(body.name).trim());
+        if (body.category !== undefined) updateData.category = xss(String(body.category).trim());
+        if (body.icon !== undefined) updateData.icon = String(body.icon).trim();
+        if (body.proficiency !== undefined) updateData.proficiency = xss(String(body.proficiency).trim());
+        if (body.order !== undefined) updateData.order = body.order;
+
+        const tech = await technologyRepository.updateById(id, updateData);
 
         serverCache.clearPattern('technologies');
         const newVersion = serverCache.incrementCacheVersion();

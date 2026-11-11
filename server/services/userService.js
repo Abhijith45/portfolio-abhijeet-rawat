@@ -1,5 +1,6 @@
 const userRepository = require('../repositories/userRepository');
 const serverCache = require('../utils/cacheManager');
+const xss = require('xss');
 
 const defaultUserProfile = {
     name: 'Abhijeet Rawat',
@@ -59,9 +60,9 @@ class UserService {
         } = body;
 
         const updateData = {};
-        if (name !== undefined) updateData.name = name.trim();
-        if (email !== undefined) updateData.email = email.trim().toLowerCase();
-        if (mobileNumber !== undefined) updateData.mobileNumber = mobileNumber.trim();
+        if (name !== undefined) updateData.name = xss(name.trim());
+        if (email !== undefined) updateData.email = xss(email.trim().toLowerCase());
+        if (mobileNumber !== undefined) updateData.mobileNumber = xss(mobileNumber.trim());
         if (resumeURL !== undefined) updateData.resumeURL = resumeURL.trim();
         if (githubURL !== undefined) updateData.githubURL = githubURL.trim();
         if (linkedInURL !== undefined) updateData.linkedInURL = linkedInURL.trim();

@@ -16,17 +16,24 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 const ConfirmDeleteDialog = ({
     open,
     onClose,
+    onCancel,
     onConfirm,
     title = 'Confirm Deletion',
-    description = 'Are you sure you want to permanently delete this item? This action cannot be undone.',
+    description,
+    message,
     itemName,
+    itemTitle,
     itemCount,
     loading = false,
 }) => {
+    const handleClose = onClose || onCancel;
+    const displayDesc = description || message || 'Are you sure you want to permanently delete this item? This action cannot be undone.';
+    const displayName = itemName || itemTitle;
+
     return (
         <Dialog
             open={open}
-            onClose={loading ? undefined : onClose}
+            onClose={loading ? undefined : handleClose}
             maxWidth="xs"
             fullWidth
             PaperProps={{
@@ -59,18 +66,18 @@ const ConfirmDeleteDialog = ({
                     <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.2 }}>
                         {title}
                     </Typography>
-                    <Typography sx={{ color: '#ff4d4f', fontFamily: 'Geist Mono, monospace', fontSize: '0.7rem', letterSpacing: '0.05em' }}>
-                        {'// PERMANENT_REMOVAL_WARNING'}
+                    <Typography sx={{ color: 'rgba(255, 77, 79, 0.9)', fontSize: '0.74rem' }}>
+                        This action cannot be undone
                     </Typography>
                 </Box>
             </DialogTitle>
 
             <DialogContent sx={{ py: 1.5 }}>
                 <DialogContentText sx={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                    {description}
+                    {displayDesc}
                 </DialogContentText>
 
-                {itemName && (
+                {displayName && (
                     <Box
                         sx={{
                             mt: 2,
@@ -81,7 +88,7 @@ const ConfirmDeleteDialog = ({
                         }}
                     >
                         <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.85rem', wordBreak: 'break-word' }}>
-                            {itemName}
+                            {displayName}
                         </Typography>
                     </Box>
                 )}
@@ -105,9 +112,10 @@ const ConfirmDeleteDialog = ({
 
             <DialogActions sx={{ px: 3, pb: 2, pt: 1, gap: 1 }}>
                 <Button
-                    onClick={onClose}
+                    onClick={handleClose}
                     disabled={loading}
                     variant="outlined"
+                    disableRipple
                     sx={{
                         color: 'rgba(255, 255, 255, 0.7)',
                         borderColor: 'rgba(255, 255, 255, 0.15)',
@@ -125,6 +133,7 @@ const ConfirmDeleteDialog = ({
                     onClick={onConfirm}
                     disabled={loading}
                     variant="contained"
+                    disableRipple
                     startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <DeleteForeverIcon />}
                     sx={{
                         background: '#ff4d4f',

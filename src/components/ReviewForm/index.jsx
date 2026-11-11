@@ -325,88 +325,102 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
 
                 {/* 4. RATING */}
                 <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box sx={{ px: 0.5 }}>
-                        <Typography sx={labelSx}>
-                            04. RATING
-                        </Typography>
-                        <Controller
-                            name="rating"
-                            control={control}
-                            render={({ field }) => (
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mt: 0.5 }}>
-                                    <Slider
-                                        value={typeof field.value === 'number' ? field.value : 0}
-                                        min={0}
-                                        max={5}
-                                        step={0.5}
-                                        marks={ratingMarks}
-                                        valueLabelDisplay="auto"
-                                        onChange={(_, value) => field.onChange(value)}
-                                        sx={{
-                                            color: '#00FF41',
-                                            py: 2,
-                                            '& .MuiSlider-thumb': {
-                                                width: 12,
-                                                height: 12,
+                    <Typography sx={labelSx}>
+                        04. RATING
+                    </Typography>
+                    <Controller
+                        name="rating"
+                        control={control}
+                        render={({ field }) => (
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: 1.5,
+                                    minHeight: '40px',
+                                    px: 1.8,
+                                    py: 0.2,
+                                    backgroundColor: '#0a0a0a',
+                                    border: '1px solid rgba(0, 255, 65, 0.2)',
+                                    borderRadius: '4px',
+                                    transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                                    '&:hover': {
+                                        borderColor: '#00ff41',
+                                    },
+                                }}
+                            >
+                                <Slider
+                                    value={typeof field.value === 'number' ? field.value : 0}
+                                    min={0}
+                                    max={5}
+                                    step={0.5}
+                                    marks={ratingMarks}
+                                    valueLabelDisplay="auto"
+                                    onChange={(_, value) => field.onChange(value)}
+                                    sx={{
+                                        color: '#00FF41',
+                                        py: 1,
+                                        '& .MuiSlider-thumb': {
+                                            width: { xs: 16, sm: 14 },
+                                            height: { xs: 16, sm: 14 },
+                                            backgroundColor: '#00FF41',
+                                            boxShadow: '0 0 10px rgba(0, 255, 65, 0.6)',
+                                            '&:hover, &.Mui-focusVisible': {
+                                                boxShadow: '0 0 0 8px rgba(0, 255, 65, 0.2)',
+                                            },
+                                        },
+                                        '& .MuiSlider-track': {
+                                            backgroundColor: '#00FF41',
+                                            height: 5,
+                                            borderRadius: 3,
+                                            border: 'none',
+                                        },
+                                        '& .MuiSlider-rail': {
+                                            backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                                            height: 5,
+                                            borderRadius: 3,
+                                            opacity: 1,
+                                        },
+                                        '& .MuiSlider-mark': {
+                                            backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                                            height: 7,
+                                            width: 7,
+                                            borderRadius: '50%',
+                                            cursor: 'pointer',
+                                            transform: 'translate(-50%, -50%)',
+                                            top: '50%',
+                                            transition: 'all 0.2s ease',
+                                            '&:hover': {
                                                 backgroundColor: '#00FF41',
-                                                boxShadow: '0 0 10px rgba(0, 255, 65, 0.6)',
-                                                '&:hover, &.Mui-focusVisible': {
-                                                    boxShadow: '0 0 0 8px rgba(0, 255, 65, 0.2)',
-                                                },
+                                                transform: 'translate(-50%, -50%) scale(1.3)',
                                             },
-                                            '& .MuiSlider-track': {
-                                                backgroundColor: '#00FF41',
-                                                height: 5,
-                                                borderRadius: 3,
-                                                border: 'none',
+                                            '&.MuiSlider-markActive': {
+                                                backgroundColor: '#000000',
+                                                border: '1.5px solid #00FF41',
                                             },
-                                            '& .MuiSlider-rail': {
-                                                backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                                                height: 5,
-                                                borderRadius: 3,
-                                                opacity: 1,
-                                            },
-                                            '& .MuiSlider-mark': {
-                                                backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                                                height: 7,
-                                                width: 7,
-                                                borderRadius: '50%',
-                                                cursor: 'pointer',
-                                                transform: 'translate(-50%, -50%)',
-                                                top: '50%',
-                                                transition: 'all 0.2s ease',
-                                                '&:hover': {
-                                                    backgroundColor: '#00FF41',
-                                                    transform: 'translate(-50%, -50%) scale(1.3)',
-                                                },
-                                                '&.MuiSlider-markActive': {
-                                                    backgroundColor: '#000000',
-                                                    border: '1.5px solid #00FF41',
-                                                },
-                                            },
-                                        }}
-                                    />
-                                    <Typography
-                                        sx={{
-                                            color: '#00FF41',
-                                            fontFamily: 'Geist Mono, monospace',
-                                            fontSize: '0.95rem',
-                                            fontWeight: 700,
-                                            minWidth: '3rem',
-                                            textAlign: 'right',
-                                        }}
-                                    >
-                                        {Number(field.value || 0).toFixed(1)}
-                                    </Typography>
-                                </Box>
-                            )}
-                        />
-                        {errors.rating && (
-                            <Typography sx={{ color: '#ff4444', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mt: 0.5 }}>
-                                {errors.rating?.message}
-                            </Typography>
+                                        },
+                                    }}
+                                />
+                                <Typography
+                                    sx={{
+                                        color: '#00FF41',
+                                        fontFamily: 'Geist Mono, monospace',
+                                        fontSize: '0.95rem',
+                                        fontWeight: 700,
+                                        minWidth: '2.5rem',
+                                        textAlign: 'right',
+                                    }}
+                                >
+                                    {Number(field.value || 0).toFixed(1)}
+                                </Typography>
+                            </Box>
                         )}
-                    </Box>
+                    />
+                    {errors.rating && (
+                        <Typography sx={{ color: '#ff4444', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mt: 0.5 }}>
+                            {errors.rating?.message}
+                        </Typography>
+                    )}
                 </Grid>
 
                 {/* 5. MESSAGE */}
@@ -449,6 +463,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                     <Button
                         type="submit"
                         variant="contained"
+                        disableRipple
                         disabled={isButtonDisabled}
                         endIcon={
                             isSubmitting ? (
@@ -458,6 +473,8 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                             )
                         }
                         sx={{
+                            width: { xs: '100%', sm: 'auto' },
+                            minHeight: 44,
                             background: '#00FF41',
                             color: '#000000',
                             fontWeight: 700,

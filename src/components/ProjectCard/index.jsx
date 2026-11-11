@@ -130,7 +130,7 @@ const ProjectCard = ({ project }) => {
                         {/* Title with GitHub and Live External link buttons on the right */}
                         <Box
                             sx={{
-                                mb: 1.2,
+                                mb: 0.5,
                             }}
                         >
                             <Box sx={{ display: 'flex', gap: 0.5, flexShrink: 0, mb: 1.2 }}>
@@ -219,7 +219,7 @@ const ProjectCard = ({ project }) => {
                                 variant="h6"
                                 className="project-title-text"
                                 sx={{
-                                    color: '#ffffffbf',
+                                    color: '#ffffff',
                                     fontFamily: 'Geist, sans-serif',
                                     fontWeight: 600,
                                     fontSize: { xs: '1.05rem', md: '1.05rem' },
@@ -239,8 +239,8 @@ const ProjectCard = ({ project }) => {
                                 color: 'rgba(255, 255, 255, 0.65)',
                                 fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.78rem',
-                                lineHeight: 1.65,
-                                mb: 2,
+                                lineHeight: 1.45,
+                                mb: 1,
                             }}
                         >
                             <Box component="span" sx={{ color: '#00FF41', fontWeight: 700, mr: 0.8 }}>

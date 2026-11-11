@@ -1,6 +1,7 @@
 const technologyService = require('../services/technologyService');
 const { uploadToCloudinary } = require('../utils/cloudinary');
 const serverCache = require('../utils/cacheManager');
+const { validationResult } = require('express-validator');
 
 class TechnologyController {
     async getAll(req, res, next) {
@@ -17,6 +18,10 @@ class TechnologyController {
 
     async create(req, res, next) {
         try {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ success: false, message: errors.array()[0].msg, errors: errors.array() });
+            }
             const result = await technologyService.createTechnology(req.body);
             res.setHeader('x-cache-version', String(result.cacheVersion));
             res.status(201).json({ success: true, data: result.tech });

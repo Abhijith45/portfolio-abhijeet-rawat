@@ -40,7 +40,7 @@ const LoadingFallback = () => (
             justifyContent: 'center',
             alignItems: 'center',
             minHeight: '100vh',
-            background: '#050505',
+            background: 'transparent',
         }}
     >
         <HashLoader color="#00FF41" size={50} />
@@ -95,12 +95,16 @@ function App() {
                                             }
                                         />
                                         <Route
-                                            path="/all-projects"
+                                            path="/work"
                                             element={
                                                 <PublicLayout>
                                                     <AllProjects />
                                                 </PublicLayout>
                                             }
+                                        />
+                                        <Route
+                                            path="/all-projects"
+                                            element={<Navigate to="/work" replace />}
                                         />
 
                                         {/* Admin Auth Route */}

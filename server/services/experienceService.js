@@ -1,5 +1,6 @@
 const experienceRepository = require('../repositories/experienceRepository');
 const serverCache = require('../utils/cacheManager');
+const xss = require('xss');
 
 const defaultExperiences = [
     {
@@ -68,17 +69,17 @@ class ExperienceService {
         }
 
         const experience = await experienceRepository.create({
-            company,
-            role,
-            period,
+            company: xss((company || '').trim()),
+            role: xss((role || '').trim()),
+            period: xss((period || '').trim()),
             active: Boolean(active),
-            location: location || '',
+            location: xss((location || '').trim()),
             responsibilities: Array.isArray(responsibilities)
-                ? responsibilities
-                : (responsibilities || '').split('\n').map((r) => r.trim()).filter(Boolean),
+                ? responsibilities.map((r) => xss(String(r).trim())).filter(Boolean)
+                : (responsibilities || '').split('\n').map((r) => xss(r.trim())).filter(Boolean),
             skills: Array.isArray(skills)
-                ? skills
-                : (skills || '').split(',').map((s) => s.trim()).filter(Boolean),
+                ? skills.map((s) => xss(String(s).trim())).filter(Boolean)
+                : (skills || '').split(',').map((s) => xss(s.trim())).filter(Boolean),
             order: targetOrder,
         });
 
@@ -96,20 +97,20 @@ class ExperienceService {
 
         const { company, role, period, active, location, responsibilities, skills, order } = body;
         const updateData = {};
-        if (company !== undefined) updateData.company = company;
-        if (role !== undefined) updateData.role = role;
-        if (period !== undefined) updateData.period = period;
-        if (active !== undefined) updateData.active = active;
-        if (location !== undefined) updateData.location = location;
+        if (company !== undefined) updateData.company = xss(company.trim());
+        if (role !== undefined) updateData.role = xss(role.trim());
+        if (period !== undefined) updateData.period = xss(period.trim());
+        if (active !== undefined) updateData.active = Boolean(active);
+        if (location !== undefined) updateData.location = xss(location.trim());
         if (responsibilities !== undefined) {
             updateData.responsibilities = Array.isArray(responsibilities)
-                ? responsibilities
-                : responsibilities.split('\n').map((r) => r.trim()).filter(Boolean);
+                ? responsibilities.map((r) => xss(String(r).trim())).filter(Boolean)
+                : responsibilities.split('\n').map((r) => xss(r.trim())).filter(Boolean);
         }
         if (skills !== undefined) {
             updateData.skills = Array.isArray(skills)
-                ? skills
-                : skills.split(',').map((s) => s.trim()).filter(Boolean);
+                ? skills.map((s) => xss(String(s).trim())).filter(Boolean)
+                : skills.split(',').map((s) => xss(s.trim())).filter(Boolean);
         }
 
         if (order !== undefined && order !== null && order !== '') {

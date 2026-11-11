@@ -161,7 +161,14 @@ api.interceptors.response.use(
             }
         }
 
-        return Promise.reject(new Error(errorMsg));
+        const enhancedError = new Error(errorMsg);
+        enhancedError.response = error.response;
+        enhancedError.status = statusCode;
+        enhancedError.statusCode = statusCode;
+        enhancedError.code = error.code;
+        enhancedError.isAxiosError = error.isAxiosError;
+        enhancedError.config = error.config;
+        return Promise.reject(enhancedError);
     }
 );
 

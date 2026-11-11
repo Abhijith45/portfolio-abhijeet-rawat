@@ -4,6 +4,21 @@ const nodemailer = require('nodemailer');
 const DEFAULT_RECEIVER = 'abhijeetrawat45@gmail.com';
 
 /**
+ * Safely escapes HTML special characters to prevent HTML/XSS injection in rendered email clients.
+ * @param {string} str
+ * @returns {string}
+ */
+function escapeHtml(str) {
+    if (!str || typeof str !== 'string') return '';
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+/**
  * Creates and returns an active Nodemailer transporter.
  * Supports Gmail / custom SMTP, with automatic Ethereal fallback for dev/testing when credentials are not yet set.
  */
@@ -63,6 +78,14 @@ async function sendInquiryNotification({ name, email, message, subject: mailSubj
         const activeSubject = mailSubject || 'Enquiry Mail';
         const emailSubject = `${activeSubject} - from ${name}`;
 
+        const safeName = escapeHtml(name);
+        const safeEmail = escapeHtml(email);
+        const safeSubject = escapeHtml(activeSubject);
+        const safeMessage = escapeHtml(message);
+        const safeReceiver = escapeHtml(receiver);
+        const safeFormattedDate = escapeHtml(formattedDate);
+        const encodedEmail = encodeURIComponent(email || '');
+
         const htmlContent = `
         <!DOCTYPE html>
         <html>
@@ -86,23 +109,23 @@ async function sendInquiryNotification({ name, email, message, subject: mailSubj
           <div class="card">
             <div class="header">
               <div class="badge">// INCOMING TRANSMISSION</div>
-              <div class="title">${activeSubject}</div>
-              <div class="timestamp">Received: ${formattedDate}</div>
+              <div class="title">${safeSubject}</div>
+              <div class="timestamp">Received: ${safeFormattedDate}</div>
             </div>
             
             <div class="field-label">01. Sender Identity</div>
-            <div class="field-value">${name}</div>
+            <div class="field-value">${safeName}</div>
 
             <div class="field-label">02. Return Address</div>
-            <div class="field-value"><a href="mailto:${email}" style="color: #00FF41; text-decoration: none;">${email}</a></div>
+            <div class="field-value"><a href="mailto:${encodedEmail}" style="color: #00FF41; text-decoration: none;">${safeEmail}</a></div>
 
             <div class="field-label">03. Project Description / Message</div>
-            <div class="message-box">${message}</div>
+            <div class="message-box">${safeMessage}</div>
 
-            <a href="mailto:${email}?subject=Re:%20Inquiry%20regarding%20your%20project" class="btn">REPLY VIA EMAIL &rarr;</a>
+            <a href="mailto:${encodedEmail}?subject=Re:%20Inquiry%20regarding%20your%20project" class="btn">REPLY VIA EMAIL &rarr;</a>
 
             <div class="footer">
-              Dispatched automatically to ${receiver} from Abhijeet Rawat's Portfolio System.
+              Dispatched automatically to ${safeReceiver} from Abhijeet Rawat's Portfolio System.
             </div>
           </div>
         </body>

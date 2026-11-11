@@ -29,7 +29,12 @@ class AuthService {
             throw new Error('Please provide email and password');
         }
 
-        const user = await userRepository.findByEmail(email);
+        if (typeof email !== 'string' || typeof password !== 'string') {
+            throw new Error('Email and password must be valid strings');
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const user = await userRepository.findByEmail(normalizedEmail);
         if (!user) {
             throw new Error('Invalid email or password');
         }

@@ -164,58 +164,87 @@ const ManageQueries = () => {
     const getStatusColor = (status) => {
         switch (status) {
             case 'unread':
-                return { bg: 'rgba(255,170,0,0.15)', color: '#ffaa00', border: 'rgba(255,170,0,0.3)' };
+                return { bg: 'rgba(255, 170, 0, 0.12)', color: '#ffaa00', border: 'rgba(255, 170, 0, 0.35)' };
             case 'read':
-                return { bg: 'rgba(0,150,255,0.15)', color: '#0096ff', border: 'rgba(0,150,255,0.3)' };
+                return { bg: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', border: 'rgba(56, 189, 248, 0.35)' };
             case 'replied':
-                return { bg: 'rgba(0,255,65,0.15)', color: '#00FF41', border: 'rgba(0,255,65,0.3)' };
+                return { bg: 'rgba(0, 255, 65, 0.12)', color: '#00FF41', border: 'rgba(0, 255, 65, 0.35)' };
             default:
-                return { bg: 'rgba(255,255,255,0.1)', color: '#fff', border: 'rgba(255,255,255,0.2)' };
+                return { bg: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', border: 'rgba(255, 255, 255, 0.18)' };
         }
     };
 
     return (
         <Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3.5, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
-                        Contact Inquiries
+                    <Typography
+                        sx={{
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.75rem',
+                            color: '#00FF41',
+                            fontWeight: 600,
+                            mb: 0.5,
+                        }}
+                    >
+                        {unreadCount > 0 ? `${unreadCount} unread · ${queries.length} total messages` : `${queries.length} messages total`}
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
-                        {`// CLIENT MESSAGES & OPPORTUNITIES (${unreadCount} UNREAD, ${queries.length} TOTAL)`}
+                    <Typography
+                        variant="h4"
+                        sx={{
+                            fontWeight: 700,
+                            color: '#ffffff',
+                            letterSpacing: '-0.02em',
+                            fontSize: { xs: '1.8rem', sm: '2.2rem' },
+                        }}
+                    >
+                        Contact Messages
+                    </Typography>
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
+                        Messages received through your portfolio contact form.
                     </Typography>
                 </Box>
 
-                <FormControl size="small" sx={{ width: 170 }}>
-                    <InputLabel sx={{ color: 'rgba(255,255,255,0.6)' }}>Filter Status</InputLabel>
+                <FormControl size="small" sx={{ width: 180 }}>
+                    <InputLabel sx={{ color: 'rgba(255, 255, 255, 0.6)', fontFamily: 'Geist, sans-serif', fontSize: '0.85rem' }}>
+                        Filter Status
+                    </InputLabel>
                     <Select
                         value={filterStatus}
                         label="Filter Status"
                         onChange={(e) => setFilterStatus(e.target.value)}
                         sx={{
                             color: '#fff',
-                            '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(0,255,65,0.2)' },
+                            fontFamily: 'Geist, sans-serif',
+                            fontSize: '0.85rem',
+                            borderRadius: '8px',
+                            background: 'rgba(12, 13, 18, 0.72)',
+                            backdropFilter: 'blur(12px)',
+                            '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(255, 255, 255, 0.12)' },
+                            '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(0, 255, 65, 0.4)' },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#00FF41' },
                         }}
                     >
-                        <MenuItem value="">All Queries</MenuItem>
-                        <MenuItem value="unread">Unread</MenuItem>
-                        <MenuItem value="read">Read</MenuItem>
-                        <MenuItem value="replied">Replied</MenuItem>
+                        <MenuItem value="">All Inquiries</MenuItem>
+                        <MenuItem value="unread">Unread Only</MenuItem>
+                        <MenuItem value="read">Read Only</MenuItem>
+                        <MenuItem value="replied">Replied Only</MenuItem>
                     </Select>
                 </FormControl>
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+            {error && <Alert severity="error" sx={{ mb: 3, borderRadius: '8px' }}>{error}</Alert>}
 
             {/* Batch Action Toolbar */}
             {selectedIds.length > 0 && (
                 <Paper
                     sx={{
                         mb: 3,
-                        p: 2,
-                        background: 'rgba(0, 255, 65, 0.05)',
+                        p: 1.8,
+                        background: 'rgba(12, 13, 18, 0.88)',
+                        backdropFilter: 'blur(16px)',
                         border: '1px solid rgba(0, 255, 65, 0.3)',
-                        borderRadius: '8px',
+                        borderRadius: '10px',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -224,45 +253,67 @@ const ManageQueries = () => {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem' }}>
-                            {selectedIds.length} OF {queries.length} INQUIRIES SELECTED
+                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', letterSpacing: '0.04em' }}>
+                            {selectedIds.length} OF {queries.length} SELECTED
                         </Typography>
                         <Button
+                            disableRipple
                             size="small"
                             onClick={handleSelectAllPage}
-                            sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', borderColor: 'rgba(255,255,255,0.2)' }}
+                            sx={{
+                                color: 'rgba(255, 255, 255, 0.8)',
+                                fontSize: '0.74rem',
+                                borderColor: 'rgba(255, 255, 255, 0.16)',
+                                textTransform: 'none',
+                                borderRadius: '6px',
+                                '&:hover': { borderColor: '#00FF41', color: '#00FF41' },
+                            }}
                             variant="outlined"
                         >
-                            {isAllPageSelected ? 'Deselect Current Page' : 'Select Current Page'}
+                            {isAllPageSelected ? 'Deselect Page' : 'Select Page'}
                         </Button>
-                        <Button size="small" onClick={() => setSelectedIds([])} sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem' }}>
+                        <Button
+                            disableRipple
+                            size="small"
+                            onClick={() => setSelectedIds([])}
+                            sx={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '0.74rem', textTransform: 'none' }}
+                        >
                             Clear Selection
                         </Button>
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
                         <Button
+                            disableRipple
                             variant="outlined"
+                            size="small"
                             startIcon={<MarkEmailReadIcon />}
                             onClick={handleBatchMarkAsRead}
                             sx={{
                                 borderColor: 'rgba(0, 255, 65, 0.4)',
                                 color: '#00FF41',
                                 fontWeight: 700,
-                                fontSize: '0.8rem',
-                                '&:hover': { borderColor: '#00FF41', background: 'rgba(0, 255, 65, 0.1)' },
+                                fontSize: '0.78rem',
+                                textTransform: 'none',
+                                borderRadius: '6px',
+                                background: 'rgba(0, 255, 65, 0.04)',
+                                '&:hover': { borderColor: '#00FF41', background: 'rgba(0, 255, 65, 0.12)' },
                             }}
                         >
                             Mark as Read ({selectedIds.length})
                         </Button>
                         <Button
+                            disableRipple
                             variant="contained"
+                            size="small"
                             startIcon={<DeleteIcon />}
                             onClick={handleOpenBatchDelete}
                             sx={{
                                 background: '#ff4d4f',
                                 color: '#fff',
                                 fontWeight: 700,
-                                fontSize: '0.8rem',
+                                fontSize: '0.78rem',
+                                textTransform: 'none',
+                                borderRadius: '6px',
                                 '&:hover': { background: '#ff7875' },
                             }}
                         >
@@ -273,12 +324,23 @@ const ManageQueries = () => {
             )}
 
             {loading ? (
-                <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', py: 12, gap: 2 }}>
                     <CircularProgress sx={{ color: '#00FF41' }} />
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)' }}>
+                        Loading inquiries...
+                    </Typography>
                 </Box>
             ) : queries.length === 0 ? (
-                <Paper sx={{ background: '#0a0a0a', border: '1px solid rgba(255,255,255,0.06)', p: 4, textAlign: 'center', borderRadius: '8px' }}>
-                    <Typography sx={{ color: 'rgba(255,255,255,0.4)' }}>
+                <Paper
+                    sx={{
+                        background: 'rgba(12, 13, 18, 0.65)',
+                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        p: 6,
+                        textAlign: 'center',
+                        borderRadius: '12px',
+                    }}
+                >
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.5)', fontFamily: 'Geist, sans-serif' }}>
                         No messages received yet.
                     </Typography>
                 </Paper>
@@ -294,39 +356,64 @@ const ManageQueries = () => {
                                 <Grid size={{ xs: 12, md: 6 }} key={q._id}>
                                     <Card
                                         sx={{
-                                            background: '#0a0a0a',
+                                            background: 'rgba(12, 13, 18, 0.72)',
+                                            backdropFilter: 'blur(12px)',
                                             border: isSelected
                                                 ? '1px solid #00FF41'
-                                                : `1px solid ${q.status === 'unread' ? 'rgba(0,255,65,0.3)' : 'rgba(255,255,255,0.07)'}`,
-                                            boxShadow: isSelected ? '0 0 15px rgba(0, 255, 65, 0.2)' : 'none',
-                                            borderRadius: '8px',
-                                            p: 2.5,
+                                                : `1px solid ${q.status === 'unread' ? 'rgba(0, 255, 65, 0.35)' : 'rgba(255, 255, 255, 0.08)'}`,
+                                            boxShadow: isSelected
+                                                ? '0 0 18px rgba(0, 255, 65, 0.25)'
+                                                : q.status === 'unread'
+                                                ? '0 0 14px rgba(0, 255, 65, 0.08)'
+                                                : 'none',
+                                            borderRadius: '12px',
+                                            p: 3,
                                             height: '100%',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             justifyContent: 'space-between',
-                                            transition: 'all 0.2s ease',
+                                            transition: 'all 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+                                            '&:hover': {
+                                                borderColor: isSelected ? '#00FF41' : 'rgba(0, 255, 65, 0.35)',
+                                            },
                                         }}
                                     >
                                         <Box>
-                                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
-                                                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+                                                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.2 }}>
                                                     <Checkbox
+                                                        disableRipple
                                                         checked={isSelected}
                                                         onChange={() => toggleSelect(q._id)}
                                                         size="small"
                                                         sx={{
                                                             p: 0,
-                                                            mt: 0.3,
-                                                            color: 'rgba(255,255,255,0.5)',
+                                                            mt: 0.2,
+                                                            color: 'rgba(255, 255, 255, 0.4)',
                                                             '&.Mui-checked': { color: '#00FF41' },
                                                         }}
                                                     />
                                                     <Box>
-                                                        <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, fontSize: '1rem' }}>
+                                                        <Typography
+                                                            variant="h6"
+                                                            sx={{
+                                                                color: '#ffffff',
+                                                                fontWeight: 700,
+                                                                fontSize: '1rem',
+                                                                fontFamily: 'Geist, sans-serif',
+                                                                letterSpacing: '-0.01em',
+                                                            }}
+                                                        >
                                                             {q.name}
                                                         </Typography>
-                                                        <Typography sx={{ color: '#00FF41', fontSize: '0.8rem', fontFamily: 'Geist Mono, monospace' }}>
+                                                        <Typography
+                                                            sx={{
+                                                                color: '#00FF41',
+                                                                fontSize: '0.8rem',
+                                                                fontFamily: 'Geist Mono, monospace',
+                                                                mt: 0.2,
+                                                            }}
+                                                        >
                                                             {q.email}
                                                         </Typography>
                                                     </Box>
@@ -342,9 +429,9 @@ const ManageQueries = () => {
                                                                 sx={{
                                                                     background: 'rgba(255, 77, 79, 0.15)',
                                                                     color: '#ff4d4f',
-                                                                    border: '1px solid rgba(255, 77, 79, 0.3)',
-                                                                    fontWeight: 600,
-                                                                    fontSize: '0.65rem',
+                                                                    border: '1px solid rgba(255, 77, 79, 0.35)',
+                                                                    fontWeight: 700,
+                                                                    fontSize: '0.64rem',
                                                                     fontFamily: 'Geist Mono, monospace',
                                                                     cursor: 'pointer',
                                                                     '&:hover': { background: 'rgba(255, 77, 79, 0.25)' },
@@ -360,8 +447,8 @@ const ManageQueries = () => {
                                                                 background: 'rgba(0, 255, 65, 0.08)',
                                                                 color: '#00FF41',
                                                                 border: '1px solid rgba(0, 255, 65, 0.25)',
-                                                                fontWeight: 600,
-                                                                fontSize: '0.65rem',
+                                                                fontWeight: 700,
+                                                                fontSize: '0.64rem',
                                                                 fontFamily: 'Geist Mono, monospace',
                                                             }}
                                                         />
@@ -374,15 +461,16 @@ const ManageQueries = () => {
                                                             color: style.color,
                                                             border: `1px solid ${style.border}`,
                                                             fontWeight: 700,
-                                                            fontSize: '0.65rem',
+                                                            fontSize: '0.66rem',
                                                             fontFamily: 'Geist Mono, monospace',
+                                                            letterSpacing: '0.04em',
                                                         }}
                                                     />
                                                     <IconButton
                                                         disableRipple
                                                         size="small"
                                                         onClick={() => handleOpenSingleDelete(q._id, q.name)}
-                                                        sx={{ color: 'rgba(255,255,255,0.4)', '&:hover': { color: '#ff6b6b' } }}
+                                                        sx={{ color: 'rgba(255, 255, 255, 0.4)', '&:hover': { color: '#ff6b6b' } }}
                                                         aria-label="Delete inquiry"
                                                     >
                                                         <DeleteIcon fontSize="small" />
@@ -390,17 +478,42 @@ const ManageQueries = () => {
                                                 </Box>
                                             </Box>
 
-                                            <Typography sx={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem', lineHeight: 1.6, my: 2 }}>
+                                            <Typography
+                                                sx={{
+                                                    color: 'rgba(255, 255, 255, 0.82)',
+                                                    fontSize: '0.88rem',
+                                                    lineHeight: 1.65,
+                                                    fontFamily: 'Geist, sans-serif',
+                                                    my: 2,
+                                                }}
+                                            >
                                                 "{q.message}"
                                             </Typography>
 
                                             {Array.isArray(q.notes) && q.notes.length > 0 && (
-                                                <Box sx={{ my: 1.5, p: 1.5, borderRadius: '4px', background: 'rgba(255, 255, 255, 0.03)', border: '1px dashed rgba(0, 255, 65, 0.2)' }}>
-                                                    <Typography sx={{ color: '#00FF41', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
-                                                        {`// ADMIN_NOTES (${q.notes.length}):`}
+                                                <Box
+                                                    sx={{
+                                                        my: 1.5,
+                                                        p: 1.5,
+                                                        borderRadius: '6px',
+                                                        background: 'rgba(255, 255, 255, 0.02)',
+                                                        border: '1px dashed rgba(0, 255, 65, 0.25)',
+                                                    }}
+                                                >
+                                                    <Typography sx={{ color: '#00FF41', fontSize: '0.74rem', fontFamily: 'Geist Mono, monospace', mb: 0.5 }}>
+                                                        {`Notes (${q.notes.length}):`}
                                                     </Typography>
                                                     {q.notes.map((note, nIdx) => (
-                                                        <Typography key={nIdx} sx={{ color: 'rgba(255, 255, 255, 0.75)', fontSize: '0.8rem', pl: 1, borderLeft: '2px solid #00FF41', mb: 0.5 }}>
+                                                        <Typography
+                                                            key={nIdx}
+                                                            sx={{
+                                                                color: 'rgba(255, 255, 255, 0.75)',
+                                                                fontSize: '0.8rem',
+                                                                pl: 1,
+                                                                borderLeft: '2px solid #00FF41',
+                                                                mb: 0.5,
+                                                            }}
+                                                        >
                                                             {note}
                                                         </Typography>
                                                     ))}

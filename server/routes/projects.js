@@ -5,6 +5,18 @@ const { protect } = require('../middleware/auth');
 const { upload } = require('../utils/cloudinary');
 
 const rateLimit = require('express-rate-limit');
+const { body } = require('express-validator');
+
+const projectValidation = [
+    body('title')
+        .trim()
+        .isLength({ min: 2, max: 150 })
+        .withMessage('Title must be between 2 and 150 characters'),
+    body('description')
+        .trim()
+        .isLength({ min: 5, max: 2000 })
+        .withMessage('Description must be between 5 and 2000 characters'),
+];
 
 const verifyUrlLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -22,7 +34,7 @@ router.get('/featured', (req, res, next) => projectController.getFeatured(req, r
 router.get('/', (req, res, next) => projectController.getAll(req, res, next));
 
 // POST /api/projects - Admin: create project
-router.post('/', protect, (req, res, next) => projectController.create(req, res, next));
+router.post('/', protect, projectValidation, (req, res, next) => projectController.create(req, res, next));
 
 // PUT /api/projects/:id - Admin: update project
 router.put('/:id', protect, (req, res, next) => projectController.update(req, res, next));

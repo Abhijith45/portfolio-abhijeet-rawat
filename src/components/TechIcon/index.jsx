@@ -92,6 +92,8 @@ export const TechIcon = ({ name, icon, size = 42 }) => {
                 sx={{
                     width: size,
                     height: size,
+                    maxWidth: '100%',
+                    maxHeight: '100%',
                     borderRadius: '8px',
                     border: '1px solid rgba(0,255,65,0.4)',
                     background: 'rgba(0,255,65,0.06)',
@@ -120,12 +122,11 @@ export const TechIcon = ({ name, icon, size = 42 }) => {
             sx={{
                 width: size,
                 height: size,
+                maxWidth: '100%',
+                maxHeight: '100%',
                 objectFit: 'contain',
                 filter: 'brightness(0.9) contrast(1.1)',
                 transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                '&:hover': {
-                    filter: 'drop-shadow(0 0 8px rgba(0, 255, 65, 0.8)) brightness(1.2)',
-                },
             }}
         />
     );

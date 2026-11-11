@@ -145,6 +145,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                 {/* Close Button */}
                 <IconButton
                     size="small"
+                    disableRipple
                     onClick={onClose}
                     aria-label="Close modal"
                     sx={{

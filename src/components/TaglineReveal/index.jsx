@@ -40,7 +40,7 @@ const TaglineReveal = () => {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ['start 0.85', 'end 0.45'],
+        offset: ['start 0.75', 'end 0.75'],
     });
 
     return (

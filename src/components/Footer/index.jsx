@@ -12,8 +12,7 @@ import { motion } from 'framer-motion';
 import { useProfile } from '../../context/ProfileContext';
 
 const FOOTER_NAV = [
-    { label: 'Projects', path: '/#projects', hash: 'projects' },
-    { label: 'Skills', path: '/#skills', hash: 'skills' },
+    { label: 'Work', path: '/work' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
 ];
@@ -126,7 +125,7 @@ const Footer = () => {
                                             letterSpacing: '0.08em',
                                         }}
                                     >
-                                        Software Developer
+                                        Full Stack Developer
                                     </Typography>
                                 </Box>
                             </Box>

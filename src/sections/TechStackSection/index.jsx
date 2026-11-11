@@ -65,6 +65,29 @@ const fallbackTechByCategory = {
     ],
 };
 
+const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.08,
+            delayChildren: 0.1,
+        },
+    },
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.45,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
 const TechStackSection = () => {
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
     const [techByCategory, setTechByCategory] = useState(fallbackTechByCategory);
@@ -207,13 +230,14 @@ const TechStackSection = () => {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={selectedCategory}
-                                initial={{ opacity: 0, y: 15 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -15 }}
-                                transition={{ duration: 0.35, ease: 'easeOut' }}
+                                variants={containerVariants}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.15 }}
+                                exit={{ opacity: 0, y: -15, transition: { duration: 0.25 } }}
                             >
                                 <Grid container spacing={{ xs: 3, sm: 4, md: 4 }} justifyContent="center">
-                                    {currentItems.map((item, index) => (
+                                    {currentItems.map((item) => (
                                         <Grid
                                             size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
                                             key={item.name}
@@ -223,10 +247,8 @@ const TechStackSection = () => {
                                             }}
                                         >
                                             <motion.div
-                                                initial={{ opacity: 0, scale: 0.8 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                transition={{ duration: 0.25, delay: index * 0.04 }}
-                                                whileHover={{ y: -6 }}
+                                                variants={itemVariants}
+                                                whileHover={{ y: -4 }}
                                                 style={{ width: '100%', maxWidth: '140px' }}
                                             >
                                                 <Box
@@ -265,7 +287,7 @@ const TechStackSection = () => {
                                                             transition: 'all 0.3s ease',
                                                         }}
                                                     >
-                                                        <TechIcon name={item.name} icon={item.icon} size={42} />
+                                                        <TechIcon name={item.name} icon={item.icon} size={38} />
                                                     </Box>
                                                     <Typography
                                                         className="tech-icon-label"

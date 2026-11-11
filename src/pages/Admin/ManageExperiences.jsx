@@ -168,13 +168,25 @@ const ManageExperiences = () => {
 
     return (
         <Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+            {/* Header */}
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
+                    <Typography
+                        sx={{
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.75rem',
+                            color: '#00FF41',
+                            fontWeight: 600,
+                            mb: 0.5,
+                        }}
+                    >
+                        {`${experiences.length} career milestones recorded`}
+                    </Typography>
+                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff', letterSpacing: '-0.02em' }}>
                         Manage Work Experiences
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
-                        {'// WORK TIMELINE & CAREER MILESTONES'}
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
+                        Manage work history, company roles, and key achievements.
                     </Typography>
                 </Box>
                 <Button
@@ -182,7 +194,22 @@ const ManageExperiences = () => {
                     disableRipple
                     startIcon={<AddIcon />}
                     onClick={handleOpenAdd}
-                    sx={{ background: '#00FF41', color: '#000', fontWeight: 700, '&:hover': { background: '#39FF14' } }}
+                    sx={{
+                        background: '#00FF41',
+                        color: '#000',
+                        fontWeight: 700,
+                        fontFamily: 'Geist Mono, monospace',
+                        fontSize: '0.8rem',
+                        letterSpacing: '0.04em',
+                        px: 2.5,
+                        py: 1,
+                        borderRadius: '8px',
+                        boxShadow: '0 0 15px rgba(0, 255, 65, 0.25)',
+                        '&:hover': {
+                            background: '#39FF14',
+                            boxShadow: '0 0 20px rgba(0, 255, 65, 0.45)',
+                        },
+                    }}
                 >
                     Add Experience
                 </Button>
@@ -200,36 +227,108 @@ const ManageExperiences = () => {
                 </Box>
             ) : (
                 <>
-                    <TableContainer component={Paper} sx={{ background: '#0a0a0a', border: '1px solid rgba(0,255,65,0.15)', borderRadius: '10px' }}>
-                        <Table>
-                            <TableHead sx={{ background: '#111' }}>
+                    <TableContainer
+                        component={Paper}
+                        sx={{
+                            background: 'rgba(12, 13, 18, 0.72)',
+                            backdropFilter: 'blur(12px)',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            borderRadius: '12px',
+                            overflowX: 'auto',
+                            WebkitOverflowScrolling: 'touch',
+                            '&::-webkit-scrollbar': { height: 6 },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: 'rgba(0, 255, 65, 0.25)',
+                                borderRadius: 3,
+                            },
+                        }}
+                    >
+                        <Table sx={{ minWidth: 620 }}>
+                            <TableHead sx={{ background: 'rgba(0, 0, 0, 0.45)', borderBottom: '1px solid rgba(0, 255, 65, 0.2)' }}>
                                 <TableRow>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, width: 60 }}>#</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Company</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Role</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Period</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>Skills</TableCell>
-                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }} align="right">Actions</TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em', width: 70 }}>
+                                        #
+                                    </TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em' }}>
+                                        Company & Location
+                                    </TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em' }}>
+                                        Role
+                                    </TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em' }}>
+                                        Period
+                                    </TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em' }}>
+                                        Skills & Tech
+                                    </TableCell>
+                                    <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.08em' }} align="right">
+                                        Actions
+                                    </TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
                                 {experiences.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={6} align="center" sx={{ color: 'rgba(255,255,255,0.5)', py: 4 }}>
+                                        <TableCell colSpan={6} align="center" sx={{ color: 'rgba(255,255,255,0.5)', py: 6, fontFamily: 'Geist Mono, monospace' }}>
                                             No experiences recorded yet. Click "Add Experience" to create one.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     paginatedExperiences.map((exp) => (
-                                        <TableRow key={exp._id || exp.company} sx={{ '&:hover': { background: 'rgba(255,255,255,0.02)' } }}>
-                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700 }}>#{exp.order || 1}</TableCell>
-                                            <TableCell sx={{ color: '#fff', fontWeight: 600 }}>{exp.company}</TableCell>
-                                            <TableCell sx={{ color: 'rgba(255,255,255,0.85)' }}>{exp.role}</TableCell>
-                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem' }}>
-                                                [ {exp.period} ]
+                                        <TableRow
+                                            key={exp._id || exp.company}
+                                            sx={{
+                                                borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                                                transition: 'background 0.2s',
+                                                '&:hover': { background: 'rgba(0, 255, 65, 0.03)' },
+                                            }}
+                                        >
+                                            <TableCell sx={{ color: '#00FF41', fontFamily: 'Geist Mono, monospace', fontWeight: 700, fontSize: '0.85rem' }}>
+                                                <Box
+                                                    sx={{
+                                                        display: 'inline-block',
+                                                        px: 1,
+                                                        py: 0.3,
+                                                        borderRadius: '4px',
+                                                        background: 'rgba(0, 255, 65, 0.08)',
+                                                        border: '1px solid rgba(0, 255, 65, 0.2)',
+                                                    }}
+                                                >
+                                                    #{exp.order || 1}
+                                                </Box>
                                             </TableCell>
                                             <TableCell>
-                                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, maxWidth: 300 }}>
+                                                <Typography sx={{ color: '#fff', fontWeight: 700, fontSize: '0.92rem' }}>
+                                                    {exp.company}
+                                                </Typography>
+                                                {exp.location && (
+                                                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.45)', fontSize: '0.75rem', fontFamily: 'Geist Mono, monospace' }}>
+                                                        {exp.location}
+                                                    </Typography>
+                                                )}
+                                            </TableCell>
+                                            <TableCell sx={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.88rem' }}>
+                                                {exp.role}
+                                            </TableCell>
+                                            <TableCell>
+                                                <Box
+                                                    sx={{
+                                                        display: 'inline-block',
+                                                        color: '#00FF41',
+                                                        fontFamily: 'Geist Mono, monospace',
+                                                        fontSize: '0.78rem',
+                                                        px: 1.2,
+                                                        py: 0.4,
+                                                        borderRadius: '6px',
+                                                        background: 'rgba(0, 255, 65, 0.06)',
+                                                        border: '1px solid rgba(0, 255, 65, 0.18)',
+                                                    }}
+                                                >
+                                                    {exp.period}
+                                                </Box>
+                                            </TableCell>
+                                            <TableCell>
+                                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6, maxWidth: 320 }}>
                                                     {(exp.skills || []).slice(0, 4).map((s) => (
                                                         <Chip
                                                             key={s}
@@ -237,26 +336,58 @@ const ManageExperiences = () => {
                                                             size="small"
                                                             sx={{
                                                                 fontSize: '0.65rem',
-                                                                background: 'rgba(0,255,65,0.06)',
-                                                                color: '#00FF41',
-                                                                border: '1px solid rgba(0,255,65,0.2)',
+                                                                fontFamily: 'Geist Mono, monospace',
+                                                                background: 'rgba(255, 255, 255, 0.04)',
+                                                                color: 'rgba(255, 255, 255, 0.85)',
+                                                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                                borderRadius: '4px',
                                                             }}
                                                         />
                                                     ))}
                                                     {(exp.skills || []).length > 4 && (
-                                                        <Typography sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.7rem' }}>
+                                                        <Typography sx={{ color: 'rgba(255, 255, 255, 0.45)', fontSize: '0.7rem', alignSelf: 'center', fontFamily: 'Geist Mono, monospace' }}>
                                                             +{exp.skills.length - 4} more
                                                         </Typography>
                                                     )}
                                                 </Box>
                                             </TableCell>
                                             <TableCell align="right">
-                                                <IconButton disableRipple size="small" onClick={() => handleOpenEdit(exp)} sx={{ color: '#00FF41', mr: 1 }}>
-                                                    <EditIcon fontSize="small" />
-                                                </IconButton>
-                                                <IconButton disableRipple size="small" onClick={() => handleOpenDelete(exp)} sx={{ color: '#ff4444' }}>
-                                                    <DeleteIcon fontSize="small" />
-                                                </IconButton>
+                                                <Box sx={{ display: 'inline-flex', gap: 1 }}>
+                                                    <IconButton
+                                                        disableRipple
+                                                        size="small"
+                                                        onClick={() => handleOpenEdit(exp)}
+                                                        sx={{
+                                                            color: '#00FF41',
+                                                            border: '1px solid rgba(0, 255, 65, 0.25)',
+                                                            borderRadius: '6px',
+                                                            background: 'rgba(0, 255, 65, 0.04)',
+                                                            '&:hover': {
+                                                                background: 'rgba(0, 255, 65, 0.15)',
+                                                                borderColor: '#00FF41',
+                                                            },
+                                                        }}
+                                                    >
+                                                        <EditIcon fontSize="small" />
+                                                    </IconButton>
+                                                    <IconButton
+                                                        disableRipple
+                                                        size="small"
+                                                        onClick={() => handleOpenDelete(exp)}
+                                                        sx={{
+                                                            color: '#ff4d4f',
+                                                            border: '1px solid rgba(255, 77, 79, 0.25)',
+                                                            borderRadius: '6px',
+                                                            background: 'rgba(255, 77, 79, 0.04)',
+                                                            '&:hover': {
+                                                                background: 'rgba(255, 77, 79, 0.15)',
+                                                                borderColor: '#ff4d4f',
+                                                            },
+                                                        }}
+                                                    >
+                                                        <DeleteIcon fontSize="small" />
+                                                    </IconButton>
+                                                </Box>
                                             </TableCell>
                                         </TableRow>
                                     ))
@@ -275,18 +406,18 @@ const ManageExperiences = () => {
                                 color="primary"
                                 sx={{
                                     '& .MuiPaginationItem-root': {
-                                        color: 'rgba(255,255,255,0.7)',
-                                        borderColor: 'rgba(255,255,255,0.1)',
+                                        color: 'rgba(255, 255, 255, 0.7)',
+                                        borderColor: 'rgba(255, 255, 255, 0.1)',
                                         fontFamily: 'Geist Mono, monospace',
                                         '&.Mui-selected': {
-                                            backgroundColor: 'rgba(0,255,65,0.15)',
+                                            backgroundColor: 'rgba(0, 255, 65, 0.15)',
                                             color: '#00FF41',
                                             borderColor: '#00FF41',
                                             fontWeight: 700,
                                         },
                                         '&:hover': {
-                                            backgroundColor: 'rgba(0,255,65,0.08)',
-                                            borderColor: 'rgba(0,255,65,0.4)',
+                                            backgroundColor: 'rgba(0, 255, 65, 0.08)',
+                                            borderColor: 'rgba(0, 255, 65, 0.4)',
                                         },
                                     },
                                 }}
@@ -297,12 +428,27 @@ const ManageExperiences = () => {
             )}
 
             {/* Add / Edit Dialog */}
-            <Dialog open={openDialog} onClose={() => !saving && setOpenDialog(false)} maxWidth="md" fullWidth PaperProps={{ sx: { background: '#0a0a0a', border: '1px solid rgba(0,255,65,0.3)' } }}>
-                <DialogTitle sx={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                    {editingId ? 'Edit Work Experience' : 'Add New Work Experience'}
+            <Dialog
+                open={openDialog}
+                onClose={() => !saving && setOpenDialog(false)}
+                maxWidth="md"
+                fullWidth
+                PaperProps={{
+                    sx: {
+                        background: 'rgba(10, 11, 15, 0.96)',
+                        backdropFilter: 'blur(16px)',
+                        border: '1px solid rgba(0, 255, 65, 0.3)',
+                        borderRadius: '14px',
+                    },
+                }}
+            >
+                <DialogTitle sx={{ color: '#fff', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', pb: 2 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#fff' }}>
+                        {editingId ? 'Edit Work Experience' : 'Add New Work Experience'}
+                    </Typography>
                 </DialogTitle>
                 <Box component="form" onSubmit={handleSubmit}>
-                    <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 3 }}>
+                    <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, pt: 3 }}>
                         <TextField
                             label="Company Name"
                             value={formData.company}
@@ -319,9 +465,9 @@ const ManageExperiences = () => {
                             fullWidth
                             size="small"
                         />
-                        <Box sx={{ display: 'flex', gap: 2 }}>
+                        <Box sx={{ display: 'flex', gap: 2, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
                             <TextField
-                                label="Period (e.g. Feb 2025 – July 2026)"
+                                label="Period (e.g. Feb 2025 – Present)"
                                 value={formData.period}
                                 onChange={(e) => setFormData({ ...formData, period: e.target.value })}
                                 required
@@ -329,7 +475,7 @@ const ManageExperiences = () => {
                                 size="small"
                             />
                             <TextField
-                                label="Location"
+                                label="Location (e.g. Remote / Noida, India)"
                                 value={formData.location}
                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                                 fullWidth
@@ -341,7 +487,7 @@ const ManageExperiences = () => {
                                 value={formData.order}
                                 onChange={(e) => setFormData({ ...formData, order: e.target.value })}
                                 size="small"
-                                sx={{ minWidth: 150 }}
+                                sx={{ minWidth: { xs: '100%', sm: 150 } }}
                                 helperText={
                                     conflictingExperience
                                         ? `⚠️ #${formData.order} held by "${conflictingExperience.company}". Will shift.`
@@ -377,8 +523,16 @@ const ManageExperiences = () => {
                             helperText="e.g. JavaScript, React.js, Node.js, Express, MongoDB"
                         />
                     </DialogContent>
-                    <DialogActions sx={{ p: 2.5, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                        <Button disableRipple onClick={() => setOpenDialog(false)} sx={{ color: 'rgba(255,255,255,0.6)' }} disabled={saving}>
+                    <DialogActions sx={{ p: 2.5, borderTop: '1px solid rgba(255, 255, 255, 0.1)', gap: 1 }}>
+                        <Button
+                            disableRipple
+                            onClick={() => setOpenDialog(false)}
+                            sx={{
+                                color: 'rgba(255, 255, 255, 0.7)',
+                                '&:hover': { color: '#fff', background: 'rgba(255, 255, 255, 0.05)' },
+                            }}
+                            disabled={saving}
+                        >
                             Cancel
                         </Button>
                         <Button
@@ -386,7 +540,13 @@ const ManageExperiences = () => {
                             variant="contained"
                             disabled={saving}
                             disableRipple
-                            sx={{ background: '#00FF41', color: '#000', fontWeight: 700, '&:hover': { background: '#39FF14' } }}
+                            sx={{
+                                background: '#00FF41',
+                                color: '#000',
+                                fontWeight: 700,
+                                px: 2.5,
+                                '&:hover': { background: '#39FF14' },
+                            }}
                         >
                             {saving ? 'Saving...' : editingId ? 'Update Experience' : 'Create Experience'}
                         </Button>
@@ -398,10 +558,10 @@ const ManageExperiences = () => {
             <ConfirmDeleteDialog
                 open={deleteModalOpen}
                 title="Delete Work Experience"
-                message="Are you sure you want to permanently delete this work experience entry?"
-                itemTitle={itemToDelete ? `${itemToDelete.role} at ${itemToDelete.company}` : ''}
+                description="Are you sure you want to permanently delete this work experience entry?"
+                itemName={itemToDelete ? `${itemToDelete.role} at ${itemToDelete.company}` : ''}
                 onConfirm={handleConfirmDelete}
-                onCancel={() => {
+                onClose={() => {
                     setDeleteModalOpen(false);
                     setItemToDelete(null);
                 }}

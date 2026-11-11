@@ -261,6 +261,7 @@ const ReviewComponent = ({
                             <Button
                                 id="review-component-rate-btn"
                                 variant="contained"
+                                disableRipple
                                 onClick={handleOpenReview}
                                 startIcon={<StarIcon sx={{ color: '#000000 !important' }} />}
                                 sx={{
@@ -304,6 +305,9 @@ const ReviewComponent = ({
                         backgroundSize: '50px 50px',
                         borderRadius: '14px',
                         p: { xs: 1.5, sm: 2.5 },
+                        m: { xs: 1.5, sm: 3 },
+                        maxHeight: { xs: 'calc(100% - 24px)', sm: 'calc(100% - 64px)' },
+                        overflowY: 'auto',
                     },
                 }}
             >
@@ -340,12 +344,15 @@ const ReviewComponent = ({
                         </Typography>
                     </Box>
                     <IconButton
+                        disableRipple
                         onClick={handleCloseReview}
                         aria-label="Close review modal"
                         sx={{
                             color: 'rgba(255, 255, 255, 0.6)',
                             border: '1px solid rgba(255, 255, 255, 0.1)',
                             borderRadius: '6px',
+                            minWidth: 36,
+                            minHeight: 36,
                             '&:hover': {
                                 color: '#00FF41',
                                 borderColor: '#00FF41',

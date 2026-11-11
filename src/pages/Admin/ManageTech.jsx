@@ -158,13 +158,32 @@ const ManageTech = () => {
 
     return (
         <Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3.5, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff' }}>
+                    <Typography
+                        sx={{
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.75rem',
+                            color: '#00FF41',
+                            fontWeight: 600,
+                            mb: 0.5,
+                        }}
+                    >
+                        {`${technologies.length} technologies total`}
+                    </Typography>
+                    <Typography
+                        variant="h4"
+                        sx={{
+                            fontWeight: 700,
+                            color: '#ffffff',
+                            letterSpacing: '-0.02em',
+                            fontSize: { xs: '1.8rem', sm: '2.2rem' },
+                        }}
+                    >
                         Manage Technologies
                     </Typography>
-                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: '#00FF41' }}>
-                        {`// SKILLS, FRAMEWORKS & TOOLS IN TRADE (${technologies.length} TOTAL)`}
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
+                        Organize skills, frameworks, and tools displayed on your portfolio.
                     </Typography>
                 </Box>
                 <Button
@@ -172,17 +191,38 @@ const ManageTech = () => {
                     disableRipple
                     startIcon={<AddIcon />}
                     onClick={() => handleOpenDialog()}
-                    sx={{ background: '#00FF41', color: '#000', fontWeight: 700, '&:hover': { background: '#39FF14' } }}
+                    sx={{
+                        background: '#00FF41',
+                        color: '#050505',
+                        fontWeight: 700,
+                        fontFamily: 'Geist, sans-serif',
+                        fontSize: '0.82rem',
+                        letterSpacing: '0.03em',
+                        px: 2.4,
+                        py: 0.9,
+                        borderRadius: '8px',
+                        boxShadow: '0 0 16px rgba(0, 255, 65, 0.3)',
+                        textTransform: 'none',
+                        transition: 'all 0.2s ease',
+                        '&:hover': {
+                            background: '#00e63a',
+                            boxShadow: '0 0 24px rgba(0, 255, 65, 0.5)',
+                            transform: 'translateY(-1px)',
+                        },
+                    }}
                 >
                     Add Technology
                 </Button>
             </Box>
 
-            {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+            {error && <Alert severity="error" sx={{ mb: 3, borderRadius: '8px' }}>{error}</Alert>}
 
             {loading ? (
-                <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', py: 12, gap: 2 }}>
                     <CircularProgress sx={{ color: '#00FF41' }} />
+                    <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)' }}>
+                        Loading tech stack...
+                    </Typography>
                 </Box>
             ) : (
                 <Grid container spacing={3}>
@@ -190,30 +230,35 @@ const ManageTech = () => {
                         <Grid size={{ xs: 12, md: 6 }} key={cat}>
                             <Card
                                 sx={{
-                                    background: '#0a0a0a',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    borderRadius: '8px',
-                                    p: 2.5,
+                                    background: 'rgba(12, 13, 18, 0.72)',
+                                    backdropFilter: 'blur(12px)',
+                                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                                    borderRadius: '12px',
+                                    p: 3,
                                     height: '100%',
+                                    transition: 'all 0.2s ease',
+                                    '&:hover': {
+                                        borderColor: 'rgba(0, 255, 65, 0.25)',
+                                    },
                                 }}
                             >
                                 <Typography
                                     sx={{
                                         fontFamily: 'Geist Mono, monospace',
-                                        fontSize: '0.8rem',
+                                        fontSize: '0.78rem',
                                         color: '#00FF41',
-                                        letterSpacing: '0.1em',
-                                        mb: 2,
-                                        pb: 1,
-                                        borderBottom: '1px solid rgba(255,255,255,0.08)',
+                                        mb: 2.5,
+                                        pb: 1.2,
+                                        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                                        fontWeight: 600,
                                     }}
                                 >
-                                    // {cat.toUpperCase()} ({groupedTech[cat]?.length || 0})
+                                    {cat.charAt(0).toUpperCase() + cat.slice(1)} ({groupedTech[cat]?.length || 0})
                                 </Typography>
 
-                                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
                                     {groupedTech[cat]?.length === 0 ? (
-                                        <Typography sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem' }}>
+                                        <Typography sx={{ color: 'rgba(255, 255, 255, 0.35)', fontSize: '0.84rem', py: 2, textAlign: 'center' }}>
                                             No skills added in this category.
                                         </Typography>
                                     ) : (
@@ -224,10 +269,15 @@ const ManageTech = () => {
                                                     display: 'flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'space-between',
-                                                    p: 1.2,
-                                                    borderRadius: '6px',
-                                                    background: 'rgba(255,255,255,0.02)',
-                                                    border: '1px solid rgba(255,255,255,0.05)',
+                                                    p: 1.5,
+                                                    borderRadius: '8px',
+                                                    background: 'rgba(255, 255, 255, 0.02)',
+                                                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                                                    transition: 'all 0.2s ease',
+                                                    '&:hover': {
+                                                        borderColor: 'rgba(0, 255, 65, 0.25)',
+                                                        background: 'rgba(0, 255, 65, 0.03)',
+                                                    },
                                                 }}
                                             >
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>

@@ -142,6 +142,18 @@ const theme = createTheme({
         },
       },
     },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: '#000000',
+          backgroundImage:
+            'linear-gradient(rgba(0, 255, 64, 0.067) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 64, 0.088) 1px, transparent 1px)',
+          backgroundSize: '50px 50px',
+          border: '1px solid rgba(0, 255, 65, 0.25)',
+          borderRadius: '14px',
+        },
+      },
+    },
   },
 });
 

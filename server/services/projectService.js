@@ -1,6 +1,7 @@
 const projectRepository = require('../repositories/projectRepository');
 const serverCache = require('../utils/cacheManager');
 const { validateSafeUrl } = require('../utils/urlValidator');
+const xss = require('xss');
 
 class ProjectService {
     async getFeatured(limit = 6) {
@@ -104,15 +105,15 @@ class ProjectService {
         }
 
         const project = await projectRepository.create({
-            title: (title || '').trim(),
-            description: (description || '').trim(),
+            title: xss((title || '').trim()),
+            description: xss((description || '').trim()),
             techStack: Array.isArray(techStack)
-                ? techStack
-                : (techStack || '').split(',').map((t) => t.trim()).filter(Boolean),
+                ? techStack.map((t) => xss(String(t).trim())).filter(Boolean)
+                : (techStack || '').split(',').map((t) => xss(t.trim())).filter(Boolean),
             githubURL: (resolvedGithub || '').trim(),
             liveURL: (resolvedLive || '').trim(),
             imageURL: (resolvedImage || '').trim(),
-            engineeringOverview: (resolvedOverview || '').trim(),
+            engineeringOverview: xss((resolvedOverview || '').trim()),
             isFeatured: Boolean(resolvedFeatured),
             isVisible: Boolean(resolvedVisible),
             order: targetOrder,
@@ -150,12 +151,12 @@ class ProjectService {
         } = body;
 
         const updateData = {};
-        if (title !== undefined) updateData.title = title.trim();
-        if (description !== undefined) updateData.description = description.trim();
+        if (title !== undefined) updateData.title = xss(title.trim());
+        if (description !== undefined) updateData.description = xss(description.trim());
         if (techStack !== undefined) {
             updateData.techStack = Array.isArray(techStack)
-                ? techStack
-                : techStack.split(',').map((t) => t.trim()).filter(Boolean);
+                ? techStack.map((t) => xss(String(t).trim())).filter(Boolean)
+                : techStack.split(',').map((t) => xss(t.trim())).filter(Boolean);
         }
 
         const resolvedGithub = githubURL !== undefined ? githubURL : github;
@@ -168,7 +169,7 @@ class ProjectService {
         if (resolvedImage !== undefined) updateData.imageURL = resolvedImage.trim();
 
         const resolvedOverview = engineeringOverview !== undefined ? engineeringOverview : overview;
-        if (resolvedOverview !== undefined) updateData.engineeringOverview = resolvedOverview.trim();
+        if (resolvedOverview !== undefined) updateData.engineeringOverview = xss(resolvedOverview.trim());
 
         const resolvedFeatured = isFeatured !== undefined ? isFeatured : featured;
         if (resolvedFeatured !== undefined) updateData.isFeatured = Boolean(resolvedFeatured);

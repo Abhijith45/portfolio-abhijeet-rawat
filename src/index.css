@@ -84,19 +84,25 @@ body::before {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #050505;
   background-image:
     linear-gradient(rgba(0, 255, 64, 0.067) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 255, 64, 0.088) 1px, transparent 1px);
   background-size: 50px 50px;
+  background-repeat: repeat;
   pointer-events: none;
   z-index: 0;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 @media (max-width: 600px) {
   body::before {
-    background-size: 30px 30px;
+    background-size: 32px 32px;
   }
 }
 
@@ -104,7 +110,7 @@ body::before {
   position: relative;
   z-index: 1;
   overflow-x: hidden;
-  background-color: #050505;
+  background-color: transparent;
   min-height: 100vh;
 }
 

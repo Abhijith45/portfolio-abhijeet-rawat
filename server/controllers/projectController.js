@@ -1,6 +1,7 @@
 const projectService = require('../services/projectService');
 const { uploadToCloudinary } = require('../utils/cloudinary');
 const serverCache = require('../utils/cacheManager');
+const { validationResult } = require('express-validator');
 
 class ProjectController {
     async verifyUrl(req, res, next) {
@@ -43,6 +44,10 @@ class ProjectController {
 
     async create(req, res, next) {
         try {
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ success: false, message: errors.array()[0].msg, errors: errors.array() });
+            }
             const result = await projectService.createProject(req.body);
             res.setHeader('x-cache-version', String(result.cacheVersion));
             res.status(201).json({ success: true, data: result.project });

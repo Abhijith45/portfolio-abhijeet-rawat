@@ -371,29 +371,65 @@ const ManageProjects = () => {
     return (
         <Box>
             {/* Header */}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3.5, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#fff' }}>
-                        Manage Projects ({projects.length} TOTAL)
+                    <Typography
+                        sx={{
+                            fontFamily: 'Geist Mono, monospace',
+                            fontSize: '0.75rem',
+                            color: '#00FF41',
+                            fontWeight: 600,
+                            mb: 0.5,
+                        }}
+                    >
+                        {`${projects.length} projects total`}
+                    </Typography>
+                    <Typography
+                        variant="h4"
+                        sx={{
+                            fontWeight: 700,
+                            color: '#ffffff',
+                            letterSpacing: '-0.02em',
+                            fontSize: { xs: '1.8rem', sm: '2.2rem' },
+                        }}
+                    >
+                        Manage Projects
+                    </Typography>
+                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
+                        Add, edit, or reorder projects displayed on your portfolio.
                     </Typography>
                 </Box>
                 <Button
                     variant="contained"
+                    disableRipple
                     startIcon={<AddIcon />}
                     onClick={() => handleOpenDialog()}
                     sx={{
                         background: '#00FF41',
-                        color: '#000',
+                        color: '#050505',
                         fontWeight: 700,
-                        '&:hover': { background: '#39FF14' },
+                        fontFamily: 'Geist, sans-serif',
+                        fontSize: '0.82rem',
+                        letterSpacing: '0.03em',
+                        px: 2.4,
+                        py: 0.9,
+                        borderRadius: '8px',
+                        boxShadow: '0 0 16px rgba(0, 255, 65, 0.3)',
+                        textTransform: 'none',
+                        transition: 'all 0.2s ease',
+                        '&:hover': {
+                            background: '#00e63a',
+                            boxShadow: '0 0 24px rgba(0, 255, 65, 0.5)',
+                            transform: 'translateY(-1px)',
+                        },
                     }}
                 >
-                    Add Project
+                    Add New Project
                 </Button>
             </Box>
 
             {generalError && !openDialog && (
-                <Alert severity="error" sx={{ mb: 3 }}>
+                <Alert severity="error" sx={{ mb: 3, borderRadius: '8px' }}>
                     {generalError}
                 </Alert>
             )}
@@ -403,10 +439,11 @@ const ManageProjects = () => {
                 <Paper
                     sx={{
                         mb: 3,
-                        p: 1,
-                        background: 'rgba(0, 255, 65, 0.05)',
+                        p: 1.8,
+                        background: 'rgba(12, 13, 18, 0.88)',
+                        backdropFilter: 'blur(16px)',
                         border: '1px solid rgba(0, 255, 65, 0.3)',
-                        borderRadius: '8px',
+                        borderRadius: '10px',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -415,19 +452,31 @@ const ManageProjects = () => {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-                        <Typography sx={{ color: '#00FF41', fontWeight: 700, fontFamily: 'Geist Mono, monospace', fontSize: '0.85rem' }}>
-                            {selectedIds.length} OF {projects.length} PROJECTS SELECTED
+                        <Typography sx={{ color: '#00FF41', fontWeight: 600, fontFamily: 'Geist Mono, monospace', fontSize: '0.8rem' }}>
+                            {selectedIds.length} of {projects.length} selected
                         </Typography>
                         <Button
                             disableRipple
                             size="small"
                             onClick={handleSelectAllPage}
-                            sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', borderColor: 'rgba(255,255,255,0.2)' }}
+                            sx={{
+                                color: 'rgba(255,255,255,0.8)',
+                                fontSize: '0.74rem',
+                                borderColor: 'rgba(255,255,255,0.16)',
+                                textTransform: 'none',
+                                borderRadius: '6px',
+                                '&:hover': { borderColor: '#00FF41', color: '#00FF41' },
+                            }}
                             variant="outlined"
                         >
-                            {isAllPageSelected ? 'Deselect Current Page' : 'Select Current Page'}
+                            {isAllPageSelected ? 'Deselect Page' : 'Select Page'}
                         </Button>
-                        <Button disableRipple size="small" onClick={() => setSelectedIds([])} sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem' }}>
+                        <Button
+                            disableRipple
+                            size="small"
+                            onClick={() => setSelectedIds([])}
+                            sx={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.74rem', textTransform: 'none' }}
+                        >
                             Clear Selection
                         </Button>
                     </Box>
@@ -440,8 +489,10 @@ const ManageProjects = () => {
                             background: '#ff4d4f',
                             color: '#fff',
                             fontWeight: 700,
-                            fontSize: '0.8rem',
-                            '&:hover': { background: '#ff4d4f' },
+                            fontSize: '0.78rem',
+                            textTransform: 'none',
+                            borderRadius: '6px',
+                            '&:hover': { background: '#ff7875' },
                         }}
                     >
                         Delete Selected ({selectedIds.length})
@@ -474,16 +525,21 @@ const ManageProjects = () => {
                                 <Grid size={{ xs: 12, sm: 6, md: 4 }} key={proj._id}>
                                     <Card
                                         sx={{
-                                            background: '#0a0a0a',
-                                            border: isSelected ? '1px solid #00FF41' : '1px solid rgba(255,255,255,0.08)',
-                                            boxShadow: isSelected ? '0 0 15px rgba(0, 255, 65, 0.2)' : 'none',
-                                            borderRadius: '8px',
+                                            background: 'rgba(12, 13, 18, 0.72)',
+                                            backdropFilter: 'blur(12px)',
+                                            border: isSelected ? '1px solid #00FF41' : '1px solid rgba(255, 255, 255, 0.08)',
+                                            boxShadow: isSelected ? '0 0 18px rgba(0, 255, 65, 0.25)' : 'none',
+                                            borderRadius: '12px',
                                             overflow: 'hidden',
                                             position: 'relative',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             height: '100%',
-                                            transition: 'all 0.2s ease',
+                                            transition: 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
+                                            '&:hover': {
+                                                borderColor: isSelected ? '#00FF41' : 'rgba(0, 255, 65, 0.35)',
+                                                transform: 'translateY(-2px)',
+                                            },
                                         }}
                                     >
                                         {/* Card Selection Checkbox */}
@@ -788,10 +844,9 @@ const ManageProjects = () => {
                                 fontFamily: 'Geist Mono, monospace',
                                 fontSize: '0.75rem',
                                 color: '#00FF41',
-                                letterSpacing: '0.1em',
                             }}
                         >
-                            PART {step} OF 2
+                            Step {step} of 2
                         </Typography>
                     </Box>
                 </DialogTitle>
@@ -942,8 +997,8 @@ const ManageProjects = () => {
                         <>
                             {/* Image Selection Section */}
                             <Box sx={{ border: '1px solid rgba(0,255,65,0.18)', p: 2, borderRadius: '6px', background: 'rgba(0,0,0,0.3)' }}>
-                                <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.75rem', color: '#00FF41', mb: 1.5 }}>
-                                    {'// PROJECT COVER IMAGE'}
+                                <Typography sx={{ fontFamily: 'Geist Mono, monospace', fontSize: '0.78rem', color: '#00FF41', fontWeight: 600, mb: 1.5 }}>
+                                    Cover Image
                                 </Typography>
 
                                 {formData.imageUploaded ? (
