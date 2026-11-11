@@ -61,7 +61,7 @@ const ProjectCard = ({ project }) => {
                 <Box
                     className='project-media-container'
                     sx={{
-                        p: 1.25,
+                        // p: 1.25,
                         position: 'relative',
                     }}
                 >
@@ -74,6 +74,7 @@ const ProjectCard = ({ project }) => {
                             overflow: 'hidden',
                             border: '1px solid rgba(255, 255, 255, 0.06)',
                             background: '#040508',
+                            mb:0.5
                         }}
                     >
                         {resolvedImage ? (
@@ -109,7 +110,7 @@ const ProjectCard = ({ project }) => {
                                     background: 'rgba(255, 255, 255, 0.02)',
                                 }}
                             >
-                                System Architecture
+                                Image Unavailable
                             </Box>
                         )}
                     </Box>

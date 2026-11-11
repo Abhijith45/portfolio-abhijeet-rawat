@@ -156,25 +156,6 @@ const AllProjects = () => {
     return (
         <Box component="main" sx={{ pt: { xs: 4, sm:6, md: 8 }, pb: { xs: 4, md: 8 }, minHeight: '100vh', background: 'none' }}>
             <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-                {/* Back button */}
-                <Box sx={{ mb: 2 }}>
-                    <Button
-                        startIcon={<ArrowBackIcon />}
-                        disableRipple
-                        disableElevation
-                        variant="text"
-                        onClick={() => navigate('/')}
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.7)',
-                            fontFamily: 'Geist Mono, monospace',
-                            fontSize: '0.8rem',
-                            letterSpacing: '0.05em',
-                            '&:hover': { color: '#00FF41', background: 'transparent' },
-                        }}
-                    >
-                        Home
-                    </Button>
-                </Box>
 
                 {/* Header */}
                 <MotionDiv initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -189,7 +170,7 @@ const AllProjects = () => {
                             fontWeight: 500,
                         }}
                     >
-                        {`Project Archive (${projects?.length || 0})`}
+                        {`Projects (${projects?.length || 0})`}
                     </Typography>
                     <Typography
                         variant="h1"
@@ -221,7 +202,7 @@ const AllProjects = () => {
                                 letterSpacing: '0.04em',
                             }}
                         >
-                            Connecting to project repository...
+                            Loading data...
                         </Typography>
                     </Box>
                 ) : error ? (
