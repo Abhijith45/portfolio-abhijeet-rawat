@@ -33,7 +33,7 @@ class ReviewService {
             designation: (designation || company) ? xss((designation || company).trim()) : '',
             company: company ? xss(company.trim()) : '',
             message: xss(message.trim()),
-            rating: rating ? Number(rating) : 5,
+            rating: (rating !== undefined && rating !== null) ? Number(rating) : 5,
             approved: false, // Explicitly pending admin approval
         });
 
@@ -58,7 +58,7 @@ class ReviewService {
             updateData.designation = designation || company;
         }
         if (message) updateData.message = message;
-        if (rating) updateData.rating = rating;
+        if (rating !== undefined && rating !== null) updateData.rating = Number(rating);
 
         const review = await reviewRepository.updateById(id, updateData);
         if (!review) {

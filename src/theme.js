@@ -61,6 +61,20 @@ const theme = createTheme({
     borderRadius: 8,
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          backgroundColor: '#050505',
+          backgroundImage:
+            'linear-gradient(to right, rgba(0, 255, 65, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 255, 65, 0.18) 1px, transparent 1px)',
+          backgroundSize: '50px 50px',
+          backgroundAttachment: 'fixed',
+          '@media (max-width:600px)': {
+            backgroundSize: '32px 32px',
+          },
+        },
+      },
+    },
     MuiButtonBase: {
       defaultProps: {
         disableRipple: true,

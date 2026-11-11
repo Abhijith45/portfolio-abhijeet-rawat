@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Box, Container, Typography, Grid, IconButton, Tooltip, Button } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import EmailIcon from '@mui/icons-material/Email';
 import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import { SiLeetcode } from "react-icons/si";
 import { FaHackerrank } from "react-icons/fa6";
@@ -232,24 +233,24 @@ const Footer = () => {
                     </Grid>
 
                     {/* Connect & Social Profiles */}
-                    {activeSocialLinks.length > 0 && (
-                        <Grid size={{ xs: 6, sm: 6, md: 4 }}>
-                            <Typography
-                                sx={{
-                                    fontFamily: 'Geist Mono, monospace',
-                                    fontSize: '0.78rem',
-                                    fontWeight: 600,
-                                    color: '#00FF41',
-                                    letterSpacing: '0.12em',
-                                    mb: 2,
-                                    textTransform: 'uppercase',
-                                }}
-                            >
-                                Connect
-                            </Typography>
+                    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography
+                            sx={{
+                                fontFamily: 'Geist Mono, monospace',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                color: '#00FF41',
+                                letterSpacing: '0.12em',
+                                mb: 2,
+                                textTransform: 'uppercase',
+                            }}
+                        >
+                            Connect
+                        </Typography>
 
-                            {/* Social Buttons Grid */}
-                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2 }}>
+                        {/* Social Buttons Grid */}
+                        {activeSocialLinks.length > 0 && (
+                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2, mb: 2 }}>
                                 {activeSocialLinks.map((social) => (
                                     <Tooltip title={social.label} arrow key={social.label} placement="top">
                                         <motion.div whileHover={{ y: -3, scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -281,8 +282,42 @@ const Footer = () => {
                                     </Tooltip>
                                 ))}
                             </Box>
-                        </Grid>
-                    )}
+                        )}
+
+                        {/* Direct Email Address Display */}
+                        <Box>
+                            <Box
+                                component="a"
+                                href={`mailto:${profile?.email || 'abhijeetrawat45@gmail.com'}?subject=Portfolio%20Inquiry`}
+                                sx={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 1,
+                                    color: '#ffffff',
+                                    textDecoration: 'none',
+                                    fontFamily: 'Geist Mono, monospace',
+                                    fontSize: { xs: '0.8rem', sm: '0.84rem' },
+                                    fontWeight: 600,
+                                    letterSpacing: '0.02em',
+                                    px: 1.4,
+                                    py: 0.75,
+                                    borderRadius: '6px',
+                                    background: 'rgba(0, 255, 65, 0.04)',
+                                    border: '1px solid rgba(0, 255, 65, 0.22)',
+                                    transition: 'all 0.25s ease',
+                                    '&:hover': {
+                                        color: '#00FF41',
+                                        borderColor: '#00FF41',
+                                        background: 'rgba(0, 255, 65, 0.1)',
+                                        boxShadow: '0 0 12px rgba(0, 255, 65, 0.25)',
+                                    },
+                                }}
+                            >
+                                <EmailIcon sx={{ fontSize: 16, color: '#00FF41' }} />
+                                {'abhijeetrawat45@gmail.com'}
+                            </Box>
+                        </Box>
+                    </Grid>
                 </Grid>
 
                 {/* Sub-Footer Divider & Copyright Row */}

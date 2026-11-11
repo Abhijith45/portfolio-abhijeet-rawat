@@ -1,9 +1,37 @@
 import React from 'react';
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Container, Typography, Grid, Card } from '@mui/material';
 import { motion } from 'framer-motion';
+import TerminalIcon from '@mui/icons-material/Terminal';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import useSEO from '../../hooks/useSEO';
 import ExperienceTimeline from '../../sections/ExperienceTimeline';
 import EducationSection from '../../sections/EducationSection';
+
+// Core Pillars (deconstructed from previous text essay)
+const engineeringPillars = [
+    {
+        title: 'Full-Stack Development',
+        icon: <TerminalIcon sx={{ fontSize: 22, color: '#00FF41' }} />,
+        content:
+            'I work across frontend and backend development, building responsive interfaces, REST APIs, and database-driven applications. My primary stack includes JavaScript, React, Next.js, Node.js, Express, PostgreSQL, and MongoDB.',
+        tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL'],
+    },
+    {
+        title: 'AI-Assisted Development',
+        icon: <AutoAwesomeIcon sx={{ fontSize: 22, color: '#00FF41' }} />,
+        content:
+            'I use AI development tools to explore solutions, understand unfamiliar code, speed up implementation, and debug issues. I review and validate generated code, test important workflows, and make sure I understand the implementation before relying on it.',
+        tags: ['Antigravity', 'Claude Code', 'Copilot', 'Codex', 'ChatGPT'],
+    },
+    {
+        title: 'Development & Delivery',
+        icon: <VerifiedUserOutlinedIcon sx={{ fontSize: 22, color: '#00FF41' }} />,
+        content:
+            'I have worked across the development lifecycle, from understanding requirements and implementing features to debugging, deployment, and maintenance. I pay attention to validation, error handling, logging, and the practical details that make applications easier to maintain.',
+        tags: ['API Integration','Automated Testing', 'Debugging', 'Deployment', 'Logging'],
+    },
+];
 
 const About = () => {
     useSEO({
@@ -18,8 +46,9 @@ const About = () => {
     return (
         <main>
             {/* Hero Section */}
-            <Box component="section" sx={{ pt: { xs: 12, md: 14 }, pb: 4 }}>
+            <Box component="section" sx={{ pt: { xs: 4, sm:6, md: 8 }, pb: { xs: 4, md: 6 } }}>
                 <Container maxWidth="lg">
+                    {/* Eyebrow Label */}
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -40,6 +69,7 @@ const About = () => {
                         </Typography>
                     </motion.div>
 
+                    {/* Main Page Title */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -48,11 +78,11 @@ const About = () => {
                         <Typography
                             variant="h1"
                             sx={{
-                                fontSize: { xs: '2.8rem', md: '4.2rem' },
+                                fontSize: { xs: '2.6rem', sm: '3.4rem', md: '4.2rem' },
                                 fontWeight: 700,
                                 lineHeight: 1.05,
                                 letterSpacing: '-0.03em',
-                                mb: 5,
+                                mb: 3.5,
                                 textWrap: 'balance',
                             }}
                         >
@@ -63,38 +93,190 @@ const About = () => {
                         </Typography>
                     </motion.div>
 
+                    {/* Product-First Engineering Manifesto Card (Mac Terminal Header) */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                        {[
-                            "I approach software engineering with a product-first mindset: write clean, maintainable code that solves the user's problem without introducing unnecessary complexity.",
-                            "My foundation is in the modern JavaScript and TypeScript ecosystem—building responsive web applications and high-converting landing pages with React and Next.js, architecting resilient REST APIs in Node.js and Express, and designing structured data models across MongoDB Atlas, local MongoDB, and PostgreSQL.",
-                            "Where many developers treat AI and code generation as a novelty, I treat it as a disciplined engineering multiplier. I leverage tools like Antigravity, VS Code Copilot, Codex, Claude, ChatGPT, v0, and Lovable to rapidly prototype interfaces, audit edge cases, and automate repetitive boilerplate—freeing up mental bandwidth for architecture, data integrity, and user experience.",
-                            "Beyond web applications, I have also begun exploring cross-platform mobile development, applying React component patterns to native mobile views and API integrations.",
-                            "I take end-to-end ownership of what I build, write defensive code backed by automated tests, and care deeply about getting better with every system I ship."
-                        ].map((para, index) => (
-                            <Typography
-                                key={para.slice(0, 32)}
+                        <Card
+                            sx={{
+                                background: '#07080b',
+                                borderRadius: '12px',
+                                border: '1px solid rgba(0, 255, 65, 0.25)',
+                                overflow: 'hidden',
+                                boxShadow: '0 12px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 65, 0.06)',
+                                mb: 4.5,
+                            }}
+                        >
+                            {/* Mac Terminal Title Bar */}
+                            <Box
                                 sx={{
-                                    color: 'rgba(255,255,255,0.86)',
-                                    fontSize: index === 0 ? { xs: '1.05rem', md: '1.4rem' } : { xs: '0.95rem', md: '1.05rem' },
-                                    lineHeight: index === 0 ? 1.4 : 1.65,
-                                    maxWidth: { xs: '100%', sm: '85%', md: '78%' },
-                                    mb: index === 0 ? 5 : 2.5,
-                                    fontWeight: index === 0 ? 600 : 400,
-                                    textWrap: 'pretty',
+                                    px: 2,
+                                    py: 1,
+                                    background: '#0a0d14',
+                                    borderBottom: '1px solid rgba(0, 255, 65, 0.15)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
                                 }}
                             >
-                                {para}
-                            </Typography>
-                        ))}
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                                    <Box sx={{ width: 9, height: 9, borderRadius: '50%', background: '#ff5f56' }} />
+                                    <Box sx={{ width: 9, height: 9, borderRadius: '50%', background: '#ffbd2e' }} />
+                                    <Box sx={{ width: 9, height: 9, borderRadius: '50%', background: '#27c93f' }} />
+                                </Box>
+                                <Typography
+                                    sx={{
+                                        fontFamily: 'Geist Mono, monospace',
+                                        fontSize: '0.72rem',
+                                        color: 'rgba(255, 255, 255, 0.45)',
+                                        letterSpacing: '0.08em',
+                                    }}
+                                >
+                                    manifesto.md
+                                </Typography>
+                                <Box sx={{ width: 35 }} />
+                            </Box>
+
+                            {/* Lead Quote */}
+                            <Box sx={{ p: { xs: 2.5, sm: 3.5, md: 4 } }}>
+                                <Typography
+                                    sx={{
+                                        fontFamily: 'Geist, sans-serif',
+                                        color: '#ffffff',
+                                        fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.45rem' },
+                                        lineHeight: 1.45,
+                                        fontWeight: 600,
+                                        letterSpacing: '-0.015em',
+                                        textWrap: 'pretty',
+                                        borderLeft: '3px solid #00FF41',
+                                        pl: { xs: 2, sm: 2.5 },
+                                    }}
+                                >
+                                    "I care about understanding the problem first, then building the simplest maintainable solution that actually solves it."
+                                </Typography>
+                            </Box>
+                        </Card>
                     </motion.div>
+
+                    {/* 3-Pillar Capability Grid */}
+                    <Grid container spacing={{ xs: 2.5, md: 3 }}>
+                        {engineeringPillars.map((pillar, idx) => (
+                            <Grid size={{ xs: 12, md: 4 }} key={pillar.tag}>
+                                <motion.div
+                                    initial={{ opacity: 0, y: 25 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.25 + idx * 0.1 }}
+                                    style={{ height: '100%' }}
+                                >
+                                    <Card
+                                        sx={{
+                                            height: '100%',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            justifyContent: 'space-between',
+                                            background: '#07080b',
+                                            border: '1px solid rgba(0, 255, 65, 0.18)',
+                                            borderRadius: '10px',
+                                            p: { xs: 2.2, sm: 3 },
+                                            transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
+                                            '&:hover': {
+                                                borderColor: '#00FF41',
+                                                boxShadow: '0 0 20px rgba(0, 255, 65, 0.15)',
+                                            },
+                                        }}
+                                    >
+                                        <Box>
+                                            {/* Tag & Icon Row */}
+                                            <Box
+                                                sx={{
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'space-between',
+                                                    mb: 1.5,
+                                                }}
+                                            >
+                                                <Typography
+                                                    sx={{
+                                                        fontFamily: 'Geist Mono, monospace',
+                                                        fontSize: '0.68rem',
+                                                        color: '#00FF41',
+                                                        letterSpacing: '0.1em',
+                                                        fontWeight: 600,
+                                                    }}
+                                                >
+                                                    {pillar.tag}
+                                                </Typography>
+                                                {pillar.icon}
+                                            </Box>
+
+                                            {/* Pillar Title */}
+                                            <Typography
+                                                variant="h3"
+                                                sx={{
+                                                    fontFamily: 'Geist, sans-serif',
+                                                    fontSize: { xs: '1.15rem', sm: '1.25rem' },
+                                                    fontWeight: 700,
+                                                    color: '#ffffff',
+                                                    letterSpacing: '-0.01em',
+                                                    mb: 1.5,
+                                                }}
+                                            >
+                                                {pillar.title}
+                                            </Typography>
+
+                                            {/* Pillar Description */}
+                                            <Typography
+                                                sx={{
+                                                    fontFamily: 'Geist, sans-serif',
+                                                    fontSize: '0.88rem',
+                                                    lineHeight: 1.62,
+                                                    color: 'rgba(255, 255, 255, 0.76)',
+                                                    mb: 2.5,
+                                                }}
+                                            >
+                                                {pillar.content}
+                                            </Typography>
+                                        </Box>
+
+                                        {/* Technology / Focus Tags */}
+                                        <Box
+                                            sx={{
+                                                display: 'flex',
+                                                flexWrap: 'wrap',
+                                                gap: 0.6,
+                                                pt: 1.8,
+                                                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                                            }}
+                                        >
+                                            {pillar.tags.map((t) => (
+                                                <Box
+                                                    key={t}
+                                                    sx={{
+                                                        fontFamily: 'Geist Mono, monospace',
+                                                        fontSize: '0.68rem',
+                                                        color: 'rgba(0, 255, 65, 0.85)',
+                                                        background: 'rgba(0, 255, 65, 0.04)',
+                                                        border: '1px solid rgba(0, 255, 65, 0.18)',
+                                                        borderRadius: '3px',
+                                                        px: 0.8,
+                                                        py: 0.2,
+                                                    }}
+                                                >
+                                                    [ {t} ]
+                                                </Box>
+                                            ))}
+                                        </Box>
+                                    </Card>
+                                </motion.div>
+                            </Grid>
+                        ))}
+                    </Grid>
                 </Container>
             </Box>
 
-            {/* Experience Timeline */}
+            {/* Experience Timeline (Scroll-Locked Stacking) */}
             <ExperienceTimeline />
 
             {/* Education Section */}

@@ -160,7 +160,7 @@ const EducationSection = () => {
                                     <Card
                                         sx={{
                                             width: '100%',
-                                            background: 'none',
+                                            background: '#07080b',
                                             border: isActive
                                                 ? '1px solid #00FF41'
                                                 : '1px solid rgba(0, 255, 65, 0.18)',

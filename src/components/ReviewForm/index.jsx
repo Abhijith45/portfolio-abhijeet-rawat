@@ -33,12 +33,22 @@ const ratingMarks = [
     { value: 5 },
 ];
 
-const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRedirect = true, redirectMessage }) => {
+const ReviewForm = ({
+    feedbackTitle,
+    initialRating = 5,
+    onSuccess,
+    redirectTo = '/',
+    redirectDelay = 2000,
+    autoRedirect = true,
+    redirectMessage,
+}) => {
     const navigate = useNavigate();
     const [submitStatus, setSubmitStatus] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isThrottled, setIsThrottled] = useState(false);
     const { submitReview } = useReviews();
+
+    const isSuggestion = Boolean(feedbackTitle && /suggest|improvement|feedback/i.test(feedbackTitle));
 
     const {
         register,
@@ -54,7 +64,7 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
             name: '',
             email: '',
             designation: '',
-            rating: 0,
+            rating: initialRating,
             message: '',
         },
     });
@@ -310,11 +320,15 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                 {/* 3. DESIGNATION */}
                 <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography sx={labelSx}>
-                        03. DESIGNATION
+                        {isSuggestion ? '03. YOUR ROLE / CONTEXT' : '03. DESIGNATION'}
                     </Typography>
                     <TextField
                         fullWidth
-                        placeholder="e.g. CEO at TechCorp / Engineering Lead"
+                        placeholder={
+                            isSuggestion
+                                ? 'e.g. Peer Developer / Recruiter / Visitor'
+                                : 'e.g. CEO at TechCorp / Engineering Lead'
+                        }
                         size="small"
                         {...register('designation')}
                         error={!!errors.designation}
@@ -331,90 +345,104 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                     <Controller
                         name="rating"
                         control={control}
-                        render={({ field }) => (
-                            <Box
-                                sx={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: 1.5,
-                                    minHeight: '40px',
-                                    px: 1.8,
-                                    py: 0.2,
-                                    backgroundColor: '#0a0a0a',
-                                    border: '1px solid rgba(0, 255, 65, 0.2)',
-                                    borderRadius: '4px',
-                                    transition: 'border-color 0.2s ease, background-color 0.2s ease',
-                                    '&:hover': {
-                                        borderColor: '#00ff41',
-                                    },
-                                }}
-                            >
-                                <Slider
-                                    value={typeof field.value === 'number' ? field.value : 0}
-                                    min={0}
-                                    max={5}
-                                    step={0.5}
-                                    marks={ratingMarks}
-                                    valueLabelDisplay="auto"
-                                    onChange={(_, value) => field.onChange(value)}
+                        render={({ field }) => {
+                            const currentVal = typeof field.value === 'number' ? field.value : initialRating;
+                            return (
+                                <Box
                                     sx={{
-                                        color: '#00FF41',
-                                        py: 1,
-                                        '& .MuiSlider-thumb': {
-                                            width: { xs: 16, sm: 14 },
-                                            height: { xs: 16, sm: 14 },
-                                            backgroundColor: '#00FF41',
-                                            boxShadow: '0 0 10px rgba(0, 255, 65, 0.6)',
-                                            '&:hover, &.Mui-focusVisible': {
-                                                boxShadow: '0 0 0 8px rgba(0, 255, 65, 0.2)',
-                                            },
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 1.5,
+                                        minHeight: '40px',
+                                        px: 1.8,
+                                        py: 0.2,
+                                        backgroundColor: '#0a0a0a',
+                                        border: '1px solid rgba(0, 255, 65, 0.2)',
+                                        borderRadius: '4px',
+                                        transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                                        '&:hover': {
+                                            borderColor: '#00ff41',
                                         },
-                                        '& .MuiSlider-track': {
-                                            backgroundColor: '#00FF41',
-                                            height: 5,
-                                            borderRadius: 3,
-                                            border: 'none',
-                                        },
-                                        '& .MuiSlider-rail': {
-                                            backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                                            height: 5,
-                                            borderRadius: 3,
-                                            opacity: 1,
-                                        },
-                                        '& .MuiSlider-mark': {
-                                            backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                                            height: 7,
-                                            width: 7,
-                                            borderRadius: '50%',
-                                            cursor: 'pointer',
-                                            transform: 'translate(-50%, -50%)',
-                                            top: '50%',
-                                            transition: 'all 0.2s ease',
-                                            '&:hover': {
-                                                backgroundColor: '#00FF41',
-                                                transform: 'translate(-50%, -50%) scale(1.3)',
-                                            },
-                                            '&.MuiSlider-markActive': {
-                                                backgroundColor: '#000000',
-                                                border: '1.5px solid #00FF41',
-                                            },
-                                        },
-                                    }}
-                                />
-                                <Typography
-                                    sx={{
-                                        color: '#00FF41',
-                                        fontFamily: 'Geist Mono, monospace',
-                                        fontSize: '0.95rem',
-                                        fontWeight: 700,
-                                        minWidth: '2.5rem',
-                                        textAlign: 'right',
                                     }}
                                 >
-                                    {Number(field.value || 0).toFixed(1)}
-                                </Typography>
-                            </Box>
-                        )}
+                                    <Slider
+                                        value={currentVal}
+                                        min={0}
+                                        max={5}
+                                        step={0.5}
+                                        marks={ratingMarks}
+                                        valueLabelDisplay="auto"
+                                        onChange={(_, value) => field.onChange(value)}
+                                        sx={{
+                                            color: '#00FF41',
+                                            py: 1,
+                                            '& .MuiSlider-thumb': {
+                                                width: { xs: 16, sm: 14 },
+                                                height: { xs: 16, sm: 14 },
+                                                backgroundColor: '#00FF41',
+                                                boxShadow: '0 0 10px rgba(0, 255, 65, 0.6)',
+                                                '&:hover, &.Mui-focusVisible': {
+                                                    boxShadow: '0 0 0 8px rgba(0, 255, 65, 0.2)',
+                                                },
+                                            },
+                                            '& .MuiSlider-track': {
+                                                backgroundColor: '#00FF41',
+                                                height: 5,
+                                                borderRadius: 3,
+                                                border: 'none',
+                                            },
+                                            '& .MuiSlider-rail': {
+                                                backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                                                height: 5,
+                                                borderRadius: 3,
+                                                opacity: 1,
+                                            },
+                                            '& .MuiSlider-mark': {
+                                                backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                                                height: 7,
+                                                width: 7,
+                                                borderRadius: '50%',
+                                                cursor: 'pointer',
+                                                transform: 'translate(-50%, -50%)',
+                                                top: '50%',
+                                                transition: 'all 0.2s ease',
+                                                '&:hover': {
+                                                    backgroundColor: '#00FF41',
+                                                    transform: 'translate(-50%, -50%) scale(1.3)',
+                                                },
+                                                '&.MuiSlider-markActive': {
+                                                    backgroundColor: '#000000',
+                                                    border: '1.5px solid #00FF41',
+                                                },
+                                            },
+                                        }}
+                                    />
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: '3.2rem', justifyContent: 'flex-end' }}>
+                                        <Typography
+                                            sx={{
+                                                color: '#00FF41',
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontSize: '0.95rem',
+                                                fontWeight: 700,
+                                                textAlign: 'right',
+                                            }}
+                                        >
+                                            {Number(currentVal).toFixed(1)}
+                                        </Typography>
+                                        <Typography
+                                            component="span"
+                                            sx={{
+                                                color: '#00FF41',
+                                                fontSize: '0.9rem',
+                                                lineHeight: 1,
+                                            }}
+                                        >
+                                            ★
+                                        </Typography>
+                                    </Box>
+                                </Box>
+                            );
+                        }}
                     />
                     {errors.rating && (
                         <Typography sx={{ color: '#ff4444', fontSize: '0.72rem', fontFamily: 'Geist Mono, monospace', mt: 0.5 }}>
@@ -426,13 +454,17 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                 {/* 5. MESSAGE */}
                 <Grid size={{ xs: 12 }}>
                     <Typography sx={labelSx}>
-                        05. YOUR REVIEW
+                        {isSuggestion ? '05. YOUR FEEDBACK & SUGGESTIONS' : '05. YOUR REVIEW'}
                     </Typography>
                     <TextField
                         fullWidth
                         multiline
                         rows={4}
-                        placeholder="Share your experience working with me (minimum 10 characters)..."
+                        placeholder={
+                            isSuggestion
+                                ? 'Share your suggestions, UI feedback, or thoughts on the portfolio (minimum 10 characters)...'
+                                : 'Share your experience working with me (minimum 10 characters)...'
+                        }
                         {...register('message')}
                         error={!!errors.message}
                         helperText={errors.message?.message}
@@ -490,13 +522,14 @@ const ReviewForm = ({ onSuccess, redirectTo = '/', redirectDelay = 2000, autoRed
                                 boxShadow: '0 0 20px rgba(0, 255, 65, 0.4)',
                             },
                             '&:disabled': {
-                                background: 'rgba(0,255,65,0.2)',
-                                color: 'rgba(255, 255, 255, 0.45)',
+                                background: 'rgba(0, 255, 65, 0.08)',
+                                color: 'rgba(255, 255, 255, 0.35)',
+                                border: '1px solid rgba(0, 255, 65, 0.15)',
                                 cursor: 'not-allowed',
                             },
                         }}
                     >
-                        {isSubmitting ? 'Submitting...' : 'Submit Review'}
+                        {isSubmitting ? 'Submitting...' : isSuggestion ? 'Submit Suggestion' : 'Submit Review'}
                     </Button>
                 </Grid>
             </Grid>

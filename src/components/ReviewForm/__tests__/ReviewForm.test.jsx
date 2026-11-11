@@ -62,11 +62,29 @@ describe('ReviewForm Component - Production Grade Test Suite', () => {
             expect(submitBtn).toBeDisabled();
         });
 
-        it('initializes rating slider at 0.0', () => {
+        it('initializes rating slider at 5.0 by default', () => {
             renderReviewForm();
             const slider = screen.getByRole('slider');
-            expect(slider).toHaveValue('0');
-            expect(screen.getByText('0.0')).toBeInTheDocument();
+            expect(slider).toHaveValue('5');
+            expect(screen.getByText('5.0')).toBeInTheDocument();
+        });
+
+        it('supports custom initialRating prop', () => {
+            renderReviewForm({ initialRating: 3.5 });
+            const slider = screen.getByRole('slider');
+            expect(slider).toHaveValue('3.5');
+            expect(screen.getAllByText('3.5').length).toBeGreaterThanOrEqual(1);
+        });
+
+        it('adapts labels and placeholders when feedbackTitle indicates suggestions', () => {
+            renderReviewForm({ feedbackTitle: 'Suggest Improvements' });
+            expect(screen.getByText(/03\. YOUR ROLE \/ CONTEXT/i)).toBeInTheDocument();
+            expect(screen.getByPlaceholderText(/e\.g\. Peer Developer \/ Recruiter \/ Visitor/i)).toBeInTheDocument();
+            expect(screen.getByText(/05\. YOUR FEEDBACK & SUGGESTIONS/i)).toBeInTheDocument();
+            expect(
+                screen.getByPlaceholderText(/Share your suggestions, UI feedback, or thoughts on the portfolio/i)
+            ).toBeInTheDocument();
+            expect(screen.getByRole('button', { name: /Submit Suggestion/i })).toBeInTheDocument();
         });
     });
 
@@ -156,7 +174,7 @@ describe('ReviewForm Component - Production Grade Test Suite', () => {
                     name: 'Alex Morgan',
                     email: 'alex.morgan@example.com',
                     designation: 'Tech Lead at CyberShift',
-                    rating: 0,
+                    rating: 5,
                     message: 'Outstanding engineering delivery and clean architecture.',
                 });
             });

@@ -23,11 +23,9 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import CheckIcon from '@mui/icons-material/Check';
 import { queriesApi } from '../../services/api';
 import SendIcon from '@mui/icons-material/Send';
-import { useProfile } from '../../context/ProfileContext';
 
 const CyberContactSection = () => {
-    const { profile } = useProfile();
-    const contactEmail = profile?.email || 'abhijeetrawat.dev@gmail.com';
+    const contactEmail = 'abhijeetrawat45@gmail.com';
     const [submitStatus, setSubmitStatus] = useState(null);
     const [errorMessage, setErrorMessage] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -160,7 +158,7 @@ const CyberContactSection = () => {
             component="section"
             id="contact"
             sx={{
-                pt: { xs: 12, md: 14 },
+                pt: { xs: 4, sm:6, md: 8 },
                 pb: { xs: 6, sm: 8, md: 12 },
                 position: 'relative',
                 overflow: 'hidden',
@@ -237,8 +235,8 @@ const CyberContactSection = () => {
                                         textWrap: 'pretty',
                                     }}
                                 >
-                                    I am currently available for full-time software engineering roles and select freelance projects
-                                    involving web applications, REST APIs, databases, and third-party integrations.
+                                    I'm currently exploring full-time software development opportunities and selectively taking on freelance projects involving web 
+                                    applications, backend development, REST APIs, and third-party integrations.
                                 </Typography>
                             </motion.div>
 
@@ -351,7 +349,7 @@ const CyberContactSection = () => {
                             {/* 1. Status: Availability Card */}
                             <Box
                                 sx={{
-                                    // background: '#07090f',
+                                    background: '#07080b',
                                     border: '1px solid rgba(0, 255, 65, 0.18)',
                                     borderRadius: '10px',
                                     px: { xs: 1.25, sm: 1.5, md: 2 },
@@ -381,7 +379,7 @@ const CyberContactSection = () => {
                                         lineHeight: 1.45,
                                     }}
                                 >
-                                    Currently exploring full-time software development roles and selected freelance projects.
+                                    Available for full-time software development roles and selected freelance projects.
                                 </Typography>
                             </Box>
 
@@ -390,7 +388,7 @@ const CyberContactSection = () => {
                                 component="form"
                                 onSubmit={handleSubmit(onSubmit)}
                                 sx={{
-                                    // background: '#07090f',
+                                    background: '#07080b',
                                     border: '1px solid rgba(0, 255, 65, 0.18)',
                                     borderRadius: '12px',
                                     px: { xs: 1.5, sm: 2, md: 2.5 },
@@ -470,7 +468,7 @@ const CyberContactSection = () => {
                                         fullWidth
                                         multiline
                                         rows={4}
-                                        placeholder="Tell me about your vision, goals, or requirements..."
+                                        placeholder="Tell me a little about what you're building, the problem you're solving, or the opportunity you'd like to discuss..."
                                         disabled={isSubmitting}
                                         {...register('message')}
                                         error={!!errors.message}
@@ -540,66 +538,6 @@ const CyberContactSection = () => {
                                         </>
                                     )}
                                 </Button>
-                            </Box>
-
-                            {/* 3. Reply SLA Indicator */}
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 2, px: 0.5 }}>
-                                <Box
-                                    sx={{
-                                        width: 8,
-                                        height: 8,
-                                        borderRadius: '50%',
-                                        background: '#00FF41',
-                                        boxShadow: '0 0 8px #00FF41',
-                                        flexShrink: 0,
-                                    }}
-                                />
-                                <Typography
-                                    sx={{
-                                        fontFamily: 'Geist Mono, monospace',
-                                        fontSize: '0.75rem',
-                                        color: '#00FF41',
-                                        letterSpacing: '0.08em',
-                                        fontWeight: 500,
-                                    }}
-                                >
-                                    Usually replies within 24 hours.
-                                </Typography>
-                            </Box>
-
-                            {/* 4. Security Disclaimer Card */}
-                            <Box
-                                sx={{
-                                    display: 'flex',
-                                    alignItems: 'flex-start',
-                                    gap: 1.05,
-                                    px: {xs:1,sm:1.25,md:1.5},
-                                    py: {xs:0.75,sm:0.85,md:1},
-                                    background: 'rgba(0, 255, 65, 0.03)',
-                                    border: '1px solid rgba(0, 255, 65, 0.1)',
-                                    borderRadius: '8px',
-                                }}
-                            >
-                                <SecurityIcon
-                                    sx={{
-                                        color: '#00FF41',
-                                        fontSize: 20,
-                                        flexShrink: 0,
-                                        mt: 0.2,
-                                        opacity: 0.85,
-                                    }}
-                                />
-                                <Typography
-                                    sx={{
-                                        color: 'rgba(255, 255, 255, 0.55)',
-                                        fontSize: '0.75rem',
-                                        lineHeight: 1.6,
-                                        fontFamily: 'Geist, sans-serif',
-                                    }}
-                                >
-                                    Your data is handled securely. I only use your email to respond to your inquiry and never
-                                    share your details with third parties.
-                                </Typography>
                             </Box>
                         </motion.div>
                     </Grid>

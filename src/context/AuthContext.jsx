@@ -8,7 +8,15 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     const checkAuth = useCallback(async () => {
-        // If there's no token in sessionStorage and we are in a browser environment, skip network call if desired
+        // Only verify session with backend if an admin_token exists in sessionStorage.
+        // Prevents unauthenticated public visitors from triggering /api/auth/me and exposing the backend endpoint.
+        const token = typeof window !== 'undefined' ? window.sessionStorage?.getItem('admin_token') : null;
+        if (!token) {
+            setUser(null);
+            setLoading(false);
+            return;
+        }
+
         try {
             const res = await authApi.getMe();
             if (res.data?.success && res.data?.user) {

@@ -37,7 +37,7 @@ const EngineeringHighlights = () => {
             sx={{
                 py: { xs: 8, sm: 10, md: 12 },
                 position: 'relative',
-                background: '#050505',
+                background: 'transparent',
                 borderTop: '1px solid rgba(255, 255, 255, 0.06)',
             }}
         >

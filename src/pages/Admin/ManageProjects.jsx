@@ -66,6 +66,65 @@ const isValidHttpUrl = (string) => {
     }
 };
 
+const ProjectManagerHeader = ({ totalCount, onAddNew }) => (
+    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3.5, flexWrap: 'wrap', gap: 2 }}>
+        <Box>
+            <Typography
+                sx={{
+                    fontFamily: 'Geist Mono, monospace',
+                    fontSize: '0.75rem',
+                    color: '#00FF41',
+                    fontWeight: 600,
+                    mb: 0.5,
+                }}
+            >
+                {`${totalCount} projects total`}
+            </Typography>
+            <Typography
+                variant="h4"
+                sx={{
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    letterSpacing: '-0.02em',
+                    fontSize: { xs: '1.8rem', sm: '2.2rem' },
+                }}
+            >
+                Manage Projects
+            </Typography>
+            <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
+                Add, edit, or reorder projects displayed on your portfolio.
+            </Typography>
+        </Box>
+        <Button
+            variant="contained"
+            disableRipple
+            startIcon={<AddIcon />}
+            onClick={onAddNew}
+            sx={{
+                background: '#00FF41',
+                color: '#050505',
+                fontWeight: 700,
+                fontFamily: 'Geist, sans-serif',
+                fontSize: '0.82rem',
+                letterSpacing: '0.03em',
+                px: 2.4,
+                py: 0.9,
+                borderRadius: '8px',
+                boxShadow: '0 0 16px rgba(0, 255, 65, 0.3)',
+                textTransform: 'none',
+                transition: 'all 0.2s ease',
+                '&:hover': {
+                    background: '#00e63a',
+                    boxShadow: '0 0 24px rgba(0, 255, 65, 0.5)',
+                    transform: 'translateY(-1px)',
+                },
+            }}
+        >
+            Add New Project
+        </Button>
+    </Box>
+);
+
 const ManageProjects = () => {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -371,62 +430,10 @@ const ManageProjects = () => {
     return (
         <Box>
             {/* Header */}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3.5, flexWrap: 'wrap', gap: 2 }}>
-                <Box>
-                    <Typography
-                        sx={{
-                            fontFamily: 'Geist Mono, monospace',
-                            fontSize: '0.75rem',
-                            color: '#00FF41',
-                            fontWeight: 600,
-                            mb: 0.5,
-                        }}
-                    >
-                        {`${projects.length} projects total`}
-                    </Typography>
-                    <Typography
-                        variant="h4"
-                        sx={{
-                            fontWeight: 700,
-                            color: '#ffffff',
-                            letterSpacing: '-0.02em',
-                            fontSize: { xs: '1.8rem', sm: '2.2rem' },
-                        }}
-                    >
-                        Manage Projects
-                    </Typography>
-                    <Typography sx={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.88rem', mt: 0.5 }}>
-                        Add, edit, or reorder projects displayed on your portfolio.
-                    </Typography>
-                </Box>
-                <Button
-                    variant="contained"
-                    disableRipple
-                    startIcon={<AddIcon />}
-                    onClick={() => handleOpenDialog()}
-                    sx={{
-                        background: '#00FF41',
-                        color: '#050505',
-                        fontWeight: 700,
-                        fontFamily: 'Geist, sans-serif',
-                        fontSize: '0.82rem',
-                        letterSpacing: '0.03em',
-                        px: 2.4,
-                        py: 0.9,
-                        borderRadius: '8px',
-                        boxShadow: '0 0 16px rgba(0, 255, 65, 0.3)',
-                        textTransform: 'none',
-                        transition: 'all 0.2s ease',
-                        '&:hover': {
-                            background: '#00e63a',
-                            boxShadow: '0 0 24px rgba(0, 255, 65, 0.5)',
-                            transform: 'translateY(-1px)',
-                        },
-                    }}
-                >
-                    Add New Project
-                </Button>
-            </Box>
+            <ProjectManagerHeader
+                totalCount={projects.length}
+                onAddNew={() => handleOpenDialog()}
+            />
 
             {generalError && !openDialog && (
                 <Alert severity="error" sx={{ mb: 3, borderRadius: '8px' }}>

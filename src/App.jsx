@@ -36,11 +36,15 @@ const ManageResume = lazy(() => import('./pages/Admin/ManageResume'));
 const LoadingFallback = () => (
     <Box
         sx={{
+            position: 'fixed',
+            inset: 0,
+            width: '100vw',
+            height: '100vh',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            minHeight: '100vh',
-            background: 'transparent',
+            backgroundColor: '#050505',
+            zIndex: 9999,
         }}
     >
         <HashLoader color="#00FF41" size={50} />
@@ -57,6 +61,26 @@ const PublicLayout = ({ children }) => (
     </>
 );
 
+// Fixed Cyber Matrix Grid Backdrop — Guaranteed Cross-Browser Visibility
+const CyberGridBackdrop = () => (
+    <Box
+        aria-hidden="true"
+        className="cyber-grid-canvas"
+        sx={{
+            position: 'fixed',
+            inset: 0,
+            width: '100vw',
+            height: '100vh',
+            pointerEvents: 'none',
+            zIndex: 0,
+            backgroundImage:
+                'linear-gradient(to right, rgba(0, 255, 65, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 255, 65, 0.18) 1px, transparent 1px)',
+            backgroundSize: { xs: '32px 32px', sm: '50px 50px' },
+            backgroundRepeat: 'repeat',
+        }}
+    />
+);
+
 function App() {
     return (
         <ThemeProvider theme={theme}>
@@ -66,9 +90,11 @@ function App() {
                     <ProfileProvider>
                         <Router>
                             <ScrollToTop />
+                            <CyberGridBackdrop />
                             <ErrorBoundary>
                                 <Suspense fallback={<LoadingFallback />}>
-                                    <Routes>
+                                    <Box sx={{ position: 'relative', zIndex: 1 }}>
+                                        <Routes>
                                         {/* Public Routes */}
                                         <Route
                                             path="/"
@@ -127,7 +153,8 @@ function App() {
                                         {/* Catch-all */}
                                         <Route path="*" element={<Navigate to="/" replace />} />
                                     </Routes>
-                                </Suspense>
+                                </Box>
+                            </Suspense>
                             </ErrorBoundary>
                         </Router>
                     </ProfileProvider>

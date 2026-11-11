@@ -127,10 +127,8 @@ const ReviewComponent = ({
                     }}
                     PaperProps={{
                         sx: {
-                            backgroundColor: '#000000',
-                            backgroundImage:
-                                'linear-gradient(rgba(0, 255, 64, 0.067) 1px, transparent 1px),linear-gradient(90deg, rgba(0, 255, 64, 0.088) 1px, transparent 1px)',
-                            backgroundSize: '50px 50px',
+                            backgroundColor: '#07080b',
+                            border: '1px solid rgba(0, 255, 65, 0.25)',
                             color: '#ffffff',
                             display: 'flex',
                             flexDirection: 'column',
@@ -298,11 +296,8 @@ const ReviewComponent = ({
                 sx={{ zIndex: 1400 }}
                 PaperProps={{
                     sx: {
-                        backgroundColor: '#000000',
+                        backgroundColor: '#07080b',
                         border: '1px solid rgba(0, 255, 65, 0.3)',
-                        backgroundImage:
-                            'linear-gradient(rgba(0, 255, 64, 0.067) 1px, transparent 1px),linear-gradient(90deg, rgba(0, 255, 64, 0.088) 1px, transparent 1px)',
-                        backgroundSize: '50px 50px',
                         borderRadius: '14px',
                         p: { xs: 1.5, sm: 2.5 },
                         m: { xs: 1.5, sm: 3 },
@@ -365,6 +360,7 @@ const ReviewComponent = ({
                 </Box>
                 <DialogContent sx={{ p: 0 }}>
                     <ReviewForm
+                        feedbackTitle={resolvedFeedbackTitle}
                         autoRedirect={autoRedirect}
                         redirectTo={redirectTo}
                         redirectMessage={redirectMessage}

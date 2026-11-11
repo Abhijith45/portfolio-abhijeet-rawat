@@ -34,7 +34,7 @@ const ReviewCard = ({ review, _index = 1 }) => {
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    background: 'none',
+                    background: '#07080b',
                     border: '1px solid rgba(0, 255, 65, 0.18)',
                     borderRadius: '12px',
                     position: 'relative',

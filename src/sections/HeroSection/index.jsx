@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box, Container, Typography, Button, Grid, Stack } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -15,12 +15,12 @@ const HeroSection = () => {
     const { profile } = useProfile();
 
     // Typewriter effect states for the status chip
-    const [textIndex, setTextIndex] = useState(0);
+    const textIndexRef = useRef(0);
     const [displayedText, setDisplayedText] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
-        const fullText = CHIP_TEXTS[textIndex];
+        const fullText = CHIP_TEXTS[textIndexRef.current];
         let timer;
 
         if (!isDeleting) {
@@ -43,13 +43,13 @@ const HeroSection = () => {
                 }, 40);
             } else {
                 // Switch to the next text and begin typing
+                textIndexRef.current = (textIndexRef.current + 1) % CHIP_TEXTS.length;
                 setIsDeleting(false);
-                setTextIndex((prev) => (prev + 1) % CHIP_TEXTS.length);
             }
         }
 
         return () => clearTimeout(timer);
-    }, [displayedText, isDeleting, textIndex]);
+    }, [displayedText, isDeleting]);
 
     const navigateToWork = () => {
         navigate('/work');
@@ -199,9 +199,8 @@ const HeroSection = () => {
                                     textWrap: 'pretty',
                                 }}
                             >
-                                Software developer building reliable web applications, responsive landing pages, and REST APIs
-                                using TypeScript, React, Next.js, and Node.js. Experienced with document and relational databases
-                                (MongoDB, PostgreSQL) and leveraging modern AI workflows for rapid, tested delivery.
+                                I build web applications, backend services, and practical business tools using JavaScript, React, Next.js, and Node.js. 
+                                My experience includes CRM workflows, database-driven applications, REST APIs, and third-party integrations.
                             </Typography>
                         </motion.div>
 
@@ -256,6 +255,7 @@ const HeroSection = () => {
                                         borderColor: 'rgba(255, 255, 255, 0.2)',
                                         color: 'rgba(255, 255, 255, 0.88)',
                                         fontWeight: 500,
+                                        background:'#050505',
                                         fontSize: '0.9rem',
                                         px: 2.75,
                                         py: 1,
@@ -281,9 +281,9 @@ const HeroSection = () => {
                             transition={{ duration: 0.5 }}
                         >
                             <Stack direction={"row"} columnGap={1} rowGap={1} flexWrap={'wrap'} sx={{mb:2.5}}>
-                            {["React Developer", "Node.js Developer","Software Developer","MERN Stack Developer", "Web Developer"].map((item,index)=>(
+                            {["React Developer", "Node.js Developer","Software Developer","MERN Stack Developer", "Web Developer"].map((item)=>(
                                 <Box
-                                key={index}
+                                    key={item}
                                     sx={{
                                         display: 'inline-flex',
                                         alignItems: 'center',
@@ -311,14 +311,44 @@ const HeroSection = () => {
                             </Stack>
                         </motion.div>
 
-                        {/* Social Profile Links */}
+                        {/* Social Profile Links & Direct Contact Email */}
                         <motion.div
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.75 }}
                         >
-                            <Box sx={{ mb: 2 }}>
+                            <Box sx={{ mb: 2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: { xs: 1.5, sm: 2 } }}>
                                 <SocialButtons />
+                                <Box
+                                    component="a"
+                                    href={`mailto:${profile?.email || 'abhijeetrawat45@gmail.com'}?subject=Portfolio%20Inquiry`}
+                                    sx={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: 0.9,
+                                        color: '#ffffff',
+                                        textDecoration: 'none',
+                                        fontSize: '0.8rem',
+                                        fontFamily: 'Geist Mono, monospace',
+                                        fontWeight: 600,
+                                        letterSpacing: '0.02em',
+                                        px: 1.4,
+                                        py: 0.7,
+                                        borderRadius: '6px',
+                                        background: 'rgba(0, 255, 65, 0.04)',
+                                        border: '1px solid rgba(0, 255, 65, 0.25)',
+                                        transition: 'all 0.25s ease',
+                                        '&:hover': {
+                                            color: '#00FF41',
+                                            borderColor: '#00FF41',
+                                            background: 'rgba(0, 255, 65, 0.1)',
+                                            boxShadow: '0 0 12px rgba(0, 255, 65, 0.25)',
+                                        },
+                                    }}
+                                >
+                                    <EmailIcon sx={{ fontSize: 17, color: '#00FF41' }} />
+                                    {profile?.email || 'abhijeetrawat45@gmail.com'}
+                                </Box>
                             </Box>
                         </motion.div>
                     </Grid>
@@ -381,6 +411,7 @@ const HeroSection = () => {
                                 >
                                     {[
                                         {
+                                            id: 'code-row-1',
                                             lineNum: 1,
                                             indent: 0,
                                             tokens: [
@@ -388,6 +419,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-2',
                                             lineNum: 2,
                                             indent: 0,
                                             tokens: [
@@ -397,6 +429,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-3',
                                             lineNum: 3,
                                             indent: 1,
                                             tokens: [
@@ -405,6 +438,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-4',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -412,6 +446,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-5',
                                             lineNum: 4,
                                             indent: 1,
                                             tokens: [
@@ -420,6 +455,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-6',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -427,6 +463,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-7',
                                             lineNum: 5,
                                             indent: 1,
                                             tokens: [
@@ -435,6 +472,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-8',
                                             lineNum: 6,
                                             indent: 1,
                                             tokens: [
@@ -443,6 +481,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-9',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -450,6 +489,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-10',
                                             lineNum: 7,
                                             indent: 1,
                                             tokens: [
@@ -458,6 +498,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-11',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -465,6 +506,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-12',
                                             lineNum: 8,
                                             indent: 1,
                                             tokens: [
@@ -473,6 +515,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-13',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -480,6 +523,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-14',
                                             lineNum: 9,
                                             indent: 1,
                                             tokens: [
@@ -488,6 +532,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-15',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -495,6 +540,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-16',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -502,6 +548,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-17',
                                             lineNum: 10,
                                             indent: 1,
                                             tokens: [
@@ -510,6 +557,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-18',
                                             lineNum: null,
                                             indent: 1,
                                             tokens: [
@@ -517,6 +565,7 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-19',
                                             lineNum: 11,
                                             indent: 1,
                                             tokens: [
@@ -525,14 +574,18 @@ const HeroSection = () => {
                                             ],
                                         },
                                         {
+                                            id: 'code-row-20',
                                             lineNum: 12,
                                             indent: 0,
                                             tokens: [
                                                 { text: '};', color: 'rgba(255,255,255,0.7)' },
                                             ],
                                         },
-                                    ].map((row, i) => (
-                                        <Box key={i} sx={{ display: 'flex', alignItems: 'baseline' }}>
+                                    ].map((row) => (
+                                        <Box
+                                            key={row.id}
+                                            sx={{ display: 'flex', alignItems: 'baseline' }}
+                                        >
                                             <Typography
                                                 sx={{
                                                     color: 'rgba(255,255,255,0.22)',

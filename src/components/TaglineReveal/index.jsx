@@ -2,10 +2,23 @@ import React, { useRef } from 'react';
 import { Box, Container, Typography } from '@mui/material';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
+// I turn unclear requirements into useful software by understanding the problem, breaking down the workflow, and building maintainable solutions.
 const taglineWords = [
-    'I', 'bridge', 'ambiguous', 'business', 'problems',
-    'with', 'high-performance,', 'fault-tolerant', 'software',
-    'and', 'clean', 'production', 'architectures.'
+    { id: 'tagline-word-1', text: 'I' },
+    { id: 'tagline-word-2', text: 'turn' },
+    { id: 'tagline-word-3', text: 'unclear' },
+    { id: 'tagline-word-4', text: 'requirements' },
+    { id: 'tagline-word-5', text: 'into useful' },
+    { id: 'tagline-word-6', text: 'software' },
+    { id: 'tagline-word-7', text: 'by' },
+    { id: 'tagline-word-8', text: 'understanding' },
+    { id: 'tagline-word-9', text: 'the problem,' },
+    { id: 'tagline-word-10', text: 'breaking down the' },
+    { id: 'tagline-word-11', text: 'workflow' },
+    { id: 'tagline-word-12', text: 'and' },
+    { id: 'tagline-word-13', text: 'building' },
+    { id: 'tagline-word-14', text: 'maintainable' },
+    { id: 'tagline-word-15', text: 'solutions.' },
 ];
 
 const Word = ({ word, progress, range }) => {
@@ -15,7 +28,9 @@ const Word = ({ word, progress, range }) => {
         range,
         [
             'rgba(255, 255, 255, 0.25)',
-            word.includes('fault-tolerant') || word.includes('architectures')
+            word.includes('software') || word.includes('requirements') ||
+            word.includes('workflow') || word.includes('maintainable') ||
+            word.includes('unclear') || word.includes('understanding')
                 ? '#00FF41'
                 : '#ffffff'
         ]
@@ -40,7 +55,7 @@ const TaglineReveal = () => {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ['start 0.75', 'end 0.75'],
+        offset: ['start 0.75', 'end 0.88'],
     });
 
     return (
@@ -49,7 +64,7 @@ const TaglineReveal = () => {
             ref={containerRef}
             sx={{
                 py: { xs: 8, sm: 10, md: 14 },
-                background: '#050505',
+                background: 'transparent',
                 position: 'relative',
                 borderTop: '1px solid rgba(0, 255, 65, 0.08)',
                 borderBottom: '1px solid rgba(0, 255, 65, 0.08)',
@@ -82,13 +97,13 @@ const TaglineReveal = () => {
                         textWrap: 'balance',
                     }}
                 >
-                    {taglineWords.map((word, i) => {
+                    {taglineWords.map((item, i) => {
                         const start = i / taglineWords.length;
                         const end = start + 1 / taglineWords.length;
                         return (
                             <Word
-                                key={`${word}-${i}`}
-                                word={word}
+                                key={item.id}
+                                word={item.text}
                                 progress={scrollYProgress}
                                 range={[start, end]}
                             />

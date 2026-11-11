@@ -4,7 +4,7 @@ import useCacheSubscription from '../hooks/useCacheSubscription';
 
 const defaultProfile = {
     name: 'Abhijeet Rawat',
-    email: 'abhijeetrawat.dev@gmail.com',
+    email: 'abhijeetrawat45@gmail.com',
     mobileNumber: '',
     resumeURL: 'https://docs.google.com/document/d/1azXMe6AKB34DnnR3ogXqRry5aSpHL5IUCqf5qV7FqgA/edit?usp=sharing',
     githubURL: 'https://github.com/Abhijith45',

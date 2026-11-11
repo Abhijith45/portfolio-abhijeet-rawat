@@ -66,8 +66,7 @@ const AdminLogin = () => {
             >
                 <Card
                     sx={{
-                        background: 'rgba(12, 13, 18, 0.78)',
-                        backdropFilter: 'blur(16px)',
+                        background: '#07080b',
                         border: '1px solid rgba(0, 255, 65, 0.25)',
                         borderRadius: '14px',
                         boxShadow: '0 0 40px rgba(0, 255, 65, 0.12), 0 20px 40px rgba(0, 0, 0, 0.6)',

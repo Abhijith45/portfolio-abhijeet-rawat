@@ -7,7 +7,7 @@ import { useProfile } from '../../context/ProfileContext';
 
 const FloatingSocials = () => {
     const { profile } = useProfile();
-    const email = profile?.email || '';
+    const email = profile?.email || 'abhijeetrawat45@gmail.com';
     const mobileNumber = profile?.mobileNumber || '';
     const cleanMobile = mobileNumber.replace(/[^0-9]/g, '');
     const hasWhatsApp = Boolean(cleanMobile && cleanMobile.length >= 7);

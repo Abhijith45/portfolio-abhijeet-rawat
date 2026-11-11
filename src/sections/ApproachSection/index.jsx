@@ -10,7 +10,7 @@ const steps = [
         title: 'Understand',
         subtitle: 'What are we actually trying to solve?',
         description:
-            'Before choosing a framework or database, I identify the actual problem, user expectations, and production constraints.',
+            'Before choosing a technology, I focus on understanding the problem, the people using the software, and the constraints involved.',
         tags: ['Users', 'Requirements', 'Constraints'],
     },
     {
@@ -18,31 +18,31 @@ const steps = [
         title: 'Break it down',
         subtitle: 'Turn complexity into smaller verifiable modules.',
         description:
-            'Complex systems fail in unexpected ways. I deconstruct large tasks into decoupled functions, typed interfaces, and clean data contracts before writing code.',
-        tags: ['Decomposition', 'Data flow', 'Contracts'],
+            'I break larger problems into smaller tasks, define how data moves through the system, and identify the responsibilities of individual components.',
+        tags: ['Decomposition', 'Data flow', 'Interfaces'],
     },
     {
         id: '03',
         title: 'Build',
         subtitle: 'Choose the simplest architecture that fits.',
         description:
-            'Avoid premature optimization. Pick reliable patterns, robust schemas, and clean component hierarchies that deliver value quickly and maintain predictably.',
-        tags: ['Architecture', 'Simplicity', 'Clean code'],
+            'I choose technologies and implementation patterns based on the requirements, prioritizing understandable code, sensible data structures, and maintainable components.',
+        tags: ['Architecture', 'Simplicity', 'Maintainability'],
     },
     {
         id: '04',
         title: 'Test & debug',
         subtitle: 'Find what breaks outside the happy path.',
         description:
-            'Edge cases define reliability. I test failure modes, cold starts, validation boundaries, and unauthenticated states to guarantee resilience in production.',
-        tags: ['Edge cases', 'Error handling', 'Resilience'],
+            'I test important workflows, check edge cases, handle errors, and investigate unexpected behavior instead of relying only on the happy path.',
+        tags: ['Edge cases', 'Validation', 'Error handling'],
     },
     {
         id: '05',
         title: 'Own & iterate',
         subtitle: 'Ship it. Monitor it. Improve it.',
         description:
-            'Software is living infrastructure. Engineering ownership means instrumenting error logs, measuring real-world usage, and iterating based on concrete feedback.',
+            'I take responsibility for getting features delivered, debugging issues after deployment, and improving the application as requirements and feedback evolve.',
         tags: ['Deployment', 'Observability', 'Iteration'],
     },
 ];
@@ -309,19 +309,6 @@ const ApproachSection = () => {
                                                         pl: { xs: 2, sm: 'calc(3.5rem + 16px)', md: 'calc(4.5rem + 24px)' },
                                                     }}
                                                 >
-                                                    {/* Breadcrumb / Tagline */}
-                                                    <Typography
-                                                        sx={{
-                                                            fontFamily: 'Geist Mono, monospace',
-                                                            fontSize: { xs: '0.75rem', sm: '0.82rem' },
-                                                            color: '#00FF41',
-                                                            letterSpacing: '0.1em',
-                                                            mb: 1.5,
-                                                            fontWeight: 600,
-                                                        }}
-                                                    >
-                                                        {step.id} / {step.title}
-                                                    </Typography>
 
                                                     {/* Paragraph Description */}
                                                     <Typography

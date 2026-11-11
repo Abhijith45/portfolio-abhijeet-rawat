@@ -40,7 +40,7 @@ const TestConsumer = () => {
 
 describe('AuthContext Test Suite', () => {
     beforeEach(() => {
-        vi.clearAllMocks();
+        vi.resetAllMocks();
         window.sessionStorage.clear();
     });
 

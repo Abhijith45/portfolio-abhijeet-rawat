@@ -7,8 +7,6 @@ import {
     IconButton,
     Chip,
     Tooltip,
-    useMediaQuery,
-    useTheme,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -17,21 +15,14 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 /**
  * ProjectModal - Mac OS Window styled project detail modal.
  *
- * Layout:
- * - Top header bar: Mac traffic control dots (red, yellow, green) on left, terminal title in center, close button on right.
- * - Body: 2-column layout (stacks on mobile):
- *    • Left side: high-res project preview image with cyber frame and HUD grid accents.
- *    • Right side:
- *       - Project title
- *       - Links row: [GitHub], [Live External / Demo] with cyberpunk button styling
- *       - Summary description
- *       - Built with / Tech Stack tags
- *       - Detailed overview / architectural takeaways
+ * Optimized UX:
+ * - Minimized header & content padding.
+ * - Reduced Mac control dots size (8px).
+ * - Left side: Sticky preview image + Status telemetry + Tech Stack chips.
+ * - Right side: Title, links, description, and architectural overview with custom cyberpunk scrollbar.
+ * - Desktop max-width locked to 'md' (900px).
  */
 const ProjectModal = ({ open, onClose, project }) => {
-    const theme = useTheme();
-    const _isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
     if (!project) return null;
 
     const {
@@ -80,49 +71,54 @@ const ProjectModal = ({ open, onClose, project }) => {
                     boxShadow: '0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 255, 65, 0.15)',
                     backdropFilter: 'blur(16px)',
                     m: { xs: 1.5, sm: 2, md: 3 },
+                    maxWidth: { xs: 'calc(100% - 24px)', md: '1100px' },
+                    maxHeight: { xs: 'calc(100vh - 24px)', md: '86vh' },
+                    display: 'flex',
+                    flexDirection: 'column',
                 },
             }}
         >
-            {/* Mac OS Window Header Bar */}
+            {/* Mac OS Window Header Bar (Minimized padding & dots) */}
             <Box
                 sx={{
-                    px: 2.5,
-                    py: 1.5,
+                    px: { xs: 1.5, sm: 2 },
+                    py: 1,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     background: '#0a0d14',
                     borderBottom: '1px solid rgba(0, 255, 65, 0.15)',
+                    flexShrink: 0,
                 }}
             >
-                {/* Classic Mac 3 Control Dots */}
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                {/* Minimized Classic Mac 3 Control Dots */}
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                     <Box
                         onClick={onClose}
                         role="button"
                         aria-label="Close window dot"
                         sx={{
-                            width: 12,
-                            height: 12,
+                            width: 8,
+                            height: 8,
                             borderRadius: '50%',
                             background: '#ff5f56',
                             cursor: 'pointer',
                             transition: 'transform 0.15s ease',
-                            '&:hover': { transform: 'scale(1.15)' },
+                            '&:hover': { transform: 'scale(1.25)' },
                         }}
                     />
                     <Box
                         sx={{
-                            width: 12,
-                            height: 12,
+                            width: 8,
+                            height: 8,
                             borderRadius: '50%',
                             background: '#ffbd2e',
                         }}
                     />
                     <Box
                         sx={{
-                            width: 12,
-                            height: 12,
+                            width: 8,
+                            height: 8,
                             borderRadius: '50%',
                             background: '#27c93f',
                         }}
@@ -133,7 +129,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                 <Typography
                     sx={{
                         fontFamily: 'Geist Mono, monospace',
-                        fontSize: '0.75rem',
+                        fontSize: '0.72rem',
                         color: 'rgba(255, 255, 255, 0.45)',
                         letterSpacing: '0.08em',
                         userSelect: 'none',
@@ -142,7 +138,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                     project_details.sh
                 </Typography>
 
-                {/* Close Button */}
+                {/* Minimized Close Button */}
                 <IconButton
                     size="small"
                     disableRipple
@@ -150,36 +146,56 @@ const ProjectModal = ({ open, onClose, project }) => {
                     aria-label="Close modal"
                     sx={{
                         color: 'rgba(255, 255, 255, 0.5)',
-                        p: 0.5,
+                        p: 0.25,
                         '&:hover': { color: '#00FF41', background: 'rgba(0, 255, 65, 0.08)' },
                     }}
                 >
-                    <CloseIcon sx={{ fontSize: 18 }} />
+                    <CloseIcon sx={{ fontSize: 16 }} />
                 </IconButton>
             </Box>
 
             {/* Modal Body: 2-Column Split Layout */}
-            <DialogContent sx={{ p: { xs: 2, sm: 3, md: 4 } }}>
+            <DialogContent
+                sx={{
+                    p: { xs: 1.5, sm: 2, md: 2.5 },
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flex: 1,
+                    minHeight: 0,
+                }}
+            >
                 <Box
                     sx={{
                         display: 'grid',
-                        gridTemplateColumns: { xs: '1fr', md: '1.05fr 1.2fr' },
-                        gap: { xs: 3, md: 4 },
+                        gridTemplateColumns: { xs: '1fr', md: '1.05fr 1.25fr' },
+                        gap: { xs: 1.5, md: 2 },
                         alignItems: 'start',
+                        width: '100%',
+                        height: '100%',
+                        overflowY: { xs: 'auto', md: 'hidden' },
                     }}
                 >
-                    {/* LEFT COLUMN: Project Image with HUD Framing */}
-                    <Box sx={{ position: 'relative' }}>
+                    {/* LEFT COLUMN: Project Image + Status + Tech Stack (Sticky on desktop) */}
+                    <Box
+                        sx={{
+                            position: { xs: 'static', md: 'sticky' },
+                            top: 0,
+                            alignSelf: 'start',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 1.5,
+                        }}
+                    >
+                        {/* Image Frame with HUD Accents */}
                         <Box
                             sx={{
                                 position: 'relative',
                                 width: '100%',
-                                paddingTop: { xs: '60%', md: '75%' },
                                 borderRadius: '8px',
                                 overflow: 'hidden',
                                 border: '1px solid rgba(0, 255, 65, 0.25)',
                                 background: '#020305',
-                                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.7)',
+                                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.7)',
                             }}
                         >
                             {/* HUD Corner Reticles */}
@@ -236,35 +252,39 @@ const ProjectModal = ({ open, onClose, project }) => {
                                 }}
                             />
 
-                            {/* Image Component */}
+                            {/* Image Component - Full Width & Fluid Height */}
                             {resolvedImage ? (
                                 <Box
                                     component="img"
                                     src={resolvedImage}
                                     alt={title}
+                                    loading="lazy"
+                                    decoding="async"
                                     sx={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
                                         width: '100%',
-                                        height: '100%',
+                                        height: 'auto',
+                                        maxHeight: { xs: '260px', sm: '320px', md: '340px' },
+                                        display: 'block',
                                         objectFit: 'cover',
+                                        objectPosition: 'top center',
+                                        transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+                                        '&:hover': {
+                                            transform: 'scale(1.02)',
+                                        },
                                     }}
                                 />
                             ) : (
                                 <Box
                                     sx={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
                                         width: '100%',
-                                        height: '100%',
+                                        height: 200,
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         color: 'rgba(0, 255, 65, 0.4)',
                                         fontFamily: 'Geist Mono, monospace',
                                         fontSize: '0.8rem',
+                                        background: 'rgba(0, 255, 65, 0.02)',
                                     }}
                                 >
                                     [NO_IMAGE_AVAILABLE]
@@ -272,51 +292,81 @@ const ProjectModal = ({ open, onClose, project }) => {
                             )}
                         </Box>
 
-                        {/* Status Telemetry */}
-                        <Box
-                            sx={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                mt: 1.5,
-                                px: 0.5,
-                            }}
-                        >
-                            <Typography
+                        {/* Tech Stack Chips (Displayed on Left Side Below Image) */}
+                        {techStack && techStack.length > 0 && (
+                            <Box
                                 sx={{
-                                    fontFamily: 'Geist Mono, monospace',
-                                    fontSize: '0.7rem',
-                                    color: '#00FF41',
-                                    letterSpacing: '0.08em',
+                                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                                    pt: 1.5,
                                 }}
                             >
-                                {'// STATUS: VERIFIED_DEPLOYMENT'}
-                            </Typography>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                                <Box
-                                    sx={{
-                                        width: 6,
-                                        height: 6,
-                                        borderRadius: '50%',
-                                        background: '#00FF41',
-                                        boxShadow: '0 0 6px #00FF41',
-                                    }}
-                                />
                                 <Typography
                                     sx={{
                                         fontFamily: 'Geist Mono, monospace',
-                                        fontSize: '0.68rem',
-                                        color: 'rgba(255, 255, 255, 0.55)',
+                                        fontSize: '0.7rem',
+                                        color: '#00FF41',
+                                        letterSpacing: '0.12em',
+                                        mb: 1,
+                                        fontWeight: 600,
                                     }}
                                 >
-                                    ONLINE
+                                    {'// BUILT WITH:'}
                                 </Typography>
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.8 }}>
+                                    {techStack.map((tech) => (
+                                        <Chip
+                                            key={typeof tech === 'string' ? tech : (tech._id || tech.name)}
+                                            label={typeof tech === 'string' ? tech : tech.name}
+                                            size="small"
+                                            sx={{
+                                                backgroundColor: 'rgba(0, 255, 65, 0.05)',
+                                                border: '1px solid rgba(0, 255, 65, 0.2)',
+                                                color: '#00FF41',
+                                                fontSize: '0.7rem',
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontWeight: 500,
+                                                borderRadius: '4px',
+                                                height: 22,
+                                                transition: 'all 0.2s ease',
+                                                '&:hover': {
+                                                    backgroundColor: 'rgba(0, 255, 65, 0.12)',
+                                                    borderColor: '#00FF41',
+                                                    boxShadow: '0 0 10px rgba(0, 255, 65, 0.25)',
+                                                },
+                                            }}
+                                        />
+                                    ))}
+                                </Box>
                             </Box>
-                        </Box>
+                        )}
                     </Box>
 
-                    {/* RIGHT COLUMN: Project Details & Meta */}
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.2 }}>
+                    {/* RIGHT COLUMN: Project Details & Meta (Scrollable on overflow with custom scrollbar) */}
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 2,
+                            overflowY: { xs: 'visible', md: 'auto' },
+                            maxHeight: { xs: 'none', md: 'calc(86vh - 75px)' },
+                            pr: { xs: 0, md: 1 },
+                            '&::-webkit-scrollbar': {
+                                width: '5px',
+                            },
+                            '&::-webkit-scrollbar-track': {
+                                background: 'rgba(255, 255, 255, 0.03)',
+                                borderRadius: '3px',
+                            },
+                            '&::-webkit-scrollbar-thumb': {
+                                background: 'rgba(0, 255, 65, 0.3)',
+                                borderRadius: '3px',
+                                '&:hover': {
+                                    background: '#00FF41',
+                                    boxShadow: '0 0 8px #00FF41',
+                                },
+                            },
+                        }}
+                    >
                         {/* Title & Links Row */}
                         <Box>
                             <Box
@@ -324,17 +374,17 @@ const ProjectModal = ({ open, onClose, project }) => {
                                     display: 'flex',
                                     alignItems: 'flex-start',
                                     justifyContent: 'space-between',
-                                    gap: 2,
+                                    gap: 1.5,
                                     flexWrap: 'wrap',
-                                    mb: 1.5,
+                                    mb: 1.2,
                                 }}
                             >
                                 <Typography
                                     variant="h4"
                                     sx={{
                                         fontFamily: 'Geist, sans-serif',
-                                        fontSize: { xs: '1.4rem', sm: '1.7rem', md: '1.9rem' },
-                                        fontWeight: 900,
+                                        fontSize: { xs: '1.35rem', sm: '1.6rem', md: '1.8rem' },
+                                        fontWeight: 800,
                                         color: '#ffffff',
                                         letterSpacing: '-0.02em',
                                     }}
@@ -343,7 +393,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                 </Typography>
 
                                 {/* Links: GitHub & Live External */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                                     {resolvedGithub && (
                                         <Tooltip title="View GitHub Repository" arrow placement="top">
                                             <IconButton
@@ -352,11 +402,12 @@ const ProjectModal = ({ open, onClose, project }) => {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 size="small"
+                                                disableRipple
                                                 sx={{
                                                     color: '#ffffff',
                                                     border: '1px solid rgba(0, 255, 65, 0.25)',
                                                     borderRadius: '6px',
-                                                    p: 0.8,
+                                                    p: 0.7,
                                                     background: 'rgba(0, 255, 65, 0.04)',
                                                     transition: 'all 0.25s ease',
                                                     '&:hover': {
@@ -368,7 +419,7 @@ const ProjectModal = ({ open, onClose, project }) => {
                                                     },
                                                 }}
                                             >
-                                                <GitHubIcon sx={{ fontSize: 18 }} />
+                                                <GitHubIcon sx={{ fontSize: 17 }} />
                                             </IconButton>
                                         </Tooltip>
                                     )}
@@ -381,11 +432,12 @@ const ProjectModal = ({ open, onClose, project }) => {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 size="small"
+                                                disableRipple
                                                 sx={{
                                                     color: '#ffffff',
                                                     border: '1px solid rgba(0, 255, 65, 0.25)',
                                                     borderRadius: '6px',
-                                                    p: 0.8,
+                                                    p: 0.7,
                                                     background: 'rgba(0, 255, 65, 0.04)',
                                                     transition: 'all 0.25s ease',
                                                     '&:hover': {
@@ -397,78 +449,37 @@ const ProjectModal = ({ open, onClose, project }) => {
                                                     },
                                                 }}
                                             >
-                                                <OpenInNewIcon sx={{ fontSize: 18 }} />
+                                                <OpenInNewIcon sx={{ fontSize: 17 }} />
                                             </IconButton>
                                         </Tooltip>
                                     )}
                                 </Box>
                             </Box>
 
-                            {/* Summary description */}
+                            {/* Summary Description */}
                             <Typography
                                 sx={{
                                     fontFamily: 'Geist, sans-serif',
-                                    fontSize: { xs: '0.92rem', sm: '0.98rem' },
+                                    fontSize: { xs: '0.88rem', sm: '0.94rem' },
                                     color: 'rgba(255, 255, 255, 0.85)',
-                                    lineHeight: 1.65,
+                                    lineHeight: 1.62,
                                 }}
                             >
                                 {detailedDescription}
                             </Typography>
                         </Box>
 
-                        {/* Built with / Tech Stack Chips */}
-                        <Box sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', pt: 2 }}>
-                            <Typography
-                                sx={{
-                                    fontFamily: 'Geist Mono, monospace',
-                                    fontSize: '0.72rem',
-                                    color: '#00FF41',
-                                    letterSpacing: '0.12em',
-                                    mb: 1.2,
-                                    fontWeight: 600,
-                                }}
-                            >
-                                {'// BUILT WITH:'}
-                            </Typography>
-                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                                {techStack.map((tech) => (
-                                    <Chip
-                                        key={typeof tech === 'string' ? tech : (tech._id || tech.name)}
-                                        label={typeof tech === 'string' ? tech : tech.name}
-                                        size="small"
-                                        sx={{
-                                            backgroundColor: 'rgba(0, 255, 65, 0.05)',
-                                            border: '1px solid rgba(0, 255, 65, 0.2)',
-                                            color: '#00FF41',
-                                            fontSize: '0.72rem',
-                                            fontFamily: 'Geist Mono, monospace',
-                                            fontWeight: 500,
-                                            borderRadius: '4px',
-                                            height: 24,
-                                            transition: 'all 0.2s ease',
-                                            '&:hover': {
-                                                backgroundColor: 'rgba(0, 255, 65, 0.12)',
-                                                borderColor: '#00FF41',
-                                                boxShadow: '0 0 10px rgba(0, 255, 65, 0.25)',
-                                            },
-                                        }}
-                                    />
-                                ))}
-                            </Box>
-                        </Box>
-
                         {/* Architectural Overview / Engineering Focus */}
                         <Box
                             sx={{
                                 borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                                pt: 2,
+                                pt: 1.8,
                             }}
                         >
                             <Typography
                                 sx={{
                                     fontFamily: 'Geist Mono, monospace',
-                                    fontSize: '0.72rem',
+                                    fontSize: '0.7rem',
                                     color: '#00FF41',
                                     letterSpacing: '0.12em',
                                     mb: 1,
@@ -479,16 +490,16 @@ const ProjectModal = ({ open, onClose, project }) => {
                             </Typography>
                             <Box
                                 sx={{
-                                    p: 1.5,
-                                    background: 'rgba(0, 255, 65, 0.02)',
-                                    border: '1px solid rgba(0, 255, 65, 0.12)',
+                                    p: 1.6,
+                                    background: 'rgba(0, 255, 65, 0.025)',
+                                    border: '1px solid rgba(0, 255, 65, 0.15)',
                                     borderRadius: '6px',
                                 }}
                             >
                                 <Typography
                                     sx={{
                                         fontFamily: 'Geist, sans-serif',
-                                        fontSize: '0.86rem',
+                                        fontSize: { xs: '0.84rem', sm: '0.875rem' },
                                         color: 'rgba(255, 255, 255, 0.72)',
                                         lineHeight: 1.65,
                                     }}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Container, Typography, Card } from '@mui/material';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline';
 import { experiencesApi } from '../../services/api';
@@ -20,7 +20,7 @@ const fallbackExperiences = [
             'Developed tools that connected internal workflows with client APIs, Google Sheets and other external services.',
             'Worked on web applications and internal CRM workflows for managing and distributing leads.',
             'Built automation around incoming leads, including routing logic and scheduled distribution requirements.',
-            'Worked with Cloudflare, Firebase, Google Apps Script, logging systems and API integrations across multiple projects.'
+            'Worked with Cloudflare, Firebase, Google Apps Script, logging systems and API integrations across multiple projects.',
         ],
         skills: ['JavaScript', 'React.js', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'WebSockets'],
     },
@@ -34,11 +34,342 @@ const fallbackExperiences = [
             'Built responsive web pages and reusable UI components.',
             'Worked with the design team to translate Figma designs into functional interfaces.',
             'Implemented frontend functionality using JavaScript, HTML, CSS and Tailwind CSS.',
-            'Supported website updates, debugging and integration work across company projects.'
+            'Supported website updates, debugging and integration work across company projects.',
         ],
         skills: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript', 'Git', 'Responsive Design'],
     },
 ];
+
+/**
+ * StackedExperienceCard
+ * Renders an experience item with a dedicated 2-column layout (Icon on Left, All Content on Right)
+ * and scroll-locked stacking behavior.
+ */
+const StackedExperienceCard = ({ exp, index, total, isActive, onRegisterRef }) => {
+    const cardContainerRef = useRef(null);
+
+    // Scroll progress tracking for stacking depth
+    const { scrollYProgress } = useScroll({
+        target: cardContainerRef,
+        offset: ['start start', 'end start'],
+    });
+
+    // Slight scale-down and opacity reduction as subsequent cards stack over this one
+    const scale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, Math.max(0.92, 1 - (total - index - 1) * 0.035)]
+    );
+    const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
+
+    const setRefs = (el) => {
+        cardContainerRef.current = el;
+        if (onRegisterRef) onRegisterRef(el);
+    };
+
+    const expKey = exp._id || `${exp.company}-${exp.period}`;
+
+    return (
+        <Box
+            ref={setRefs}
+            sx={{
+                position: 'sticky',
+                top: {
+                    xs: `calc(75px + ${index * 18}px)`,
+                    sm: `calc(90px + ${index * 24}px)`,
+                    md: `calc(100px + ${index * 28}px)`,
+                },
+                zIndex: index + 1,
+                mb: index === total - 1 ? 0 : { xs: 4, sm: 5, md: 6 },
+                width: '100%',
+                transformOrigin: 'top center',
+            }}
+        >
+            <motion.div
+                style={{
+                    scale: total > 1 ? scale : 1,
+                    opacity: total > 1 ? opacity : 1,
+                }}
+            >
+                <Card
+                    sx={{
+                        width: '100%',
+                        background: '#07080b',
+                        border: isActive
+                            ? '1px solid #00FF41'
+                            : '1px solid rgba(0, 255, 65, 0.22)',
+                        borderRadius: '12px',
+                        p: { xs: 2.2, sm: 3.2, md: 4 },
+                        position: 'relative',
+                        overflow: 'hidden',
+                        boxShadow: isActive
+                            ? '0 -8px 30px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0, 255, 65, 0.25), inset 0 0 15px rgba(0, 255, 65, 0.05)'
+                            : '0 -8px 24px rgba(0, 0, 0, 0.85), 0 0 15px rgba(0, 255, 65, 0.05)',
+                        transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
+                    }}
+                >
+                    {/* Top Corner Cyberpunk HUD Brackets */}
+                    <Box
+                        sx={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: 20,
+                            height: 20,
+                            borderTop: '2px solid #00FF41',
+                            borderLeft: '2px solid #00FF41',
+                            pointerEvents: 'none',
+                        }}
+                    />
+                    <Box
+                        sx={{
+                            position: 'absolute',
+                            top: 0,
+                            right: 0,
+                            width: 20,
+                            height: 20,
+                            borderTop: '2px solid #00FF41',
+                            borderRight: '2px solid #00FF41',
+                            pointerEvents: 'none',
+                        }}
+                    />
+
+                    {/* 2-Column Responsive Layout: Icon Left, All Content Right */}
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            flexDirection: { xs: 'column', sm: 'row' },
+                            alignItems: 'flex-start',
+                            gap: { xs: 2, sm: 3, md: 3.8 },
+                            position: 'relative',
+                            zIndex: 2,
+                        }}
+                    >
+                        {/* ─── LEFT SIDE: Work Icon & Index Sequence Rail ─── */}
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                flexDirection: { xs: 'row', sm: 'column' },
+                                alignItems: 'center',
+                                gap: { xs: 1.5, sm: 1.8 },
+                                flexShrink: 0,
+                                width: { xs: '100%', sm: 'auto' },
+                            }}
+                        >
+                            {/* Cyber Icon Box */}
+                            <Box
+                                className="exp-icon-box"
+                                sx={{
+                                    width: { xs: 46, sm: 54, md: 62 },
+                                    height: { xs: 46, sm: 54, md: 62 },
+                                    borderRadius: '10px',
+                                    background: isActive
+                                        ? 'rgba(0, 255, 65, 0.14)'
+                                        : 'rgba(0, 255, 65, 0.06)',
+                                    border: isActive
+                                        ? '1px solid #00FF41'
+                                        : '1px solid rgba(0, 255, 65, 0.3)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: '#00FF41',
+                                    boxShadow: isActive
+                                        ? '0 0 20px rgba(0, 255, 65, 0.45)'
+                                        : '0 0 10px rgba(0, 255, 65, 0.1)',
+                                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                                }}
+                            >
+                                <WorkOutlineIcon sx={{ fontSize: { xs: 22, sm: 26, md: 30 } }} />
+                            </Box>
+
+                            {/* Sequence Index Indicator */}
+                            <Typography
+                                sx={{
+                                    fontFamily: 'Geist Mono, monospace',
+                                    fontSize: '0.72rem',
+                                    color: '#00FF41',
+                                    letterSpacing: '0.12em',
+                                    fontWeight: 700,
+                                }}
+                            >
+                                {`// 0${index + 1}`}
+                            </Typography>
+
+                            {/* Vertical Glowing Connector Rail (Desktop / Tablet) */}
+                            <Box
+                                sx={{
+                                    display: { xs: 'none', sm: 'block' },
+                                    width: '2px',
+                                    flex: 1,
+                                    minHeight: { sm: 60, md: 80 },
+                                    background: 'linear-gradient(to bottom, rgba(0, 255, 65, 0.35), transparent)',
+                                    borderRadius: '1px',
+                                }}
+                            />
+                        </Box>
+
+                        {/* ─── RIGHT SIDE: All Content (Header, Responsibilities, Tech) ─── */}
+                        <Box sx={{ flex: 1, width: '100%', minWidth: 0 }}>
+                            {/* Card Header: Role, Company, Period & Location */}
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    flexDirection: { xs: 'column', md: 'row' },
+                                    justifyContent: 'space-between',
+                                    alignItems: { xs: 'flex-start', md: 'flex-start' },
+                                    gap: 1.5,
+                                    pb: 1.8,
+                                    borderBottom: '1px solid rgba(0, 255, 65, 0.12)',
+                                }}
+                            >
+                                <Box sx={{ minWidth: 0, flex: 1 }}>
+                                    {/* Role Title */}
+                                    <Typography
+                                        variant="h3"
+                                        sx={{
+                                            fontFamily: 'Geist, sans-serif',
+                                            fontSize: { xs: '1.2rem', sm: '1.35rem', md: '1.5rem' },
+                                            fontWeight: 800,
+                                            color: '#ffffff',
+                                            letterSpacing: '-0.02em',
+                                            textTransform: 'uppercase',
+                                            lineHeight: 1.25,
+                                            mb: 0.5,
+                                        }}
+                                    >
+                                        {exp.role}
+                                    </Typography>
+
+                                    {/* Company */}
+                                    <Typography
+                                        sx={{
+                                            fontFamily: 'Geist Mono, monospace',
+                                            fontSize: { xs: '0.82rem', sm: '0.88rem' },
+                                            color: '#00FF41',
+                                            fontWeight: 600,
+                                            letterSpacing: '0.04em',
+                                        }}
+                                    >
+                                        {`// COMPANY: ${exp.company}`}
+                                    </Typography>
+
+                                    {/* Location */}
+                                    {exp.location && (
+                                        <Typography
+                                            sx={{
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontSize: '0.72rem',
+                                                color: 'rgba(255, 255, 255, 0.55)',
+                                                mt: 0.3,
+                                            }}
+                                        >
+                                            LOCATION: {exp.location}
+                                        </Typography>
+                                    )}
+                                </Box>
+
+                                {/* Period Badge */}
+                                <Box
+                                    sx={{
+                                        fontFamily: 'Geist Mono, monospace',
+                                        fontSize: { xs: '0.72rem', sm: '0.78rem' },
+                                        color: '#00FF41',
+                                        background: 'rgba(0, 255, 65, 0.08)',
+                                        border: '1px solid rgba(0, 255, 65, 0.35)',
+                                        borderRadius: '4px',
+                                        px: 1.4,
+                                        py: 0.35,
+                                        letterSpacing: '0.06em',
+                                        fontWeight: 600,
+                                        whiteSpace: 'nowrap',
+                                        flexShrink: 0,
+                                        alignSelf: { xs: 'flex-start', md: 'flex-start' },
+                                    }}
+                                >
+                                    [ {exp.period} ]
+                                </Box>
+                            </Box>
+
+                            {/* Responsibilities List */}
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: 1.2,
+                                    py: 2.2,
+                                }}
+                            >
+                                {(exp.responsibilities || exp.description || []).map((resp, rIdx) => (
+                                    <Box
+                                        key={`${expKey}-resp-${rIdx}`}
+                                        sx={{ display: 'flex', gap: 1.2, alignItems: 'flex-start' }}
+                                    >
+                                        <ChevronRightIcon
+                                            sx={{
+                                                color: '#00FF41',
+                                                fontSize: 18,
+                                                flexShrink: 0,
+                                                mt: '3px',
+                                            }}
+                                        />
+                                        <Typography
+                                            sx={{
+                                                fontFamily: 'Geist, sans-serif',
+                                                color: 'rgba(255, 255, 255, 0.78)',
+                                                fontSize: { xs: '0.84rem', sm: '0.88rem' },
+                                                lineHeight: 1.62,
+                                            }}
+                                        >
+                                            {resp}
+                                        </Typography>
+                                    </Box>
+                                ))}
+                            </Box>
+
+                            {/* Tech Stack Chips */}
+                            {exp.skills && exp.skills.length > 0 && (
+                                <Box
+                                    sx={{
+                                        display: 'flex',
+                                        flexWrap: 'wrap',
+                                        gap: 0.8,
+                                        pt: 1.8,
+                                        borderTop: '1px dashed rgba(0, 255, 65, 0.15)',
+                                    }}
+                                >
+                                    {exp.skills.map((skill) => (
+                                        <Box
+                                            key={`${expKey}-skill-${skill}`}
+                                            sx={{
+                                                fontFamily: 'Geist Mono, monospace',
+                                                fontSize: '0.7rem',
+                                                color: 'rgba(255, 255, 255, 0.82)',
+                                                background: 'rgba(0, 255, 65, 0.05)',
+                                                border: '1px solid rgba(0, 255, 65, 0.22)',
+                                                borderRadius: '4px',
+                                                px: 1,
+                                                py: 0.3,
+                                                letterSpacing: '0.03em',
+                                                transition: 'all 0.2s ease',
+                                                '&:hover': {
+                                                    borderColor: '#00FF41',
+                                                    color: '#00FF41',
+                                                    background: 'rgba(0, 255, 65, 0.12)',
+                                                },
+                                            }}
+                                        >
+                                            [ {skill} ]
+                                        </Box>
+                                    ))}
+                                </Box>
+                            )}
+                        </Box>
+                    </Box>
+                </Card>
+            </motion.div>
+        </Box>
+    );
+};
 
 const ExperienceTimeline = () => {
     const [experiences, setExperiences] = useState(fallbackExperiences);
@@ -69,7 +400,7 @@ const ExperienceTimeline = () => {
         let ticking = false;
 
         const updateScrollHighlight = () => {
-            const focalY = window.innerHeight * 0.5;
+            const focalY = window.innerHeight * 0.45;
             let closestIndex = -1;
             let minDistance = Infinity;
 
@@ -79,7 +410,6 @@ const ExperienceTimeline = () => {
                 const cardCenter = rect.top + rect.height / 2;
                 const distance = Math.abs(focalY - cardCenter);
 
-                // Only evaluate if card is visible within the viewport
                 if (rect.top < window.innerHeight && rect.bottom > 0) {
                     if (distance < minDistance) {
                         minDistance = distance;
@@ -104,7 +434,6 @@ const ExperienceTimeline = () => {
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll, { passive: true });
 
-        // Initial evaluation
         updateScrollHighlight();
 
         return () => {
@@ -148,241 +477,27 @@ const ExperienceTimeline = () => {
                     </Typography>
                 </motion.div>
 
-                {/* Alternating Zig-Zag Experience Cards Container */}
+                {/* Scroll-Locked Stacking Experience Cards Container */}
                 <Box
                     sx={{
+                        position: 'relative',
+                        maxWidth: '960px',
+                        mx: 'auto',
+                        width: '100%',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: { xs: 3.5, md: 5 },
-                        width: '100%',
                     }}
                 >
-                    {experiences.map((exp, index) => {
-                        const isActive = activeCardIndex === index;
-
-                        return (
-                            <Box
-                                key={exp._id || (exp.company && exp.role ? `${exp.company}-${exp.role}` : exp.company) || exp.period}
-                                ref={(el) => (cardRefs.current[index] = el)}
-                                sx={{
-                                    width: { xs: '100%', md: '58%' },
-                                    alignSelf: {
-                                        xs: 'center',
-                                        md: index % 2 === 0 ? 'flex-start' : 'flex-end',
-                                    },
-                                    transition: 'transform 0.3s ease',
-                                }}
-                            >
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.15 }}
-                                >
-                                    <Card
-                                        sx={{
-                                            width: '100%',
-                                            background: 'none',
-                                            border: isActive
-                                                ? '1px solid #00FF41'
-                                                : '1px solid rgba(0, 255, 65, 0.18)',
-                                            borderRadius: '8px',
-                                            p: { xs: 2.5, sm: 3.2 },
-                                            position: 'relative',
-                                            overflow: 'hidden',
-                                            boxShadow: isActive
-                                                ? '0 0 25px rgba(0, 255, 65, 0.28), inset 0 0 15px rgba(0, 255, 65, 0.05), 0 4px 20px rgba(0, 0, 0, 0.8)'
-                                                : '0 4px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 255, 65, 0.04)',
-                                            transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
-                                        }}
-                                    >
-                                        {/* Telemetry Header Bar */}
-                                        <Box
-                                            sx={{
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                flexWrap: 'wrap',
-                                                gap: 1,
-                                                pb: 1.5,
-                                                mb: 2,
-                                                borderBottom: '1px solid rgba(0, 255, 65, 0.12)',
-                                                position: 'relative',
-                                                zIndex: 2,
-                                            }}
-                                        >
-                                            {/* Duration Badge */}
-                                            <Box
-                                                sx={{
-                                                    fontFamily: 'Geist Mono, monospace',
-                                                    fontSize: '0.72rem',
-                                                    color: '#00FF41',
-                                                    background: 'rgba(0, 255, 65, 0.07)',
-                                                    border: '1px solid rgba(0, 255, 65, 0.3)',
-                                                    borderRadius: '4px',
-                                                    px: 1.2,
-                                                    py: 0.25,
-                                                    letterSpacing: '0.06em',
-                                                    fontWeight: 600,
-                                                }}
-                                            >
-                                                [ {exp.period} ]
-                                            </Box>
-                                        </Box>
-
-                                        {/* Role, Company & Icon */}
-                                        <Box
-                                            sx={{
-                                                display: 'flex',
-                                                alignItems: 'flex-start',
-                                                gap: { xs: 2, sm: 2.5 },
-                                                mb: 2,
-                                                position: 'relative',
-                                                zIndex: 2,
-                                            }}
-                                        >
-                                            {/* Icon Box */}
-                                            <Box
-                                                className="exp-icon-box"
-                                                sx={{
-                                                    width: { xs: 46, sm: 52 },
-                                                    height: { xs: 46, sm: 52 },
-                                                    borderRadius: '8px',
-                                                    background: isActive ? 'rgba(0, 255, 65, 0.12)' : 'rgba(0, 255, 65, 0.06)',
-                                                    border: isActive ? '1px solid #00FF41' : '1px solid rgba(0, 255, 65, 0.3)',
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    color: '#00FF41',
-                                                    flexShrink: 0,
-                                                    mt: 0.5,
-                                                    boxShadow: isActive ? '0 0 12px rgba(0, 255, 65, 0.35)' : '0 0 10px rgba(0, 255, 65, 0.08)',
-                                                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                                }}
-                                            >
-                                                <WorkOutlineIcon sx={{ fontSize: { xs: 24, sm: 28 } }} />
-                                            </Box>
-
-                                            <Box sx={{ flex: 1 }}>
-                                                {/* Role Title */}
-                                                <Typography
-                                                    sx={{
-                                                        fontFamily: 'Geist, sans-serif',
-                                                        fontSize: { xs: '1.05rem', sm: '1.25rem' },
-                                                        fontWeight: 800,
-                                                        color: '#fff',
-                                                        letterSpacing: '0.02em',
-                                                        textTransform: 'uppercase',
-                                                        lineHeight: 1.25,
-                                                        mb: 0.5,
-                                                    }}
-                                                >
-                                                    {exp.role}
-                                                </Typography>
-
-                                                {/* Company Affiliation */}
-                                                <Typography
-                                                    sx={{
-                                                        fontFamily: 'Geist Mono, monospace',
-                                                        fontSize: { xs: '0.8rem', sm: '0.86rem' },
-                                                        color: '#00FF41',
-                                                        fontWeight: 600,
-                                                    }}
-                                                >
-                                                    {`// COMPANY: ${exp.company}`}
-                                                </Typography>
-
-                                                {/* Location */}
-                                                {exp.location && (
-                                                    <Typography
-                                                        sx={{
-                                                            fontFamily: 'Geist Mono, monospace',
-                                                            fontSize: '0.72rem',
-                                                            color: 'rgba(255, 255, 255, 0.55)',
-                                                            mt: 0.3,
-                                                        }}
-                                                    >
-                                                        LOCATION: {exp.location}
-                                                    </Typography>
-                                                )}
-                                            </Box>
-                                        </Box>
-
-                                        {/* Responsibilities List */}
-                                        <Box
-                                            sx={{
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                gap: 1.2,
-                                                mb: exp.skills && exp.skills.length > 0 ? 2.5 : 0,
-                                                position: 'relative',
-                                                zIndex: 2,
-                                            }}
-                                        >
-                                            {(exp.responsibilities || exp.description || []).map((resp, rIdx) => (
-                                                <Box
-                                                    key={rIdx}
-                                                    sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}
-                                                >
-                                                    <ChevronRightIcon
-                                                        sx={{
-                                                            color: '#00FF41',
-                                                            fontSize: 18,
-                                                            flexShrink: 0,
-                                                            mt: '3px',
-                                                        }}
-                                                    />
-                                                    <Typography
-                                                        sx={{
-                                                            color: 'rgba(255, 255, 255, 0.72)',
-                                                            fontSize: { xs: '0.82rem', sm: '0.875rem' },
-                                                            lineHeight: 1.6,
-                                                        }}
-                                                    >
-                                                        {resp}
-                                                    </Typography>
-                                                </Box>
-                                            ))}
-                                        </Box>
-
-                                        {/* Tech Stack Chips */}
-                                        {exp.skills && exp.skills.length > 0 && (
-                                            <Box
-                                                sx={{
-                                                    display: 'flex',
-                                                    flexWrap: 'wrap',
-                                                    gap: 0.8,
-                                                    pt: 1.8,
-                                                    borderTop: '1px dashed rgba(0, 255, 65, 0.14)',
-                                                    position: 'relative',
-                                                    zIndex: 2,
-                                                }}
-                                            >
-                                                {exp.skills.map((skill, sIdx) => (
-                                                    <Box
-                                                        key={sIdx}
-                                                        sx={{
-                                                            fontFamily: 'Geist Mono, monospace',
-                                                            fontSize: '0.68rem',
-                                                            color: 'rgba(255, 255, 255, 0.75)',
-                                                            background: 'rgba(0, 255, 65, 0.04)',
-                                                            border: '1px solid rgba(0, 255, 65, 0.2)',
-                                                            borderRadius: '3px',
-                                                            px: 0.9,
-                                                            py: 0.25,
-                                                            letterSpacing: '0.03em',
-                                                        }}
-                                                    >
-                                                        [ {skill} ]
-                                                    </Box>
-                                                ))}
-                                            </Box>
-                                        )}
-                                    </Card>
-                                </motion.div>
-                            </Box>
-                        );
-                    })}
+                    {experiences.map((exp, index) => (
+                        <StackedExperienceCard
+                            key={exp._id || `${exp.company}-${exp.period}`}
+                            exp={exp}
+                            index={index}
+                            total={experiences.length}
+                            isActive={activeCardIndex === index}
+                            onRegisterRef={(el) => (cardRefs.current[index] = el)}
+                        />
+                    ))}
                 </Box>
             </Container>
         </Box>
