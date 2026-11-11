@@ -6,8 +6,6 @@
  * Includes client-side deduplication to prevent flooding the webhook during re-render loops.
  */
 
-const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOPRYcdpy2x-iR_tbtYb0dLMbO_MplLFSEiW6RMqs-boK0pBjEPKu-vKBu9U6twSHB/exec';
-
 // In-memory cache to deduplicate errors within a cooldown window (60s)
 const recentlyLoggedErrors = new Map();
 const DEDUPLICATION_WINDOW_MS = 60 * 1000;
@@ -55,16 +53,10 @@ export const logErrorToWebhook = ({
     }
     recentlyLoggedErrors.set(errorSignature, Date.now());
 
-    // Resolve webhook endpoint & secret from Vite environment or fallbacks
+    // Resolve webhook endpoint from explicit runtime environment variable only.
+    // Never hardcode third-party webhook URLs or secrets in the client bundle.
     const webhookUrl =
-        (typeof import.meta !== 'undefined' && (import.meta.env?.VITE_WEBHOOK_URL || import.meta.env?.WEBHOOK_URL)) ||
-        DEFAULT_WEBHOOK_URL;
-
-    const token =
-        (typeof import.meta !== 'undefined' &&
-            // react-doctor-disable-next-line react-doctor/public-env-secret-name
-            (import.meta.env?.VITE_WEBHOOK_SECRET || import.meta.env?.VITE_WEBHOOK_TOKEN || import.meta.env?.WEBHOOK_SECRET)) ||
-        '';
+        (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WEBHOOK_URL) || '';
 
     if (!webhookUrl) return;
 
@@ -75,7 +67,6 @@ export const logErrorToWebhook = ({
             : 'development');
 
     const finalPayload = {
-        token,
         timestamp: new Date().toISOString(),
         severity: normalizedSeverity,
         environment: env,

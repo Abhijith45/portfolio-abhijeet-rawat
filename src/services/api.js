@@ -2,6 +2,12 @@ import axios from 'axios';
 import { apiCache, CACHE_STATES, getResourceFromUrl, isPrivateEndpoint } from './apiCache';
 import { clientRateLimiter } from './rateLimiter';
 import { logErrorToWebhook } from './logger';
+import {
+    isServerLikelyWarm,
+    isWarmupInProgress,
+    markServerActive,
+    waitForServerWarmup,
+} from './serverWarmup';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
@@ -14,9 +20,9 @@ const api = axios.create({
     },
 });
 
-// Client-Side Rate Limiter & Request Interceptor
+// Client-Side Rate Limiter, Warmup Gate & Request Interceptor
 api.interceptors.request.use(
-    (config) => {
+    async (config) => {
         // Tag request with generation at time of dispatch to prevent in-flight race conditions
         config.metadata = {
             startGeneration: apiCache.getGeneration(),
@@ -61,14 +67,27 @@ api.interceptors.request.use(
             return Promise.reject(new Error(rateCheck.message));
         }
 
+        // Coalesce requests behind an active cold-start /healthz ping to prevent connection stampede & 15s timeouts
+        if (!config.skipWarmup && isWarmupInProgress()) {
+            await waitForServerWarmup();
+        }
+
+        // Allow Render cold-start headroom (65s) whenever the backend has not responded recently
+        if (!isServerLikelyWarm()) {
+            config.timeout = Math.max(config.timeout || 15000, 65000);
+        }
+
         return config;
     },
     (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Caching, Invalidation & In-Flight Race Protection
+// Response Interceptor: Caching, Invalidation, Warmup Tracking & In-Flight Race Protection
 api.interceptors.response.use(
     (response) => {
+        if (!response.fromCache) {
+            markServerActive();
+        }
         const method = (response.config?.method || 'get').toUpperCase();
         const url = response.config?.url || '';
         const startGen = response.config?.metadata?.startGeneration;
@@ -117,6 +136,9 @@ api.interceptors.response.use(
         return response;
     },
     (error) => {
+        if (error.response) {
+            markServerActive();
+        }
         const config = error.config || {};
         const method = (config.method || 'get').toUpperCase();
         const url = config.url || '';

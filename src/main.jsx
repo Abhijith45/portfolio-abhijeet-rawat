@@ -3,7 +3,11 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary';
 import { logErrorToWebhook } from './services/logger';
+import { warmupBackend } from './services/serverWarmup';
 import './index.css';
+
+// Trigger at most one non-blocking /healthz wakeup ping before React mounts
+warmupBackend();
 
 // Global unhandled runtime error & promise rejection listeners
 if (typeof window !== 'undefined') {

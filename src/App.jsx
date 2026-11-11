@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -12,6 +12,7 @@ import { ProfileProvider } from './context/ProfileContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
+import { warmupBackend } from './services/serverWarmup';
 
 // Public components
 const Navbar = lazy(() => import('./components/Navbar'));
@@ -82,6 +83,10 @@ const CyberGridBackdrop = () => (
 );
 
 function App() {
+    useEffect(() => {
+        warmupBackend();
+    }, []);
+
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />

@@ -87,13 +87,28 @@ app.use('/api/experiences', experienceRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Health check
-app.get('/health', (req, res) => {
-    res.json({
-        status: 'OK',
+// Health check endpoints (O(1) memory-only, zero DB query, strictly uncached)
+const healthLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: process.env.NODE_ENV === 'test' ? 1000 : 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many health check requests.' },
+});
+
+const healthHandler = (req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    res.status(200).json({
+        status: 'ok',
+        uptime: Math.floor(process.uptime()),
         timestamp: new Date().toISOString(),
     });
-});
+};
+
+app.get('/healthz', healthLimiter, healthHandler);
+app.get('/health', healthLimiter, healthHandler);
 
 // Centralized Global Error Handler Middleware
 app.use(errorHandler);

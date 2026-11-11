@@ -91,7 +91,8 @@ const itemVariants = {
 const TechStackSection = () => {
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
     const [techByCategory, setTechByCategory] = useState(fallbackTechByCategory);
-    const [loading, setLoading] = useState(true);
+    // Display fallback items immediately on 0ms load while refreshing in background
+    const [loading, setLoading] = useState(false);
 
     const fetchTech = async () => {
         try {
