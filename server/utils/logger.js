@@ -1,16 +1,14 @@
 const winston = require('winston');
 const Transport = require('winston-transport');
 
-const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOPRYcdpy2x-iR_tbtYb0dLMbO_MplLFSEiW6RMqs-boK0pBjEPKu-vKBu9U6twSHB/exec';
-const DEFAULT_WEBHOOK_SECRET = '9b752bdc626388ade8a4526825e0132e5f0558907756623f3793ca5ba06bca00';
-
 /**
- * Dispatches error payload to the Google Apps Script Webhook endpoint in fire-and-forget mode.
+ * Dispatches error payload to the configured Webhook endpoint in fire-and-forget mode.
  * Guarantees that failures in the webhook call will never impact or block application execution.
+ * Only sends when WEBHOOK_URL environment variable is explicitly configured.
  */
 const sendWebhookPayload = async (payload) => {
-    const webhookUrl = process.env.WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
-    const token = process.env.WEBHOOK_SECRET || DEFAULT_WEBHOOK_SECRET;
+    const webhookUrl = process.env.WEBHOOK_URL;
+    const token = process.env.WEBHOOK_SECRET || '';
 
     if (!webhookUrl) return;
 

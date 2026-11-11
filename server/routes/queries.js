@@ -35,7 +35,11 @@ router.post(
             .withMessage('Message must be 10-2000 characters'),
         body('subject')
             .optional()
-            .trim(),
+            .trim()
+            .isLength({ max: 120 })
+            .withMessage('Subject must be at most 120 characters')
+            .matches(/^[a-zA-Z0-9\s.,!?'"()_-]+$/)
+            .withMessage('Subject contains invalid characters'),
     ],
     (req, res, next) => queryController.submit(req, res, next)
 );

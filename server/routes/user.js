@@ -4,6 +4,18 @@ const { body } = require('express-validator');
 const userController = require('../controllers/userController');
 const { protect } = require('../middleware/auth');
 
+const safeUrlValidator = (field, label) =>
+    body(field)
+        .optional({ checkFalsy: true })
+        .trim()
+        .custom((val) => {
+            if (!val) return true;
+            if (!/^https?:\/\/[^\s]+$/i.test(val)) {
+                throw new Error(`${label} must be a valid URL starting with http:// or https://`);
+            }
+            return true;
+        });
+
 const profileValidation = [
     body('name')
         .optional()
@@ -15,6 +27,11 @@ const profileValidation = [
         .trim()
         .isEmail()
         .withMessage('Please provide a valid email address'),
+    safeUrlValidator('resumeURL', 'Resume URL'),
+    safeUrlValidator('githubURL', 'GitHub URL'),
+    safeUrlValidator('linkedInURL', 'LinkedIn URL'),
+    safeUrlValidator('leetCodeURL', 'LeetCode URL'),
+    safeUrlValidator('HackerRankURL', 'HackerRank URL'),
 ];
 
 // GET /api/user/profile - Public: get profile & social link details

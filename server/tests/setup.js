@@ -7,7 +7,9 @@ beforeAll(async () => {
     process.env.NODE_ENV = 'test';
     process.env.JWT_SECRET = 'test_jwt_secret_for_integration_testing_12345';
 
-    mongoServer = await MongoMemoryServer.create();
+    mongoServer = await MongoMemoryServer.create({
+        instance: { launchTimeout: 60000 },
+    });
     const uri = mongoServer.getUri();
     await mongoose.connect(uri);
 });

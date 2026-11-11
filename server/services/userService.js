@@ -13,6 +13,17 @@ const defaultUserProfile = {
     HackerRankURL: 'https://hackerrank.com/abhijeet-rawat',
 };
 
+const SAFE_URL_REGEX = /^https?:\/\/[^\s]+$/i;
+const sanitizeUrl = (val, fieldName) => {
+    if (!val || typeof val !== 'string') return '';
+    const trimmed = val.trim();
+    if (!trimmed) return '';
+    if (!SAFE_URL_REGEX.test(trimmed)) {
+        throw new Error(`${fieldName} must use http:// or https:// protocol`);
+    }
+    return trimmed;
+};
+
 class UserService {
     async getProfile() {
         const cacheKey = 'user:profile';
@@ -63,11 +74,11 @@ class UserService {
         if (name !== undefined) updateData.name = xss(name.trim());
         if (email !== undefined) updateData.email = xss(email.trim().toLowerCase());
         if (mobileNumber !== undefined) updateData.mobileNumber = xss(mobileNumber.trim());
-        if (resumeURL !== undefined) updateData.resumeURL = resumeURL.trim();
-        if (githubURL !== undefined) updateData.githubURL = githubURL.trim();
-        if (linkedInURL !== undefined) updateData.linkedInURL = linkedInURL.trim();
-        if (leetCodeURL !== undefined) updateData.leetCodeURL = leetCodeURL.trim();
-        if (HackerRankURL !== undefined) updateData.HackerRankURL = HackerRankURL.trim();
+        if (resumeURL !== undefined) updateData.resumeURL = sanitizeUrl(resumeURL, 'resumeURL');
+        if (githubURL !== undefined) updateData.githubURL = sanitizeUrl(githubURL, 'githubURL');
+        if (linkedInURL !== undefined) updateData.linkedInURL = sanitizeUrl(linkedInURL, 'linkedInURL');
+        if (leetCodeURL !== undefined) updateData.leetCodeURL = sanitizeUrl(leetCodeURL, 'leetCodeURL');
+        if (HackerRankURL !== undefined) updateData.HackerRankURL = sanitizeUrl(HackerRankURL, 'HackerRankURL');
 
         const user = await userRepository.updateById(userId, updateData);
         if (!user) {

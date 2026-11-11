@@ -75,8 +75,9 @@ async function sendInquiryNotification({ name, email, message, subject: mailSubj
             timeStyle: 'short',
         });
 
-        const activeSubject = mailSubject || 'Enquiry Mail';
-        const emailSubject = `${activeSubject} - from ${name}`;
+        const activeSubject = (mailSubject || 'Enquiry Mail').replace(/[\r\n]/g, '').trim();
+        const cleanName = (name || '').replace(/[\r\n]/g, '').trim();
+        const emailSubject = `${activeSubject} - from ${cleanName}`;
 
         const safeName = escapeHtml(name);
         const safeEmail = escapeHtml(email);
