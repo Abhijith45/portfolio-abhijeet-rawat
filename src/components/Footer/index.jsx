@@ -288,7 +288,7 @@ const Footer = () => {
                         <Box>
                             <Box
                                 component="a"
-                                href={`mailto:'abhijeetrawat45@gmail.com'}?subject=Portfolio%20Inquiry`}
+                                href={`mailto:abhijeetrawat45@gmail.com?subject=Portfolio%20Inquiry`}
                                 sx={{
                                     display: 'inline-flex',
                                     alignItems: 'center',
