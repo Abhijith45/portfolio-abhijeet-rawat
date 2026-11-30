@@ -5,12 +5,12 @@ import useCacheSubscription from '../hooks/useCacheSubscription';
 const defaultProfile = {
     name: 'Abhijeet Rawat',
     email: 'abhijeetrawat45@gmail.com',
-    mobileNumber: '',
+    mobileNumber: '+916386206026',
     resumeURL: 'https://docs.google.com/document/d/1azXMe6AKB34DnnR3ogXqRry5aSpHL5IUCqf5qV7FqgA/edit?usp=sharing',
     githubURL: 'https://github.com/Abhijith45',
-    linkedInURL: 'https://linkedin.com/in/abhijeet-rawat',
-    leetCodeURL: 'https://leetcode.com/abhijeet-rawat',
-    HackerRankURL: 'https://hackerrank.com/abhijeet-rawat',
+    linkedInURL: 'https://www.linkedin.com/in/abhijeetrawat45',
+    leetCodeURL: 'https://leetcode.com/u/abhijeetrawat45',
+    HackerRankURL: 'https://www.hackerrank.com/profile/abhijeetrawat45',
 };
 
 const ProfileContext = createContext({

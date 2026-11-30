@@ -236,7 +236,7 @@ Database seeding finished successfully!
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/abhijeet-rawat/portfolio-abhijeet-rawat.git
+git clone https://github.com/Abhijith45/portfolio-abhijeet-rawat.git
 cd portfolio-abhijeet-rawat
 ```
 
@@ -414,4 +414,4 @@ If you found this codebase inspiring, helpful, or useful in building your own po
 
 ---
 
-**Developed with 💚 by [Abhijeet Rawat](https://github.com/abhijeet-rawat)**
+**Developed with 💚 by [Abhijeet Rawat](https://github.com/Abhijith45)**
