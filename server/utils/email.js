@@ -69,7 +69,7 @@ async function sendInquiryNotification({ name, email, message, subject: mailSubj
         const receiver = process.env.CONTACT_RECEIVER_EMAIL || DEFAULT_RECEIVER;
         const transporter = await getTransporter();
 
-        const fromAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Portfolio Terminal" <noreply@abhijeetrawat.dev>';
+        const fromAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"Portfolio Terminal" <abhijeetrawat45@gmail.com>';
         const formattedDate = new Date(createdAt).toLocaleString('en-US', {
             dateStyle: 'medium',
             timeStyle: 'short',

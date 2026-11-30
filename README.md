@@ -402,9 +402,8 @@ If you found this codebase inspiring, helpful, or useful in building your own po
 
 <br/><br/>
 
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sponsors/abhijeet-rawat)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/abhijeet-rawat)
-[![Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit-00FF41?style=for-the-badge&logo=firefox&logoColor=black)](https://abhijeetrawat.dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abhijeetrawat45)
+[![Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit-00FF41?style=for-the-badge&logo=firefox&logoColor=black)](https://abhijeet-rawat-portfolio.netlify.app)
 
 ```
 // SUPPORT_THE_DEV: Every coffee powers another commit.
